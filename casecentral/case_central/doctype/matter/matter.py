@@ -3,14 +3,17 @@
 
 import frappe
 from frappe import _
-from frappe.utils import flt
 from frappe.model.document import Document
-from frappe.utils import add_days, flt, get_datetime, get_time, get_url, nowtime, today
+from frappe.utils import add_days, flt, formatdate, get_datetime, strip_html, today
 
 from erpnext import get_default_company
 from erpnext.setup.doctype.holiday_list.holiday_list import is_holiday
 
 class Matter(Document):
+	def validate(self):
+		self.set_matter_defaults()
+		self.set_matter_rollups()
+
 	def on_submit(self):
 		if self.project_template:
 			self.copy_from_template()
@@ -72,6 +75,108 @@ class Matter(Document):
 		
 		self.db_update()
 		self.reload()
+
+	def set_matter_defaults(self):
+		if not self.matter_title:
+			self.matter_title = self.build_default_matter_title()
+
+		if not self.summary and self.description:
+			self.summary = strip_html(self.description).strip()[:140]
+
+		if not self.responsible_lawyer:
+			self.responsible_lawyer = self.owner or frappe.session.user
+
+		if not self.priority:
+			self.priority = "عادي"
+
+		if not self.confidentiality_level:
+			self.confidentiality_level = "لفريق الملف فقط"
+
+		if not self.posting_date:
+			self.posting_date = today()
+
+	def build_default_matter_title(self):
+		parts = []
+		if self.file_type:
+			parts.append(self.file_type)
+		elif self.service:
+			parts.append(self.service)
+
+		if self.customer_name or self.customer:
+			parts.append(self.customer_name or self.customer)
+
+		if parts:
+			return " - ".join(parts)
+
+		return _("ملف قانوني جديد")
+
+	def set_matter_rollups(self):
+		billing_info = self.get_billing_info() if self.customer else {}
+		total_billing = flt(billing_info.get("total_billing"))
+		total_unpaid = flt(billing_info.get("total_unpaid"))
+
+		self.total_fees = total_billing
+		self.total_collected = max(total_billing - total_unpaid, 0)
+		self.next_hearing_date = self.get_next_hearing_date()
+		self.last_action = self.get_last_action_summary()
+
+	def get_next_hearing_date(self):
+		next_dates = frappe.get_all(
+			"Case",
+			filters={"matter": self.name, "next_hearing_date": ["is", "set"]},
+			pluck="next_hearing_date",
+		)
+		next_dates = [date for date in next_dates if date]
+		return min(next_dates) if next_dates else None
+
+	def get_last_action_summary(self):
+		latest_case = frappe.get_all(
+			"Case",
+			filters={"matter": self.name},
+			fields=["name", "modified", "next_hearing_date"],
+			order_by="modified desc",
+			limit=1,
+		)
+		latest_task = frappe.get_all(
+			"Task",
+			filters={"matter": self.name},
+			fields=["name", "subject", "modified"],
+			order_by="modified desc",
+			limit=1,
+		)
+
+		candidates = []
+		if latest_case:
+			case_row = latest_case[0]
+			candidates.append(
+				(
+					get_datetime(case_row.modified),
+					self.build_case_action_summary(case_row),
+				)
+			)
+
+		if latest_task:
+			task_row = latest_task[0]
+			candidates.append(
+				(
+					get_datetime(task_row.modified),
+					_("آخر مهمة: {0}").format(task_row.subject or task_row.name),
+				)
+			)
+
+		if not candidates:
+			return ""
+
+		candidates.sort(key=lambda item: item[0], reverse=True)
+		return candidates[0][1]
+
+	def build_case_action_summary(self, case_row):
+		if case_row.get("next_hearing_date"):
+			return _("القضية {0} - الجلسة القادمة {1}").format(
+				case_row.name, formatdate(case_row.next_hearing_date)
+			)
+
+		return _("آخر تحديث على القضية {0}").format(case_row.name)
 
 	def copy_from_template(self):
 		"""	
@@ -165,6 +270,9 @@ class Matter(Document):
 
 	@frappe.whitelist()
 	def get_billing_info(self):
+		if not self.customer:
+			return {"total_billing": 0, "currency": None, "total_unpaid": 0, "total_advances": 0}
+
 		filters = {'docstatus': 1, 'customer': self.customer, 'matter': self.name}
 
 		total_advances = 0
@@ -175,7 +283,8 @@ class Matter(Document):
 												docstatus = 1 and unallocated_amount > 0
 												and custom_matter=%s 												
 										""", (self.name), as_dict=1)
-		total_advances = flt(matter_total_advances[0]["total_advances"])
+		if matter_total_advances:
+			total_advances = flt(matter_total_advances[0]["total_advances"])
 
 		fields = ["customer", "sum(grand_total) as grand_total", "sum(base_grand_total) as base_grand_total"]
 		matter_grand_total = frappe.get_all("Sales Invoice", filters=filters, fields=fields)
@@ -192,7 +301,7 @@ class Matter(Document):
 		from erpnext.accounts.party import get_party_account_currency
 		party_account_currency = get_party_account_currency("Customer", self.customer, company)
 
-		if party_account_currency==company_default_currency:
+		if party_account_currency == company_default_currency:
 			billing_this_year = flt(matter_grand_total[0]["base_grand_total"])
 		else:
 			billing_this_year = flt(matter_grand_total[0]["grand_total"])

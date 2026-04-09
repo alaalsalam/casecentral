@@ -8,12 +8,14 @@
  "engine": "InnoDB",
  "field_order": [
   "naming_series",
+  "matter_title",
   "project_template",
   "customer",
   "customer_name",
   "contact_no",
   "contact_email",
   "column_break_6",
+  "responsible_lawyer",
   "company",
   "branch",
   "matter_type",
@@ -25,16 +27,23 @@
   "column_break_12",
   "posting_date",
   "status",
+  "priority",
+  "confidentiality_level",
   "expected_start_date",
   "expected_end_date",
   "referred_by",
   "referral_mobile_no",
   "linked_matters",
   "matter_description_section",
+  "summary",
   "description",
+  "last_action",
+  "next_hearing_date",
   "matter_research_tab",
   "research_notes",
   "fee_details_tab",
+  "total_fees",
+  "total_collected",
   "legal_service_rates",
   "commissions_tab",
   "sales_partner",
@@ -44,69 +53,127 @@
  ],
  "fields": [
   {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "سلسلة الترقيم",
+   "options": "MAT-.YYYY.-.####\nMID-.YY.-.###",
+   "default": "MAT-.YYYY.-.####"
+  },
+  {
+   "fieldname": "matter_title",
+   "fieldtype": "Data",
+   "label": "اسم الملف",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "عنوان مختصر يعرّف الملف داخل المكتب.",
+   "translatable": 1
+  },
+  {
+   "fieldname": "project_template",
+   "fieldtype": "Link",
+   "label": "قالب العمل",
+   "options": "Project Template",
+   "description": "قالب مهام اختياري لتوليد خطة العمل الأولية للملف."
+  },
+  {
    "allow_on_submit": 1,
    "fieldname": "customer",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "Customer",
+   "label": "العميل",
    "options": "Customer",
-   "reqd": 1
+   "reqd": 1,
+   "description": "الموكل الرئيسي المرتبط بالملف القانوني.",
+   "in_list_view": 1
   },
   {
-   "fetch_from": "project_template.custom_matter_type",
-   "fetch_if_empty": 1,
-   "fieldname": "matter_type",
-   "fieldtype": "Link",
-   "label": "Matter Type",
-   "options": "Matter Type"
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Read Only",
+   "in_list_view": 0,
+   "in_preview": 1,
+   "label": "اسم العميل",
+   "description": "الاسم المعروض للموكل الرئيسي."
   },
   {
-   "fetch_from": "project_template.custom_service_type",
-   "fetch_if_empty": 1,
-   "fieldname": "service_type",
-   "fieldtype": "Link",
-   "label": "Service Type",
-   "options": "Service Type"
+   "allow_on_submit": 1,
+   "fetch_from": "customer.mobile_no",
+   "fieldname": "contact_no",
+   "fieldtype": "Read Only",
+   "in_list_view": 0,
+   "in_preview": 1,
+   "label": "جوال العميل",
+   "options": "Phone",
+   "description": "رقم التواصل الأساسي للعميل."
   },
   {
-   "fetch_from": "project_template.custom_service",
-   "fetch_if_empty": 1,
-   "fieldname": "service",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "in_standard_filter": 1,
-   "label": "Service",
-   "options": "Service",
-   "reqd": 1
-  },
-  {
-   "fieldname": "file_type",
-   "fieldtype": "Link",
-   "label": "File Type",
-   "options": "File Type",
-   "reqd": 1
+   "allow_on_submit": 1,
+   "fetch_from": "customer.email_id",
+   "fieldname": "contact_email",
+   "fieldtype": "Read Only",
+   "label": "البريد الإلكتروني",
+   "options": "Email",
+   "description": "البريد الإلكتروني الأساسي للعميل إن وجد."
   },
   {
    "fieldname": "column_break_6",
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "status",
-   "fieldtype": "Select",
+   "fieldname": "responsible_lawyer",
+   "fieldtype": "Link",
+   "label": "المحامي المسؤول",
+   "options": "User",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Status",
-   "options": "Open\nWorking\nPending\nCompleted\nCancelled"
+   "description": "المستخدم المسؤول عن متابعة الملف يوميًا."
   },
   {
-   "fieldname": "expected_start_date",
-   "fieldtype": "Date",
-   "label": "Expected Start Date"
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "الشركة",
+   "options": "Company",
+   "reqd": 1,
+   "description": "الكيان القانوني أو الشركة المالكة للملف داخل ERPNext."
   },
   {
-   "fieldname": "expected_end_date",
-   "fieldtype": "Date",
-   "label": "Expected End Date"
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "الفرع",
+   "options": "Branch",
+   "description": "الفرع أو المكتب المسؤول عن الملف إن وجد."
+  },
+  {
+   "fetch_from": "project_template.custom_matter_type",
+   "fetch_if_empty": 1,
+   "fieldname": "matter_type",
+   "fieldtype": "Link",
+   "label": "تصنيف الملف",
+   "options": "Matter Type",
+   "description": "تصنيف داخلي يحدد الطبيعة العامة للملف قانونيًا وإداريًا."
+  },
+  {
+   "fetch_from": "project_template.custom_service_type",
+   "fetch_if_empty": 1,
+   "fieldname": "service_type",
+   "fieldtype": "Link",
+   "label": "نوع الخدمة القانونية",
+   "options": "Service Type",
+   "description": "تصنيف تشغيلي للخدمة القانونية ضمن الملف."
+  },
+  {
+   "fetch_from": "project_template.custom_service",
+   "fetch_if_empty": 1,
+   "fieldname": "service",
+   "fieldtype": "Link",
+   "in_list_view": 0,
+   "in_standard_filter": 1,
+   "label": "الخدمة القانونية",
+   "options": "Service",
+   "reqd": 1,
+   "description": "الخدمة القانونية الأساسية المرتبطة بالملف حاليًا."
   },
   {
    "fetch_from": "service.abbr",
@@ -116,6 +183,14 @@
    "label": "Service Abbr"
   },
   {
+   "fieldname": "file_type",
+   "fieldtype": "Link",
+   "label": "نوع الملف",
+   "options": "File Type",
+   "reqd": 1,
+   "description": "التصنيف العام للملف مثل نزاع قضائي أو استشارة أو تنفيذ."
+  },
+  {
    "fetch_from": "file_type.abbr",
    "fieldname": "file_type_abbr",
    "fieldtype": "Data",
@@ -123,146 +198,172 @@
    "label": "File Type Abbr"
   },
   {
-   "fieldname": "referred_by",
-   "fieldtype": "Link",
-   "label": "Referred By",
-   "options": "Customer"
-  },
-  {
-   "fetch_from": "referred_by.mobile_no",
-   "fieldname": "referral_mobile_no",
-   "fieldtype": "Read Only",
-   "label": "Referral Mobile No",
-   "options": "Phone"
-  },
-  {
-   "allow_on_submit": 1,
-   "fetch_from": "customer.mobile_no",
-   "fieldname": "contact_no",
-   "fieldtype": "Read Only",
-   "in_list_view": 1,
-   "in_preview": 1,
-   "label": "Contact No",
-   "options": "Phone"
-  },
-  {
-   "fetch_from": "customer.customer_name",
-   "fieldname": "customer_name",
-   "fieldtype": "Read Only",
-   "in_list_view": 1,
-   "in_preview": 1,
-   "label": "Customer Name"
-  },
-  {
-   "allow_on_submit": 1,
-   "fetch_from": "customer.email_id",
-   "fieldname": "contact_email",
-   "fieldtype": "Read Only",
-   "label": "Contact Email",
-   "options": "Email"
-  },
-  {
-   "fieldname": "amended_from",
-   "fieldtype": "Link",
-   "label": "Amended From",
-   "no_copy": 1,
-   "options": "Matter",
-   "print_hide": 1,
-   "read_only": 1
-  },
-  {
    "fieldname": "column_break_12",
    "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "naming_series",
-   "fieldtype": "Select",
-   "hidden": 1,
-   "label": "Naming Series",
-   "options": "MID-.YY.-.###"
-  },
-  {
-   "fieldname": "matter_description_section",
-   "fieldtype": "Section Break",
-   "label": "Matter Description"
-  },
-  {
-   "fieldname": "description",
-   "fieldtype": "Text Editor",
-   "in_list_view": 1,
-   "in_preview": 1,
-   "label": "Description"
   },
   {
    "default": "now",
    "fieldname": "posting_date",
    "fieldtype": "Date",
-   "label": "Posting Date"
+   "label": "تاريخ الفتح",
+   "description": "تاريخ فتح الملف داخل المكتب."
   },
   {
-   "allow_on_submit": 1,
-   "fieldname": "legal_service_rates",
-   "fieldtype": "Table",
-   "label": "Legal Service Rates",
-   "options": "Legal Service Rate",
-   "permlevel": 1
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "حالة الملف",
+   "options": "Open\nWorking\nPending\nCompleted\nCancelled",
+   "description": "حالة تشغيلية داخلية للملف. القيم الحالية محفوظة بالإنجليزية مؤقتًا للحفاظ على التوافق.",
+   "reqd": 1
   },
   {
-   "fieldname": "fee_details_tab",
-   "fieldtype": "Tab Break",
-   "label": "Fee Details",
-   "permlevel": 1
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "الأولوية",
+   "options": "عادي\nمهم\nعاجل\nحرج",
+   "default": "عادي",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "description": "درجة أولوية المتابعة لهذا الملف."
   },
   {
-   "fieldname": "matter_research_tab",
-   "fieldtype": "Tab Break",
-   "label": "Matter Research"
+   "fieldname": "confidentiality_level",
+   "fieldtype": "Select",
+   "label": "مستوى السرية",
+   "options": "عام داخل المكتب\nلفريق الملف فقط\nللشركاء فقط\nللمحاسبة فقط\nقابل للمشاركة مع العميل\nغير قابل للمشاركة مطلقًا",
+   "default": "لفريق الملف فقط",
+   "reqd": 1,
+   "description": "مستوى الوصول المسموح به إلى هذا الملف."
   },
   {
-   "allow_on_submit": 1,
-   "fieldname": "research_notes",
-   "fieldtype": "Text Editor",
-   "label": "Research Notes"
+   "fieldname": "expected_start_date",
+   "fieldtype": "Date",
+   "label": "تاريخ البدء المتوقع",
+   "description": "تاريخ متوقع لبدء تنفيذ العمل على الملف عند الحاجة."
+  },
+  {
+   "fieldname": "expected_end_date",
+   "fieldtype": "Date",
+   "label": "تاريخ الإقفال المتوقع",
+   "description": "تاريخ تقديري لإقفال الملف أو إنهاء مرحلته الحالية."
+  },
+  {
+   "fieldname": "referred_by",
+   "fieldtype": "Link",
+   "label": "جهة الإحالة",
+   "options": "Customer",
+   "description": "عميل أو جهة قامت بإحالة هذا الملف إلى المكتب."
+  },
+  {
+   "fetch_from": "referred_by.mobile_no",
+   "fieldname": "referral_mobile_no",
+   "fieldtype": "Read Only",
+   "label": "جوال جهة الإحالة",
+   "options": "Phone",
+   "description": "رقم التواصل المرتبط بجهة الإحالة إن وجد."
   },
   {
    "allow_on_submit": 1,
    "fieldname": "linked_matters",
    "fieldtype": "Table MultiSelect",
    "ignore_xss_filter": 1,
-   "label": "Linked Matters",
-   "options": "Linked Matter"
+   "label": "ملفات مرتبطة",
+   "options": "Linked Matter",
+   "description": "ملفات أخرى لها علاقة مباشرة أو غير مباشرة بهذا الملف."
   },
   {
-   "fieldname": "project_template",
-   "fieldtype": "Link",
-   "label": "From Template",
-   "options": "Project Template"
+   "fieldname": "matter_description_section",
+   "fieldtype": "Section Break",
+   "label": "ملخص ووصف الملف"
   },
   {
-   "fieldname": "company",
-   "fieldtype": "Link",
-   "label": "Company",
-   "options": "Company",
-   "reqd": 1
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "ملخص الملف",
+   "description": "وصف مختصر واضح يشرح موضوع الملف والغرض منه."
   },
   {
-   "fieldname": "branch",
-   "fieldtype": "Link",
-   "label": "Branch",
-   "options": "Branch"
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "تفاصيل الملف",
+   "description": "الوصف الداخلي الكامل للملف القانوني وخلفيته ووقائعه."
+  },
+  {
+   "fieldname": "last_action",
+   "fieldtype": "Data",
+   "label": "آخر إجراء",
+   "read_only": 1,
+   "description": "آخر حدث تشغيلي مهم تم رصده على الملف."
+  },
+  {
+   "fieldname": "next_hearing_date",
+   "fieldtype": "Date",
+   "label": "الجلسة القادمة",
+   "read_only": 1,
+   "description": "أقرب تاريخ جلسة مرتبط بالقضايا التابعة لهذا الملف."
+  },
+  {
+   "fieldname": "matter_research_tab",
+   "fieldtype": "Tab Break",
+   "label": "ملاحظات الملف"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "research_notes",
+   "fieldtype": "Text Editor",
+   "label": "ملاحظات داخلية وبحث",
+   "description": "ملاحظات داخلية لا تظهر للعميل وتستخدم للتوثيق والبحث القانوني."
+  },
+  {
+   "fieldname": "fee_details_tab",
+   "fieldtype": "Tab Break",
+   "label": "البيانات المالية",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "total_fees",
+   "fieldtype": "Currency",
+   "label": "إجمالي الأتعاب",
+   "read_only": 1,
+   "description": "إجمالي الفواتير المرتبطة بالملف بحسب البيانات الحالية."
+  },
+  {
+   "fieldname": "total_collected",
+   "fieldtype": "Currency",
+   "label": "إجمالي المحصل",
+   "read_only": 1,
+   "description": "إجمالي المبالغ المحصلة على الملف بعد استبعاد غير المحصل."
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "legal_service_rates",
+   "fieldtype": "Table",
+   "label": "أسعار الخدمات القانونية",
+   "options": "Legal Service Rate",
+   "permlevel": 1,
+   "description": "تعريف الأسعار المرجعية للخدمات المرتبطة بهذا الملف."
   },
   {
    "fieldname": "commissions_tab",
    "fieldtype": "Tab Break",
-   "label": "Commissions"
+   "label": "العمولات"
   },
   {
    "allow_on_submit": 1,
    "fieldname": "sales_partner",
    "fieldtype": "Link",
-   "label": "Sales Partner",
+   "label": "مسؤول العمولة",
    "options": "Sales Partner",
-   "permlevel": 1
+   "permlevel": 1,
+   "description": "يستخدم فقط عند وجود إحالة أو عمولة مرتبطة بالملف."
+  },
+  {
+   "fieldname": "column_break_dw8sb",
+   "fieldtype": "Column Break"
   },
   {
    "allow_on_submit": 1,
@@ -270,12 +371,19 @@
    "fetch_if_empty": 1,
    "fieldname": "commission_rate",
    "fieldtype": "Float",
-   "label": "Commission Rate (%)",
-   "permlevel": 1
+   "label": "نسبة العمولة (%)",
+   "permlevel": 1,
+   "description": "نسبة العمولة المتفق عليها عند تطبيق العمولة."
   },
   {
-   "fieldname": "column_break_dw8sb",
-   "fieldtype": "Column Break"
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "مستند سابق",
+   "no_copy": 1,
+   "options": "Matter",
+   "print_hide": 1,
+   "read_only": 1,
+   "description": "مرجع داخلي عند إنشاء نسخة معدلة من الملف."
   }
  ],
  "index_web_pages_for_search": 1,
@@ -412,5 +520,7 @@
    "title": "Pending"
   }
  ],
- "track_changes": 1
+ "track_changes": 1,
+ "title_field": "matter_title",
+ "search_fields": "matter_title,customer_name,contact_no,responsible_lawyer,status"
 }
