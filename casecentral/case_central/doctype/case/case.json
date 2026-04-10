@@ -9,9 +9,15 @@
  "engine": "InnoDB",
  "field_order": [
   "naming_series",
+  "case_title",
+  "legal_track",
+  "matter",
+  "customer",
+  "customer_name",
   "petitioner",
   "respondent",
-  "case_title",
+  "court_case_role",
+  "parent_court_case",
   "representing",
   "representation_details",
   "column_break_1mq4i",
@@ -23,9 +29,6 @@
   "service",
   "service_abbr",
   "column_break_j8ukp",
-  "matter",
-  "customer",
-  "customer_name",
   "contact_no",
   "contact_email",
   "file_location",
@@ -78,13 +81,14 @@
    "fieldname": "naming_series",
    "fieldtype": "Select",
    "hidden": 1,
-   "label": "Naming Series",
+   "label": "سلسلة الترقيم",
    "options": "CASE-.YYYY.-"
   },
   {
    "fieldname": "cnr",
    "fieldtype": "Data",
-   "label": "CNR",
+   "description": "مرجع خارجي قديم أو رقم منصة قضائية عند توفره.",
+   "label": "المرجع الخارجي",
    "length": 16,
    "unique": 1
   },
@@ -92,13 +96,21 @@
    "fieldname": "case_title",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Case Title",
+   "label": "عنوان القضية القضائية",
    "read_only": 1
+  },
+  {
+   "description": "المسار القانوني الذي تندرج تحته هذه القضية داخل الملف.",
+   "fieldname": "legal_track",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "المسار القانوني",
+   "options": "Legal Track"
   },
   {
    "fieldname": "matter",
    "fieldtype": "Link",
-   "label": "Matter",
+   "label": "الملف القانوني",
    "options": "Matter",
    "reqd": 1
   },
@@ -116,20 +128,20 @@
   {
    "fieldname": "case_year",
    "fieldtype": "Data",
-   "label": "Case Year",
+   "label": "سنة القضية",
    "mandatory_depends_on": "eval: doc.status!=\"Pending\""
   },
   {
    "fieldname": "case_no",
    "fieldtype": "Data",
-   "label": "Case No",
+   "label": "رقم القضية",
    "mandatory_depends_on": "eval: doc.status!=\"Pending\""
   },
   {
    "fetch_from": "matter.service",
    "fieldname": "service",
    "fieldtype": "Link",
-   "label": "Service",
+   "label": "الخدمة القانونية",
    "options": "Service",
    "read_only": 1
   },
@@ -137,38 +149,56 @@
    "fetch_from": "matter.customer_name",
    "fieldname": "customer_name",
    "fieldtype": "Read Only",
-   "label": "Customer Name"
+   "label": "اسم العميل"
   },
   {
    "fetch_from": "matter.contact_no",
    "fieldname": "contact_no",
    "fieldtype": "Read Only",
-   "label": "Contact No",
+   "label": "جوال العميل",
    "options": "Phone"
   },
   {
    "fieldname": "petitioner",
    "fieldtype": "Data",
-   "label": "Petitioner",
+   "label": "المدعي / مقدم الطلب",
    "reqd": 1
   },
   {
    "fieldname": "respondent",
    "fieldtype": "Data",
-   "label": "Respondent",
+   "label": "المدعى عليه / الخصم",
    "reqd": 1
+  },
+  {
+   "default": "الدعوى الأصلية",
+   "description": "يبين موقع هذه القضية ضمن التسلسل القضائي، مثل أصلية أو استئناف أو تنفيذ.",
+   "fieldname": "court_case_role",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "نوع القضية القضائية",
+   "options": "الدعوى الأصلية\nاستئناف\nاعتراض\nنقض\nتنفيذ قضائي\nدعوى فرعية\nطلب عارض\nأخرى",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval: doc.court_case_role && doc.court_case_role!=\"الدعوى الأصلية\"",
+   "description": "يستخدم عند كون هذه القضية طعنًا أو تنفيذًا أو امتدادًا لقضية قضائية أخرى.",
+   "fieldname": "parent_court_case",
+   "fieldtype": "Link",
+   "label": "القضية الأصل",
+   "options": "Case"
   },
   {
    "collapsible": 1,
    "collapsible_depends_on": "eval: doc.status==\"InProgress\"",
    "fieldname": "case_history_details_section",
    "fieldtype": "Section Break",
-   "label": "Case History Details"
+   "label": "سجل الجلسات الحالي"
   },
   {
    "fieldname": "case_history",
    "fieldtype": "Table",
-   "label": "Case History",
+   "label": "سجل الجلسات الحالي",
    "options": "Case History"
   },
   {
@@ -176,7 +206,7 @@
    "collapsible_depends_on": "eval: doc.status==\"InProgress\" || doc.status==\"Pending\"",
    "fieldname": "case_details_section",
    "fieldtype": "Section Break",
-   "label": "Case Details"
+   "label": "بيانات القضية القضائية"
   },
   {
    "fieldname": "column_break_yqzma",
@@ -186,14 +216,14 @@
    "fieldname": "court_number_and_judge",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Court Number and Judge"
+   "label": "المحكمة / الدائرة / القاضي"
   },
   {
    "fieldname": "next_hearing_date",
    "fieldtype": "Date",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Next Hearing Date",
+   "label": "موعد الجلسة القادمة",
    "read_only": 1
   },
   {
@@ -201,7 +231,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Case Status",
+   "label": "حالة القضية القضائية",
    "options": "Pending\nInProgress\nDisposed\nNOC"
   },
   {
@@ -209,7 +239,7 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Registration Number",
+   "label": "رقم القيد",
    "read_only": 1
   },
   {
@@ -238,14 +268,14 @@
    "depends_on": "eval: in_list([\"DCC\", \"HCC\", \"SCC\"], doc.service_abbr)",
    "fieldname": "filing_number",
    "fieldtype": "Data",
-   "label": "Filing Number",
+   "label": "رقم الإيداع",
    "mandatory_depends_on": "eval: in_list([\"DCC\", \"HCC\", \"SCC\"], doc.service_abbr)"
   },
   {
    "depends_on": "eval: in_list([\"DCC\", \"HCC\", \"SCC\"], doc.service_abbr)",
    "fieldname": "filing_year",
    "fieldtype": "Data",
-   "label": "Filing Year",
+   "label": "سنة الإيداع",
    "mandatory_depends_on": "eval: in_list([\"DCC\", \"HCC\", \"SCC\"], doc.service_abbr)"
   },
   {
@@ -256,19 +286,19 @@
    "fieldname": "scrutiny_status",
    "fieldtype": "Select",
    "in_standard_filter": 1,
-   "label": "Scrutiny Status",
+   "label": "حالة التدقيق",
    "options": "Not Complied\nComplied"
   },
   {
    "fieldname": "file_location",
    "fieldtype": "Link",
-   "label": "File Location",
+   "label": "موقع الملف",
    "options": "Warehouse"
   },
   {
    "fieldname": "representing",
    "fieldtype": "Select",
-   "label": "Representing",
+   "label": "صفة التمثيل",
    "options": "\nAppellant\nApplicant\nComplainant\nDecree Holder\nPetitioner\nPlaintiff\nAccused\nDefendant\nJudgement Debtor\nRespondent"
   },
   {
@@ -276,14 +306,14 @@
    "description": "Ex: 1, 1 to 4 ",
    "fieldname": "representation_details",
    "fieldtype": "Data",
-   "label": "Representation Details"
+   "label": "تفاصيل التمثيل"
   },
   {
    "fetch_from": "matter.customer",
    "fieldname": "customer",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "Customer",
+   "label": "العميل",
    "options": "Customer",
    "read_only": 1
   },
@@ -291,7 +321,7 @@
    "fetch_from": "matter.company",
    "fieldname": "company",
    "fieldtype": "Link",
-   "label": "Company",
+   "label": "الشركة",
    "options": "Company",
    "read_only": 1
   },
@@ -299,7 +329,7 @@
    "fetch_from": "matter.branch",
    "fieldname": "branch",
    "fieldtype": "Link",
-   "label": "Branch",
+   "label": "الفرع",
    "options": "Branch",
    "read_only": 1
   },
@@ -307,67 +337,67 @@
    "fetch_from": "customer.email_id",
    "fieldname": "contact_email",
    "fieldtype": "Read Only",
-   "label": "Contact Email",
+   "label": "البريد الإلكتروني",
    "options": "Email"
   },
   {
    "depends_on": "eval:doc.status==\"Disposed\"",
    "fieldname": "date_of_disposal",
    "fieldtype": "Date",
-   "label": "Date of Disposal",
+   "label": "تاريخ الفصل",
    "mandatory_depends_on": "eval:doc.status==\"Disposed\""
   },
   {
    "fieldname": "date_of_registration",
    "fieldtype": "Date",
-   "label": "Date of Registration"
+   "label": "تاريخ القيد"
   },
   {
    "fieldname": "date_of_filing",
    "fieldtype": "Date",
-   "label": "Date of Filing"
+   "label": "تاريخ الإيداع"
   },
   {
    "fieldname": "nature_of_case",
    "fieldtype": "Link",
-   "label": "Nature of Case",
+   "label": "نوع الدعوى",
    "options": "Nature of Case"
   },
   {
    "collapsible": 1,
    "fieldname": "prayer_information_section",
    "fieldtype": "Section Break",
-   "label": "Prayer Information"
+   "label": "الطلبات"
   },
   {
    "fieldname": "prayer",
    "fieldtype": "Long Text",
    "in_global_search": 1,
-   "label": "Prayer"
+   "label": "طلبات الدعوى"
   },
   {
    "collapsible": 1,
    "fieldname": "party_information_section",
    "fieldtype": "Section Break",
-   "label": "Party Information"
+   "label": "بيانات الخصوم"
   },
   {
    "fieldname": "petitioner_details",
    "fieldtype": "Table",
-   "label": "Petitioner Details",
+   "label": "تفاصيل المدعين / مقدمي الطلب",
    "options": "Case Party"
   },
   {
    "fieldname": "respondent_details",
    "fieldtype": "Table",
-   "label": "Respondent Details",
+   "label": "تفاصيل الخصوم",
    "options": "Case Party"
   },
   {
    "depends_on": "eval: doc.status==\"Disposed\"",
    "fieldname": "nature_of_disposal",
    "fieldtype": "Link",
-   "label": "Nature of Disposal",
+   "label": "صفة الفصل",
    "mandatory_depends_on": "eval: doc.status==\"Disposed\"",
    "options": "Nature of Disposal"
   },

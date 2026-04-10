@@ -3,6 +3,25 @@
 
 frappe.ui.form.on('Case', {
 	refresh: function(frm) {
+		frm.set_query('legal_track', () => {
+			if (frm.doc.matter) {
+				return {
+					filters: {
+						matter: frm.doc.matter
+					}
+				};
+			}
+		});
+
+		frm.set_query('parent_court_case', () => {
+			const filters = {};
+			if (frm.doc.matter) {
+				filters.matter = frm.doc.matter;
+			}
+
+			return { filters };
+		});
+
 		frm.set_query('nature_of_case', () => {
 			if (frm.doc.service) {
 				return {
@@ -12,6 +31,15 @@ frappe.ui.form.on('Case', {
 				};
 			}
 		});
+	},
+	legal_track: function(frm) {
+		if (frm.doc.legal_track && !frm.doc.matter) {
+			frappe.db.get_value('Legal Track', frm.doc.legal_track, 'matter').then(({ message }) => {
+				if (message && message.matter) {
+					frm.set_value('matter', message.matter);
+				}
+			});
+		}
 	},
 	after_save: function(frm) {
 		if(frm.doc.status == "Pending" && frm.doc.registration_number) {
@@ -23,12 +51,12 @@ frappe.ui.form.on('Case', {
 	},
 	petitioner: function(frm){
 		if (frm.doc.petitioner && frm.doc.respondent) {
-			frm.set_value("case_title", frm.doc.petitioner + " V/s " + frm.doc.respondent);
+			frm.set_value("case_title", frm.doc.petitioner + " ضد " + frm.doc.respondent);
 		}
 	},
 	respondent: function(frm){
 		if (frm.doc.petitioner && frm.doc.respondent) {
-			frm.set_value("case_title", frm.doc.petitioner + " V/s " + frm.doc.respondent);
+			frm.set_value("case_title", frm.doc.petitioner + " ضد " + frm.doc.respondent);
 		}
 	},
 	ecase_type: function(frm){

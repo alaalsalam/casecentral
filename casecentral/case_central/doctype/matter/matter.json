@@ -405,6 +405,11 @@
    "link_fieldname": "matter"
   },
   {
+   "group": "Legal Track",
+   "link_doctype": "Legal Track",
+   "link_fieldname": "matter"
+  },
+  {
    "group": "Case",
    "link_doctype": "Case",
    "link_fieldname": "matter"
