@@ -4,9 +4,46 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from casecentral.legal_documents.doctype.legal_document.legal_document import (
+	sync_legal_document_registry,
+)
 
 class PostalOrder(Document):
-	pass
+	def after_insert(self):
+		self.sync_registry_record()
+
+	def on_update(self):
+		self.sync_registry_record()
+
+	def sync_registry_record(self):
+		matter = None
+		case = None
+		if self.legal_document_type == "Legal Notice" and self.legal_document:
+			matter = frappe.db.get_value("Legal Notice", self.legal_document, "matter")
+		elif self.legal_document_type == "Legal Document" and self.legal_document:
+			linked_doc = frappe.db.get_value(
+				"Legal Document",
+				self.legal_document,
+				["matter", "case"],
+				as_dict=True,
+			)
+			if linked_doc:
+				matter = linked_doc.matter
+				case = linked_doc.case
+
+		registry_name = sync_legal_document_registry(
+			source_doctype=self.doctype,
+			source_name=self.name,
+			document_title=f"أمر بريدي - {self.name}",
+			document_category="مراسلة بريدية",
+			matter=matter,
+			case=case,
+			document_status=map_postal_status(self.status),
+			document_date=self.date,
+			external_reference=self.rk_no or self.ivr_no,
+		)
+		if registry_name and self.legal_document_registry != registry_name:
+			self.db_set("legal_document_registry", registry_name, update_modified=False)
 
 @frappe.whitelist()
 def create_postal_orders(doctype, docname):
@@ -26,3 +63,13 @@ def create_postal_orders(doctype, docname):
 		return message
 	else:
 		frappe.msgprint(_("No Addressees found."))
+
+
+def map_postal_status(status):
+	if status in ("Delivered RPAD", "Delivered"):
+		return "مُرسل"
+	if status == "Posted":
+		return "مُودع"
+	if status == "Undelivered":
+		return "قيد المراجعة"
+	return "مسودة"

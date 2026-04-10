@@ -22,7 +22,8 @@
   "persons_name",
   "date",
   "signature",
-  "amended_from"
+  "amended_from",
+  "legal_document_registry"
  ],
  "fields": [
   {
@@ -129,6 +130,14 @@
    "in_list_view": 1,
    "label": "Document No",
    "mandatory_depends_on": "eval: !doc.case"
+  },
+  {
+   "fieldname": "legal_document_registry",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Legal Document Registry",
+   "options": "Legal Document",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,

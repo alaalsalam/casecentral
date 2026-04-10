@@ -23,6 +23,7 @@
   "legal_notice_content_section",
   "legal_notice",
   "amended_from"
+  ,"legal_document_registry"
  ],
  "fields": [
   {
@@ -115,6 +116,14 @@
    "no_copy": 1,
    "options": "Legal Notice",
    "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "legal_document_registry",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Legal Document Registry",
+   "options": "Legal Document",
    "read_only": 1
   }
  ],

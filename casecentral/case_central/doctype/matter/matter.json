@@ -405,6 +405,11 @@
    "link_fieldname": "matter"
   },
   {
+   "group": "Legal Documents",
+   "link_doctype": "Legal Document",
+   "link_fieldname": "matter"
+  },
+  {
    "group": "Hearings",
    "link_doctype": "Hearing",
    "link_fieldname": "matter"

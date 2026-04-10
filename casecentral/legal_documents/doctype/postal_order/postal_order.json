@@ -24,7 +24,8 @@
   "posting_date",
   "delivery__return_date",
   "is_check_bounce_notice",
-  "naming_series"
+  "naming_series",
+  "legal_document_registry"
  ],
  "fields": [
   {
@@ -133,6 +134,14 @@
    "fieldname": "date",
    "fieldtype": "Date",
    "label": "Date"
+  },
+  {
+   "fieldname": "legal_document_registry",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Legal Document Registry",
+   "options": "Legal Document",
+   "read_only": 1
   },
   {
    "fieldname": "posting_date",

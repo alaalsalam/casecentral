@@ -131,6 +131,11 @@
  "index_web_pages_for_search": 1,
  "links": [
  {
+   "group": "Legal Documents",
+   "link_doctype": "Legal Document",
+   "link_fieldname": "legal_track"
+  },
+  {
    "group": "Hearings",
    "link_doctype": "Hearing",
    "link_fieldname": "legal_track"

@@ -9,6 +9,14 @@ from frappe.utils import today
 
 DEFAULT_DOCUMENT_STATUS = "مسودة"
 DEFAULT_CONFIDENTIALITY = "لفريق الملف فقط"
+DEFAULT_DOCUMENT_CATEGORIES = {
+	"إنذار قانوني": {"category_scope": "مراسلات", "default_confidentiality": "لفريق الملف فقط"},
+	"مراسلة بريدية": {"category_scope": "مراسلات", "default_confidentiality": "لفريق الملف فقط"},
+	"تسليم أو استلام مستند": {"category_scope": "إداري", "default_confidentiality": "لفريق الملف فقط"},
+	"مذكرة": {"category_scope": "قضائي", "default_confidentiality": "لفريق الملف فقط"},
+	"حكم": {"category_scope": "قضائي", "default_confidentiality": "لفريق الملف فقط"},
+	"عقد": {"category_scope": "تعاقدي", "default_confidentiality": "لفريق الملف فقط"},
+}
 
 
 class LegalDocument(Document):
@@ -100,6 +108,7 @@ class LegalDocument(Document):
 
 
 def get_default_confidentiality(category_name):
+	ensure_document_category(category_name)
 	if category_name:
 		confidentiality = frappe.db.get_value(
 			"Document Category",
@@ -109,6 +118,26 @@ def get_default_confidentiality(category_name):
 		if confidentiality:
 			return confidentiality
 	return DEFAULT_CONFIDENTIALITY
+
+
+def ensure_document_category(category_name):
+	if not category_name or frappe.db.exists("Document Category", category_name):
+		return
+
+	settings = DEFAULT_DOCUMENT_CATEGORIES.get(
+		category_name,
+		{"category_scope": "عام", "default_confidentiality": DEFAULT_CONFIDENTIALITY},
+	)
+	doc = frappe.get_doc(
+		{
+			"doctype": "Document Category",
+			"category_name": category_name,
+			"category_scope": settings["category_scope"],
+			"default_confidentiality": settings["default_confidentiality"],
+			"is_active": 1,
+		}
+	)
+	doc.insert(ignore_permissions=True)
 
 
 def sync_legal_document_registry(
@@ -129,6 +158,7 @@ def sync_legal_document_registry(
 	primary_file=None,
 	external_reference=None,
 ):
+	ensure_document_category(document_category)
 	existing_name = frappe.db.get_value(
 		"Legal Document",
 		{"source_doctype": source_doctype, "source_name": source_name},
