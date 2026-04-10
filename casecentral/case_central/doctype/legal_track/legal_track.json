@@ -130,6 +130,16 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [
+ {
+   "group": "Hearings",
+   "link_doctype": "Hearing",
+   "link_fieldname": "legal_track"
+  },
+  {
+   "group": "Procedural Events",
+   "link_doctype": "Procedural Event",
+   "link_fieldname": "legal_track"
+  },
   {
    "group": "Court Case",
    "link_doctype": "Case",

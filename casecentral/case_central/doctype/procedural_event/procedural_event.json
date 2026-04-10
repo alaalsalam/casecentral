@@ -21,6 +21,7 @@
   "event_time",
   "responsible_user",
   "source_type",
+  "source_doctype",
   "source_reference",
   "summary",
   "details",
@@ -125,14 +126,22 @@
    "fieldname": "source_type",
    "fieldtype": "Select",
    "label": "مصدر الإجراء",
-   "options": "\nManual\nHearing\nLegacy Case History"
+   "options": "\nإدخال يدوي\nمزامنة من الجلسة\nترحيل من السجل القديم"
+  },
+  {
+   "description": "نوع المستند المصدر عند استخدام مرجع ديناميكي.",
+   "fieldname": "source_doctype",
+   "fieldtype": "Link",
+   "label": "نوع المرجع المصدر",
+   "options": "DocType",
+   "read_only": 1
   },
   {
    "description": "مرجع السجل الأصلي إذا كان الإجراء ناتجًا عن Hearing أو backfill.",
    "fieldname": "source_reference",
    "fieldtype": "Dynamic Link",
    "label": "المرجع المصدر",
-   "options": "source_type"
+   "options": "source_doctype"
   },
   {
    "description": "ملخص قصير للإجراء.",

@@ -6,6 +6,7 @@ from frappe import _
 from frappe.model.document import Document
 
 from casecentral.case_central.doctype.legal_track.legal_track import get_or_create_default_legal_track
+from casecentral.case_central.doctype.hearing.hearing import get_case_next_hearing_date
 
 class Case(Document):
 	def validate(self):
@@ -60,9 +61,7 @@ class Case(Document):
 				frappe.throw(_("يجب أن تكون القضية القضائية ضمن نفس المسار القانوني للقضية الأصل."))
 
 	def set_next_hearing_date(self, update_db=False):
-		hearing_dates = [row.hearing_date for row in self.case_history if row.hearing_date]
-		next_hearing_date = max(hearing_dates) if hearing_dates else None
-		self.next_hearing_date = next_hearing_date
+		self.next_hearing_date = get_case_next_hearing_date(self.name, fallback_case_history=True)
 
 		if update_db and self.name and self.next_hearing_date != frappe.db.get_value(self.doctype, self.name, "next_hearing_date"):
 			frappe.db.set_value(self.doctype, self.name, "next_hearing_date", self.next_hearing_date)

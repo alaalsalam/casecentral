@@ -78,8 +78,9 @@ def create_or_update_linked_event(hearing_doc):
 		"summary": hearing_doc.hearing_purpose,
 		"details": hearing_doc.outcome_details or hearing_doc.hearing_notes,
 		"responsible_user": hearing_doc.follow_up_responsible,
+		"source_doctype": "Hearing",
 		"source_reference": hearing_doc.name,
-		"source_type": "Hearing",
+		"source_type": "مزامنة من الجلسة",
 	}
 
 	if hearing_doc.procedural_event:

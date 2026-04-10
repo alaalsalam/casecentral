@@ -193,12 +193,13 @@
    "collapsible_depends_on": "eval: doc.status==\"InProgress\"",
    "fieldname": "case_history_details_section",
    "fieldtype": "Section Break",
-   "label": "سجل الجلسات الحالي"
+   "label": "السجل القديم للجلسات"
   },
   {
+   "description": "يُستخدم فقط كطبقة انتقالية للبيانات القديمة. الجلسات الجديدة يجب تسجيلها في Hearing.",
    "fieldname": "case_history",
    "fieldtype": "Table",
-   "label": "سجل الجلسات الحالي",
+   "label": "السجل القديم للجلسات",
    "options": "Case History"
   },
   {
@@ -503,6 +504,16 @@
  "index_web_pages_for_search": 1,
  "is_calendar_and_gantt": 1,
  "links": [
+ {
+   "group": "Hearings",
+   "link_doctype": "Hearing",
+   "link_fieldname": "case"
+  },
+  {
+   "group": "Procedural Events",
+   "link_doctype": "Procedural Event",
+   "link_fieldname": "case"
+  },
   {
    "group": "Task",
    "link_doctype": "Task",

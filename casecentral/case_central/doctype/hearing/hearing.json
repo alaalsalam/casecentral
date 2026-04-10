@@ -1,0 +1,230 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-04-10 00:00:00.000000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "hearing_title",
+  "matter",
+  "legal_track",
+  "case",
+  "hearing_date",
+  "hearing_time",
+  "court_name",
+  "chamber",
+  "judge_bench",
+  "hearing_type",
+  "hearing_purpose",
+  "hearing_notes",
+  "outcome_details",
+  "next_hearing_date",
+  "preparation_status",
+  "follow_up_responsible",
+  "hearing_status",
+  "procedural_event",
+  "legacy_case_history_row"
+ ],
+ "fields": [
+  {
+   "default": "HEAR-.YYYY.-.####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "سلسلة الترقيم",
+   "options": "HEAR-.YYYY.-.####"
+  },
+  {
+   "description": "عنوان مختصر للجلسة يظهر في القوائم والرزنامة.",
+   "fieldname": "hearing_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "عنوان الجلسة",
+   "reqd": 1
+  },
+  {
+   "description": "الملف القانوني المرتبط بهذه الجلسة.",
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "الملف القانوني",
+   "options": "Matter",
+   "reqd": 1
+  },
+  {
+   "description": "المسار القانوني المرتبط بهذه الجلسة.",
+   "fieldname": "legal_track",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "المسار القانوني",
+   "options": "Legal Track"
+  },
+  {
+   "description": "القضية القضائية المرتبطة بهذه الجلسة إن وجدت.",
+   "fieldname": "case",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "القضية القضائية",
+   "options": "Case"
+  },
+  {
+   "default": "now",
+   "description": "تاريخ انعقاد الجلسة.",
+   "fieldname": "hearing_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "تاريخ الجلسة",
+   "reqd": 1
+  },
+  {
+   "description": "وقت الجلسة إن كان معروفًا.",
+   "fieldname": "hearing_time",
+   "fieldtype": "Time",
+   "label": "وقت الجلسة"
+  },
+  {
+   "description": "المحكمة أو الجهة القضائية التي ستنعقد أمامها الجلسة.",
+   "fieldname": "court_name",
+   "fieldtype": "Data",
+   "label": "المحكمة",
+   "reqd": 1
+  },
+  {
+   "description": "الدائرة أو الشعبة أو القاعة عند الحاجة.",
+   "fieldname": "chamber",
+   "fieldtype": "Data",
+   "label": "الدائرة / الشعبة"
+  },
+  {
+   "description": "اسم القاضي أو الهيئة القضائية.",
+   "fieldname": "judge_bench",
+   "fieldtype": "Data",
+   "label": "القاضي / الهيئة"
+  },
+  {
+   "default": "نظر",
+   "description": "طبيعة الجلسة القضائية.",
+   "fieldname": "hearing_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "نوع الجلسة",
+   "options": "نظر\nمرافعة\nتقديم مذكرة\nنطق بالحكم\nإثبات حضور\nاستجواب\nتنفيذ\nأخرى",
+   "reqd": 1
+  },
+  {
+   "description": "الهدف المباشر من الجلسة.",
+   "fieldname": "hearing_purpose",
+   "fieldtype": "Small Text",
+   "label": "الغرض من الجلسة"
+  },
+  {
+   "description": "ملخص ما تم أثناء الجلسة.",
+   "fieldname": "hearing_notes",
+   "fieldtype": "Text",
+   "label": "ما تم في الجلسة"
+  },
+  {
+   "description": "قرار الجلسة أو نتيجتها العملية.",
+   "fieldname": "outcome_details",
+   "fieldtype": "Text",
+   "label": "القرار / النتيجة"
+  },
+  {
+   "description": "موعد الجلسة التالية إذا تحدد أثناء هذه الجلسة.",
+   "fieldname": "next_hearing_date",
+   "fieldtype": "Date",
+   "label": "الجلسة القادمة"
+  },
+  {
+   "default": "غير مكتمل",
+   "description": "حالة التحضير قبل انعقاد الجلسة.",
+   "fieldname": "preparation_status",
+   "fieldtype": "Select",
+   "label": "حالة التحضير",
+   "options": "غير مكتمل\nقيد التحضير\nمكتمل"
+  },
+  {
+   "description": "المستخدم المسؤول عن متابعة ما بعد الجلسة.",
+   "fieldname": "follow_up_responsible",
+   "fieldtype": "Link",
+   "label": "مسؤول المتابعة",
+   "options": "User"
+  },
+  {
+   "default": "مجدولة",
+   "description": "الحالة الحالية للجلسة.",
+   "fieldname": "hearing_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "حالة الجلسة",
+   "options": "مجدولة\nمؤجلة\nمنعقدة\nملغاة\nبانتظار التأكيد",
+   "reqd": 1
+  },
+  {
+   "fieldname": "procedural_event",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Procedural Event",
+   "options": "Procedural Event",
+   "read_only": 1
+  },
+  {
+   "description": "مرجع صف السجل القديم عند ترحيل بيانات Case History.",
+   "fieldname": "legacy_case_history_row",
+   "fieldtype": "Data",
+   "label": "مرجع السجل القديم",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_calendar_and_gantt": 1,
+ "links": [],
+ "modified": "2026-04-10 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Case Central",
+ "name": "Hearing",
+ "name_case": "Title Case",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Projects User",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "search_fields": "hearing_title,matter,case,court_name",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "hearing_title",
+ "track_changes": 1
+}

@@ -405,6 +405,16 @@
    "link_fieldname": "matter"
   },
   {
+   "group": "Hearings",
+   "link_doctype": "Hearing",
+   "link_fieldname": "matter"
+  },
+  {
+   "group": "Procedural Events",
+   "link_doctype": "Procedural Event",
+   "link_fieldname": "matter"
+  },
+  {
    "group": "Legal Track",
    "link_doctype": "Legal Track",
    "link_fieldname": "matter"

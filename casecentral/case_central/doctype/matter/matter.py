@@ -8,6 +8,7 @@ from frappe.utils import add_days, flt, formatdate, get_datetime, strip_html, to
 
 from erpnext import get_default_company
 from erpnext.setup.doctype.holiday_list.holiday_list import is_holiday
+from casecentral.case_central.doctype.hearing.hearing import get_matter_next_hearing_date
 
 class Matter(Document):
 	def validate(self):
@@ -121,13 +122,7 @@ class Matter(Document):
 		self.last_action = self.get_last_action_summary()
 
 	def get_next_hearing_date(self):
-		next_dates = frappe.get_all(
-			"Case",
-			filters={"matter": self.name, "next_hearing_date": ["is", "set"]},
-			pluck="next_hearing_date",
-		)
-		next_dates = [date for date in next_dates if date]
-		return min(next_dates) if next_dates else None
+		return get_matter_next_hearing_date(self.name)
 
 	def get_last_action_summary(self):
 		latest_case = frappe.get_all(
