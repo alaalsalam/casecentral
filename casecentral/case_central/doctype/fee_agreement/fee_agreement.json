@@ -1,0 +1,208 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-04-10 00:00:00.000000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "agreement_title",
+  "matter",
+  "legal_track",
+  "customer",
+  "customer_name",
+  "column_break_v0s",
+  "company",
+  "currency",
+  "responsible_lawyer",
+  "agreement_status",
+  "pricing_model",
+  "default_billable",
+  "fixed_fee_amount",
+  "periodic_amount",
+  "start_date",
+  "end_date",
+  "notes",
+  "service_rates"
+ ],
+ "fields": [
+  {
+   "default": "FAGR-.YYYY.-.####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "سلسلة الترقيم",
+   "options": "FAGR-.YYYY.-.####"
+  },
+  {
+   "fieldname": "agreement_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "عنوان اتفاقية الأتعاب",
+   "reqd": 1
+  },
+  {
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "الملف القانوني",
+   "options": "Matter",
+   "reqd": 1
+  },
+  {
+   "fieldname": "legal_track",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "المسار القانوني",
+   "options": "Legal Track"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "العميل",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Read Only",
+   "label": "اسم العميل"
+  },
+  {
+   "fieldname": "column_break_v0s",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "الشركة",
+   "options": "Company"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "العملة",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "responsible_lawyer",
+   "fieldtype": "Link",
+   "label": "المحامي المسؤول",
+   "options": "User"
+  },
+  {
+   "default": "مسودة",
+   "fieldname": "agreement_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "حالة الاتفاقية",
+   "options": "مسودة\nنشطة\nمعلقة\nمنتهية\nمغلقة",
+   "reqd": 1
+  },
+  {
+   "default": "بالساعة",
+   "fieldname": "pricing_model",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "نموذج الأتعاب",
+   "options": "مبلغ ثابت\nبالساعة\nدوري\nمرحلي\nنجاح مشروط",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "default_billable",
+   "fieldtype": "Check",
+   "label": "قابل للفوترة افتراضيًا"
+  },
+  {
+   "fieldname": "fixed_fee_amount",
+   "fieldtype": "Currency",
+   "label": "الأتعاب الثابتة",
+   "options": "currency"
+  },
+  {
+   "fieldname": "periodic_amount",
+   "fieldtype": "Currency",
+   "label": "القيمة الدورية",
+   "options": "currency"
+  },
+  {
+   "default": "now",
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "تاريخ البداية"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "تاريخ النهاية"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "ملاحظات الاتفاقية"
+  },
+  {
+   "fieldname": "service_rates",
+   "fieldtype": "Table",
+   "label": "تسعير الخدمات",
+   "options": "Legal Service Rate"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "group": "Legal Service Entry",
+   "link_doctype": "Legal Service Entry",
+   "link_fieldname": "fee_agreement"
+  }
+ ],
+ "modified": "2026-04-10 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Case Central",
+ "name": "Fee Agreement",
+ "name_case": "Title Case",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Projects User",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "search_fields": "agreement_title,matter,customer_name,pricing_model",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "agreement_title",
+ "track_changes": 1
+}
