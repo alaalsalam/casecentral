@@ -1,0 +1,209 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-04-10 00:00:00.000000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "document_title",
+  "document_category",
+  "document_status",
+  "confidentiality_level",
+  "document_date",
+  "matter",
+  "legal_track",
+  "case",
+  "hearing",
+  "procedural_event",
+  "template_name",
+  "primary_file",
+  "external_reference",
+  "version_no",
+  "is_current_version",
+  "source_doctype",
+  "source_name",
+  "review_notes"
+ ],
+ "fields": [
+  {
+   "default": "LDOC-.YYYY.-.####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "سلسلة الترقيم",
+   "options": "LDOC-.YYYY.-.####"
+  },
+  {
+   "fieldname": "document_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "عنوان المستند",
+   "reqd": 1
+  },
+  {
+   "fieldname": "document_category",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "فئة المستند",
+   "options": "Document Category",
+   "reqd": 1
+  },
+  {
+   "default": "مسودة",
+   "fieldname": "document_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "حالة المستند",
+   "options": "مسودة\nقيد المراجعة\nمعتمد\nمُودع\nمُرسل\nمُشارك\nمؤرشف",
+   "reqd": 1
+  },
+  {
+   "default": "لفريق الملف فقط",
+   "fieldname": "confidentiality_level",
+   "fieldtype": "Select",
+   "label": "مستوى السرية",
+   "options": "عام داخل المكتب\nلفريق الملف فقط\nللشركاء فقط\nقابل للمشاركة مع العميل\nغير قابل للمشاركة مطلقًا",
+   "reqd": 1
+  },
+  {
+   "default": "now",
+   "fieldname": "document_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "تاريخ المستند",
+   "reqd": 1
+  },
+  {
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "الملف القانوني",
+   "options": "Matter",
+   "reqd": 1
+  },
+  {
+   "fieldname": "legal_track",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "المسار القانوني",
+   "options": "Legal Track"
+  },
+  {
+   "fieldname": "case",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "القضية القضائية",
+   "options": "Case"
+  },
+  {
+   "fieldname": "hearing",
+   "fieldtype": "Link",
+   "label": "الجلسة",
+   "options": "Hearing"
+  },
+  {
+   "fieldname": "procedural_event",
+   "fieldtype": "Link",
+   "label": "الإجراء القانوني",
+   "options": "Procedural Event"
+  },
+  {
+   "fieldname": "template_name",
+   "fieldtype": "Link",
+   "label": "القالب",
+   "options": "Legal Templates"
+  },
+  {
+   "fieldname": "primary_file",
+   "fieldtype": "Attach",
+   "label": "الملف الأساسي"
+  },
+  {
+   "fieldname": "external_reference",
+   "fieldtype": "Data",
+   "label": "المرجع الخارجي"
+  },
+  {
+   "default": "1",
+   "fieldname": "version_no",
+   "fieldtype": "Int",
+   "label": "رقم النسخة",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_current_version",
+   "fieldtype": "Check",
+   "label": "هي النسخة الحالية"
+  },
+  {
+   "fieldname": "source_doctype",
+   "fieldtype": "Link",
+   "label": "نوع المصدر",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_name",
+   "fieldtype": "Dynamic Link",
+   "label": "المصدر",
+   "options": "source_doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_notes",
+   "fieldtype": "Small Text",
+   "label": "ملاحظات المراجعة"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-10 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Legal Documents",
+ "name": "Legal Document",
+ "name_case": "Title Case",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Projects User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "search_fields": "document_title,matter,case,document_category",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "document_title",
+ "track_changes": 1
+}
