@@ -1,0 +1,199 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-04-10 00:00:00.000000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "event_title",
+  "event_type",
+  "event_status",
+  "matter",
+  "legal_track",
+  "case",
+  "court_case",
+  "event_date",
+  "event_time",
+  "responsible_user",
+  "source_type",
+  "source_reference",
+  "summary",
+  "details",
+  "due_date"
+ ],
+ "fields": [
+  {
+   "default": "PEVT-.YYYY.-.####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "سلسلة الترقيم",
+   "options": "PEVT-.YYYY.-.####"
+  },
+  {
+   "description": "عنوان مختصر يصف الإجراء القانوني.",
+   "fieldname": "event_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "عنوان الإجراء",
+   "reqd": 1
+  },
+  {
+   "default": "جلسة",
+   "description": "تصنيف الإجراء داخل المسار القضائي أو القانوني.",
+   "fieldname": "event_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "نوع الإجراء",
+   "options": "جلسة\nمذكرة\nطلب\nتبليغ\nقرار\nحكم\nاعتراض\nاستئناف\nإجراء تنفيذ\nأخرى",
+   "reqd": 1
+  },
+  {
+   "default": "مجدول",
+   "description": "حالة الإجراء الحالية.",
+   "fieldname": "event_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "حالة الإجراء",
+   "options": "مجدول\nمنجز\nمؤجل\nملغى\nبانتظار الإجراء التالي",
+   "reqd": 1
+  },
+  {
+   "description": "الملف القانوني المرتبط بهذا الإجراء.",
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "الملف القانوني",
+   "options": "Matter",
+   "reqd": 1
+  },
+  {
+   "description": "المسار القانوني المرتبط بهذا الإجراء.",
+   "fieldname": "legal_track",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "المسار القانوني",
+   "options": "Legal Track"
+  },
+  {
+   "description": "القضية القضائية المرتبطة بهذا الإجراء إن وجدت.",
+   "fieldname": "case",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "القضية القضائية",
+   "options": "Case"
+  },
+  {
+   "fetch_from": "case.name",
+   "fieldname": "court_case",
+   "fieldtype": "Read Only",
+   "hidden": 1,
+   "label": "Court Case"
+  },
+  {
+   "default": "now",
+   "description": "تاريخ وقوع الإجراء أو موعده الأساسي.",
+   "fieldname": "event_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "تاريخ الإجراء",
+   "reqd": 1
+  },
+  {
+   "description": "وقت الإجراء عند الحاجة.",
+   "fieldname": "event_time",
+   "fieldtype": "Time",
+   "label": "وقت الإجراء"
+  },
+  {
+   "description": "المستخدم أو المحامي المسؤول عن متابعة الإجراء.",
+   "fieldname": "responsible_user",
+   "fieldtype": "Link",
+   "label": "مسؤول المتابعة",
+   "options": "User"
+  },
+  {
+   "description": "مصدر الإنشاء أو الربط الانتقالي لهذا الإجراء.",
+   "fieldname": "source_type",
+   "fieldtype": "Select",
+   "label": "مصدر الإجراء",
+   "options": "\nManual\nHearing\nLegacy Case History"
+  },
+  {
+   "description": "مرجع السجل الأصلي إذا كان الإجراء ناتجًا عن Hearing أو backfill.",
+   "fieldname": "source_reference",
+   "fieldtype": "Dynamic Link",
+   "label": "المرجع المصدر",
+   "options": "source_type"
+  },
+  {
+   "description": "ملخص قصير للإجراء.",
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "ملخص الإجراء"
+  },
+  {
+   "description": "تفاصيل ما تم أو ما يلزم تنفيذه لاحقًا.",
+   "fieldname": "details",
+   "fieldtype": "Text",
+   "label": "تفاصيل الإجراء"
+  },
+  {
+   "description": "موعد نهائي لاحق مرتبط بهذا الإجراء إن وجد.",
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "الموعد النهائي"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-10 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Case Central",
+ "name": "Procedural Event",
+ "name_case": "Title Case",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Projects User",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "search_fields": "event_title,matter,case,event_type",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "event_title",
+ "track_changes": 1
+}
