@@ -37,7 +37,7 @@ var get_legal_services_to_invoice = function(frm) {
 			selected_matter = matter;
 			var method = "casecentral.utils.get_legal_services_to_invoice";
 			var args = {matter: matter, company: frm.doc.company};
-			var columns = (["service", "reference_name", "reference_type"]);
+			var columns = (["service", "billing_model", "reference_name"]);
 			get_legal_service_items(frm, $results, $placeholder, method, args, columns);
 		}
 		else if(!matter){
@@ -167,7 +167,7 @@ var get_checked_values= function($results) {
 var list_row_data_items = function(head, $row, result) {
     head ? $row.addClass('list-item--head')
         : $row = $(`<div class="list-item-container"
-            data-dn= "${result.reference_name}" data-dt= "${result.reference_type}" data-item= "${result.service}"
+            data-dn= "${result.reference_name}" data-dt= "${result.reference_type}" data-item= "${result.item || result.service}"
             data-rate = ${result.rate}
             data-income-account = "${result.income_account}"
             data-qty = ${result.qty}

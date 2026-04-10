@@ -1,5 +1,8 @@
 import frappe
 from frappe import _
+from casecentral.case_central.doctype.legal_service_entry.legal_service_entry import (
+	sync_legal_service_entry_invoice_state,
+)
 
 def manage_invoice_submit_cancel(doc, method):
 	if doc.items:
@@ -7,6 +10,8 @@ def manage_invoice_submit_cancel(doc, method):
 			if item.get("reference_doctype") and item.get("reference_name"):
 				if frappe.get_meta(item.reference_doctype).has_field("invoiced"):
 					set_invoiced(item, method, doc.name)
+				if item.reference_doctype == "Legal Service Entry":
+					sync_legal_service_entry_invoice_state(item.reference_name)
 
 def set_invoiced(item, method, ref_invoice=None):
     invoiced = False

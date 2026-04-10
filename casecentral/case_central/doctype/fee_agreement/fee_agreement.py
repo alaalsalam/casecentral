@@ -18,7 +18,7 @@ class FeeAgreement(Document):
 			matter_details = frappe.db.get_value(
 				"Matter",
 				self.matter,
-				["customer", "customer_name", "company", "currency", "responsible_lawyer"],
+				["customer", "customer_name", "company", "responsible_lawyer"],
 				as_dict=True,
 			)
 			if matter_details:
@@ -28,10 +28,10 @@ class FeeAgreement(Document):
 					self.customer_name = matter_details.customer_name
 				if not self.company:
 					self.company = matter_details.company
-				if not self.currency:
-					self.currency = matter_details.currency
 				if not self.responsible_lawyer:
 					self.responsible_lawyer = matter_details.responsible_lawyer
+				if not self.currency and matter_details.company:
+					self.currency = frappe.db.get_value("Company", matter_details.company, "default_currency")
 
 		if self.legal_track and not self.matter:
 			self.matter = frappe.db.get_value("Legal Track", self.legal_track, "matter")

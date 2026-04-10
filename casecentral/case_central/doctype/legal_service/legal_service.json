@@ -11,6 +11,8 @@
  "field_order": [
   "disabled",
   "legal_service",
+  "billing_model",
+  "default_billable",
   "item_details_section",
   "item",
   "item_code",
@@ -32,39 +34,54 @@
    "fieldname": "legal_service",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Legal Service",
+   "label": "الخدمة القانونية",
    "reqd": 1,
    "unique": 1
   },
   {
+   "default": "بالساعة",
+   "fieldname": "billing_model",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "نموذج الفوترة الافتراضي",
+   "options": "مبلغ ثابت\nبالساعة\nدوري\nمرحلي\nغير مفوتر",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "default_billable",
+   "fieldtype": "Check",
+   "label": "قابلة للفوترة افتراضيًا"
+  },
+  {
    "fieldname": "item_details_section",
    "fieldtype": "Section Break",
-   "label": "Item Details"
+   "label": "بيانات الصنف"
   },
   {
    "fieldname": "item",
    "fieldtype": "Link",
-   "label": "Item",
+   "label": "الصنف المحاسبي",
    "options": "Item",
    "read_only": 1
   },
   {
    "fieldname": "item_code",
    "fieldtype": "Data",
-   "label": "Item Code",
+   "label": "رمز الصنف",
    "reqd": 1
   },
   {
    "fieldname": "item_group",
    "fieldtype": "Link",
-   "label": "Item Group",
+   "label": "مجموعة الأصناف",
    "options": "Item Group",
    "reqd": 1
   },
   {
    "fieldname": "uom",
    "fieldtype": "Link",
-   "label": "UOM",
+   "label": "وحدة القياس",
    "options": "UOM",
    "reqd": 1
   },
@@ -74,13 +91,13 @@
   },
   {
    "fieldname": "rate",
-   "fieldtype": "Data",
-   "label": "Rate"
+   "fieldtype": "Currency",
+   "label": "السعر الافتراضي"
   },
   {
    "fieldname": "description",
    "fieldtype": "Small Text",
-   "label": "Description"
+   "label": "وصف الخدمة"
   },
   {
    "default": "0",
