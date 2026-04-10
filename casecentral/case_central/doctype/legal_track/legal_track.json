@@ -1,0 +1,174 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-04-10 00:00:00.000000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "track_title",
+  "matter",
+  "customer",
+  "customer_name",
+  "column_break_ewhj",
+  "track_type",
+  "track_status",
+  "responsible_lawyer",
+  "opened_on",
+  "expected_close_date",
+  "parent_legal_track",
+  "track_summary"
+ ],
+ "fields": [
+  {
+   "default": "LTR-.YYYY.-.####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "سلسلة الترقيم",
+   "options": "LTR-.YYYY.-.####"
+  },
+  {
+   "description": "عنوان مختصر يوضح المسار القانوني داخل الملف.",
+   "fieldname": "track_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "اسم المسار القانوني",
+   "reqd": 1,
+   "translatable": 1
+  },
+  {
+   "description": "الملف القانوني الذي ينتمي إليه هذا المسار.",
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "الملف القانوني",
+   "options": "Matter",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "matter.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "العميل",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "matter.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Read Only",
+   "label": "اسم العميل"
+  },
+  {
+   "fieldname": "column_break_ewhj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "نزاع قضائي",
+   "description": "التصنيف التشغيلي للمسار داخل الملف، مثل نزاع قضائي أو تنفيذ أو استشارة.",
+   "fieldname": "track_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "نوع المسار القانوني",
+   "options": "نزاع قضائي\nتنفيذ\nاستشارة\nعقد\nتحصيل\nاستئناف\nصلح وتسوية\nأخرى",
+   "reqd": 1
+  },
+  {
+   "default": "نشط",
+   "description": "الحالة الحالية للمسار القانوني داخل الملف.",
+   "fieldname": "track_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "حالة المسار",
+   "options": "نشط\nمعلق\nمغلق",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "matter.responsible_lawyer",
+   "fieldname": "responsible_lawyer",
+   "fieldtype": "Link",
+   "label": "المحامي المسؤول",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "default": "now",
+   "description": "تاريخ بدء هذا المسار داخل الملف.",
+   "fieldname": "opened_on",
+   "fieldtype": "Date",
+   "label": "تاريخ بدء المسار"
+  },
+  {
+   "description": "تاريخ تقديري لإقفال هذا المسار إن وجد.",
+   "fieldname": "expected_close_date",
+   "fieldtype": "Date",
+   "label": "تاريخ الإقفال المتوقع"
+  },
+  {
+   "description": "يُستخدم عند وجود مسار فرعي أو تابع لمسار قانوني آخر داخل نفس الملف.",
+   "fieldname": "parent_legal_track",
+   "fieldtype": "Link",
+   "label": "المسار الأب",
+   "options": "Legal Track"
+  },
+  {
+   "description": "ملخص مهني يشرح نطاق هذا المسار والغرض منه.",
+   "fieldname": "track_summary",
+   "fieldtype": "Small Text",
+   "label": "ملخص المسار"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-10 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Case Central",
+ "name": "Legal Track",
+ "name_case": "Title Case",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Projects User",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "search_fields": "track_title,matter,customer_name,track_type",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "track_title",
+ "track_changes": 1
+}
