@@ -639,6 +639,8 @@ def ensure_sales_invoice(customer_name, matter_name, item_code):
 	existing = frappe.db.get_value("Sales Invoice", {"customer": customer_name, "matter": matter_name}, "name")
 	if existing:
 		doc = frappe.get_doc("Sales Invoice", existing)
+		if doc.docstatus == 1:
+			return doc
 	else:
 		doc = frappe.new_doc("Sales Invoice")
 		doc.customer = customer_name
