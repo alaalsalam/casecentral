@@ -1,0 +1,59 @@
+{
+ "content": null,
+ "creation": "2026-04-11 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-04-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Case Central",
+ "name": "legal-operations-dashboard",
+ "owner": "Administrator",
+ "page_name": "legal-operations-dashboard",
+ "roles": [
+  {
+   "role": "Projects User"
+  },
+  {
+   "role": "Projects Manager"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "الشريك الإداري"
+  },
+  {
+   "role": "الشريك المهني"
+  },
+  {
+   "role": "مدير المكتب"
+  },
+  {
+   "role": "المحامي"
+  },
+  {
+   "role": "المحامي المتدرب"
+  },
+  {
+   "role": "السكرتير القضائي"
+  },
+  {
+   "role": "مسؤول الفوترة"
+  },
+  {
+   "role": "المحاسب"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "لوحات المتابعة"
+}

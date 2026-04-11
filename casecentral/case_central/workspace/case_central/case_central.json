@@ -23,6 +23,16 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "لوحات المتابعة",
+   "link_count": 0,
+   "link_to": "legal-operations-dashboard",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Client",
    "link_count": 0,
    "link_to": "Customer",
