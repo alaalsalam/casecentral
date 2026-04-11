@@ -162,6 +162,11 @@
    "group": "Legal Service Entry",
    "link_doctype": "Legal Service Entry",
    "link_fieldname": "fee_agreement"
+  },
+  {
+   "group": "Portal",
+   "link_doctype": "Portal Share",
+   "link_fieldname": "share_name"
   }
  ],
  "modified": "2026-04-10 00:00:00.000000",

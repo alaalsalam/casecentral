@@ -190,6 +190,11 @@
    "group": "Legal Documents",
    "link_doctype": "Legal Document",
    "link_fieldname": "hearing"
+  },
+  {
+   "group": "Portal",
+   "link_doctype": "Portal Share",
+   "link_fieldname": "share_name"
   }
  ],
  "modified": "2026-04-10 00:00:00.000000",

@@ -1,0 +1,235 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-04-11 00:00:00.000000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "share_title",
+  "publication_status",
+  "customer",
+  "portal_user",
+  "share_doctype",
+  "share_name",
+  "share_scope",
+  "matter",
+  "legal_track",
+  "case",
+  "published_on",
+  "published_by",
+  "visible_until",
+  "client_visible_title",
+  "client_summary",
+  "allow_download",
+  "allow_client_reply",
+  "internal_notes"
+ ],
+ "fields": [
+  {
+   "description": "عنوان النشر كما يظهر داخليًا في سجل المشاركة.",
+   "fieldname": "share_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "عنوان النشر",
+   "reqd": 1
+  },
+  {
+   "default": "مسودة",
+   "description": "النشر لا يصبح ظاهرًا للعميل إلا عندما تكون الحالة منشور.",
+   "fieldname": "publication_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "حالة النشر",
+   "options": "مسودة\nمنشور\nملغى\nمنتهي",
+   "reqd": 1
+  },
+  {
+   "description": "العميل الذي سيتاح له هذا العنصر عبر البوابة.",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "العميل",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "description": "يمكن تحديد مستخدم بوابة بعينه إذا لزم، وإلا يعتمد الربط على العميل.",
+   "fieldname": "portal_user",
+   "fieldtype": "Link",
+   "label": "مستخدم البوابة",
+   "options": "User"
+  },
+  {
+   "description": "نوع السجل الذي يتم نشره للعميل بشكل صريح.",
+   "fieldname": "share_doctype",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "نوع السجل المنشور",
+   "options": "Matter\nLegal Document\nHearing\nSales Invoice\nFee Agreement",
+   "reqd": 1
+  },
+  {
+   "description": "السجل الفعلي الذي تم اختياره للنشر.",
+   "fieldname": "share_name",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "السجل المنشور",
+   "options": "share_doctype",
+   "reqd": 1
+  },
+  {
+   "description": "تصنيف داخلي يوضح طبيعة العنصر في البوابة.",
+   "fieldname": "share_scope",
+   "fieldtype": "Select",
+   "label": "نطاق النشر",
+   "options": "ملف\nمستند\nجلسة\nفاتورة\nاتفاقية أتعاب",
+   "read_only": 1
+  },
+  {
+   "description": "الملف القانوني المرتبط بالسجل المنشور عند وجوده، ويُستخدم للحوكمة والاستعلام الآمن.",
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "الملف القانوني",
+   "options": "Matter",
+   "read_only": 1
+  },
+  {
+   "description": "المسار القانوني المرتبط بالسجل المنشور عند وجوده.",
+   "fieldname": "legal_track",
+   "fieldtype": "Link",
+   "label": "المسار القانوني",
+   "options": "Legal Track",
+   "read_only": 1
+  },
+  {
+   "description": "القضية القضائية المرتبطة بالسجل المنشور عند وجودها.",
+   "fieldname": "case",
+   "fieldtype": "Link",
+   "label": "القضية القضائية",
+   "options": "Case",
+   "read_only": 1
+  },
+  {
+   "description": "وقت النشر الفعلي عندما تصبح الحالة منشور.",
+   "fieldname": "published_on",
+   "fieldtype": "Datetime",
+   "label": "وقت النشر",
+   "read_only": 1
+  },
+  {
+   "description": "المستخدم الداخلي الذي قام بالنشر.",
+   "fieldname": "published_by",
+   "fieldtype": "Link",
+   "label": "نُشر بواسطة",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "description": "يمكن تحديد تاريخ انتهاء اختياري بعدها يتوقف الظهور في البوابة.",
+   "fieldname": "visible_until",
+   "fieldtype": "Datetime",
+   "label": "مرئي حتى"
+  },
+  {
+   "description": "العنوان الذي سيظهر للعميل بدل العنوان الداخلي إن لزم.",
+   "fieldname": "client_visible_title",
+   "fieldtype": "Data",
+   "label": "العنوان الظاهر للعميل"
+  },
+  {
+   "description": "ملخص مختصر وآمن يمكن عرضه لاحقًا في البوابة.",
+   "fieldname": "client_summary",
+   "fieldtype": "Small Text",
+   "label": "ملخص للعميل"
+  },
+  {
+   "default": "1",
+   "description": "تجهيز مبكر لإتاحة تنزيل الملف أو المستند عند دعم ذلك في البوابة.",
+   "fieldname": "allow_download",
+   "fieldtype": "Check",
+   "label": "يسمح بالتنزيل"
+  },
+  {
+   "default": "0",
+   "description": "تهيئة لاحقة للسماح بتعليق أو رد من العميل على هذا العنصر.",
+   "fieldname": "allow_client_reply",
+   "fieldtype": "Check",
+   "label": "يسمح برد العميل"
+  },
+  {
+   "description": "ملاحظات داخلية حول سبب النشر أو تعليمات التعامل معه.",
+   "fieldname": "internal_notes",
+   "fieldtype": "Small Text",
+   "label": "ملاحظات داخلية"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Case Central",
+ "name": "Portal Share",
+ "name_case": "Title Case",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Projects Manager",
+   "select": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Projects User",
+   "select": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "select": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "select": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "search_fields": "share_title,customer,share_doctype,share_name,portal_user",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "share_title",
+ "track_changes": 1
+}
