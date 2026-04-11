@@ -451,6 +451,7 @@ def ensure_legal_track(matter_name):
 			"matter": matter_name,
 			"track_type": "نزاع قضائي",
 			"track_status": "نشط",
+			"opened_on": nowdate(),
 			"summary": "يمثل هذا المسار مرحلة الدعوى الابتدائية أمام المحكمة التجارية.",
 		}
 	)
@@ -475,6 +476,9 @@ def ensure_court_case(matter_name):
 			"court_name": "المحكمة التجارية الابتدائية - صنعاء",
 			"case_no": "تجاري/1447/23",
 			"subject": "مطالبة بقيمة توريدات ومستحقات عقد تجاري",
+			"date_of_registration": add_days(nowdate(), -10),
+			"date_of_filing": add_days(nowdate(), -8),
+			"next_hearing_date": add_days(nowdate(), 3),
 		}
 	)
 	save_doc(doc)
