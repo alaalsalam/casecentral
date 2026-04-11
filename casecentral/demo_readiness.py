@@ -644,8 +644,8 @@ def ensure_sales_invoice(customer_name, matter_name, item_code):
 	doc.customer = customer_name
 	doc.company = COMPANY
 	doc.currency = "YER"
-	doc.posting_date = add_days(nowdate(), -5)
-	doc.due_date = add_days(nowdate(), -1)
+	doc.posting_date = nowdate()
+	doc.due_date = add_days(nowdate(), 7)
 	doc.set("items", [])
 	doc.append(
 		"items",
