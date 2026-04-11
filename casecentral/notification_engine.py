@@ -112,7 +112,13 @@ def process_task_rule(rule, reference_name=None):
 		fields=["name", "subject", "owner", "exp_end_date", "status", "matter"],
 	):
 		task_row.doctype = "Task"
-		scheduled_for = add_to_date(f"{task_row.exp_end_date} 00:00:00", hours=get_rule_offset_hours(rule), as_datetime=True)
+		scheduled_for = get_datetime(
+			add_to_date(
+			f"{task_row.exp_end_date} 00:00:00",
+			hours=get_rule_offset_hours(rule),
+			as_datetime=True,
+			)
+		)
 		if now < scheduled_for:
 			continue
 
