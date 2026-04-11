@@ -1,0 +1,718 @@
+from contextlib import contextmanager
+
+import frappe
+from frappe.utils import add_days, nowdate, now_datetime
+
+from casecentral import dashboard_api, notification_engine, portal_access
+
+
+COMPANY = "Lawyer Yemen"
+DEMO_CUSTOMER = "شركة الأفق التجارية"
+DEMO_CONTACT_NAME = "سارة علي النعيمي"
+DEMO_CLIENT_EMAIL = "client.demo@lawyer.yemenfrappe.com"
+DEMO_LAWYER_EMAIL = "lawyer.demo@lawyer.yemenfrappe.com"
+DEMO_SECRETARY_EMAIL = "secretary.demo@lawyer.yemenfrappe.com"
+DEMO_BILLING_EMAIL = "billing.demo@lawyer.yemenfrappe.com"
+
+
+def seed_demo_data():
+	results = {"created": {}, "notes": []}
+	ensure_company()
+	refs = ensure_reference_data()
+	users = ensure_internal_demo_users()
+	customer = ensure_customer()
+	portal_user = ensure_portal_user()
+	contact = ensure_contact(customer.name, portal_user.name)
+	update_customer_contact_fields(customer.name, contact.name)
+
+	shareable_matter = ensure_matter(
+		matter_title="ملف نزاع توريد بين شركة الأفق التجارية ومؤسسة السهم السريع",
+		customer=customer.name,
+		service=refs["legal_service"],
+		file_type=refs["file_type"],
+		responsible_lawyer=users["lawyer"],
+		status="Open",
+		priority="مهم",
+		confidentiality_level="قابل للمشاركة مع العميل",
+		summary="ملف قضائي تجاري خاص بمطالبة مالية ناشئة عن إخلال في عقد توريد.",
+		description="يتعلق الملف بمطالبة شركة الأفق التجارية بقيمة توريدات لم يتم سدادها في المدة المتفق عليها.",
+		last_action="تم إعداد مذكرة الرد الأولى واستلام صورة من محضر الجلسة السابقة.",
+	)
+	internal_matter = ensure_matter(
+		matter_title="ملف مراجعة داخلية لعقود الامتثال التجاري",
+		customer=customer.name,
+		service=refs["legal_service"],
+		file_type=refs["file_type"],
+		responsible_lawyer=users["lawyer"],
+		status="Working",
+		priority="عادي",
+		confidentiality_level="لفريق الملف فقط",
+		summary="ملف داخلي غير منشور للعميل لاختبار حدود السرية.",
+		description="مراجعة مبدئية لعقود داخلية، لا ينبغي أن تظهر في البوابة.",
+		last_action="المراجعة الداخلية مستمرة.",
+	)
+
+	legal_track = ensure_legal_track(shareable_matter.name)
+	court_case = ensure_court_case(shareable_matter.name)
+	procedural_event = ensure_procedural_event(shareable_matter.name, legal_track.name, court_case.name)
+	hearing = ensure_hearing(shareable_matter.name, legal_track.name, court_case.name, users["secretary"], procedural_event.name)
+	document = ensure_legal_document(shareable_matter.name, legal_track.name, court_case.name, hearing.name, procedural_event.name, refs["document_category"])
+	fee_agreement = ensure_fee_agreement(shareable_matter.name, legal_track.name, customer.name, users["lawyer"])
+	service_entry = ensure_legal_service_entry(shareable_matter.name, legal_track.name, court_case.name, fee_agreement.name, refs["legal_service"])
+	task = ensure_task(shareable_matter.name, court_case.name, users["lawyer"])
+	invoice = ensure_sales_invoice(customer.name, shareable_matter.name, refs["item_code"])
+
+	shares = {
+		"matter": ensure_portal_share("Matter", shareable_matter.name, customer.name, portal_user.name, "ملفي القضائي الرئيسي", "تم نشر تفاصيل الملف الأساسي لمتابعتك."),
+		"hearing": ensure_portal_share("Hearing", hearing.name, customer.name, portal_user.name, "الجلسة القادمة", "تمت إضافة الجلسة القادمة إلى بوابتك."),
+		"document": ensure_portal_share("Legal Document", document.name, customer.name, portal_user.name, "المذكرة القانونية المعتمدة", "تمت مشاركة نسخة معتمدة من المذكرة القانونية."),
+		"fee_agreement": ensure_portal_share("Fee Agreement", fee_agreement.name, customer.name, portal_user.name, "اتفاقية الأتعاب", "تم نشر اتفاقية الأتعاب المعتمدة لمرجعك."),
+		"invoice": ensure_portal_share("Sales Invoice", invoice.name, customer.name, portal_user.name, "الفاتورة الأولى", "تم نشر الفاتورة الأولية المرتبطة بالملف."),
+	}
+
+	process_notification_baseline(hearing.name, invoice.name, task.name)
+
+	results["created"] = {
+		"customer": customer.name,
+		"contact": contact.name,
+		"portal_user": portal_user.name,
+		"lawyer_user": users["lawyer"],
+		"secretary_user": users["secretary"],
+		"billing_user": users["billing"],
+		"shareable_matter": shareable_matter.name,
+		"internal_matter": internal_matter.name,
+		"legal_track": legal_track.name,
+		"court_case": court_case.name,
+		"procedural_event": procedural_event.name,
+		"hearing": hearing.name,
+		"legal_document": document.name,
+		"fee_agreement": fee_agreement.name,
+		"legal_service_entry": service_entry.name,
+		"task": task.name,
+		"sales_invoice": invoice.name,
+		"portal_shares": {key: value.name for key, value in shares.items()},
+	}
+	results["notes"].append("البيانات التجريبية قابلة لإعادة التشغيل، وتُحدَّث إذا كانت موجودة مسبقًا.")
+	return results
+
+
+def run_final_smoke_test():
+	seed = seed_demo_data()
+	created = seed["created"]
+	results = []
+
+	def add_result(key, title, passed, details, follow_up=False):
+		results.append(
+			{
+				"key": key,
+				"title": title,
+				"status": "Needs follow-up" if follow_up else ("Passed" if passed else "Failed"),
+				"details": details,
+			}
+		)
+
+	shareable_matter = frappe.get_doc("Matter", created["shareable_matter"])
+	internal_matter = frappe.get_doc("Matter", created["internal_matter"])
+	legal_track = frappe.get_doc("Legal Track", created["legal_track"])
+	court_case = frappe.get_doc("Case", created["court_case"])
+	hearing = frappe.get_doc("Hearing", created["hearing"])
+	procedural_event = frappe.get_doc("Procedural Event", created["procedural_event"])
+	document = frappe.get_doc("Legal Document", created["legal_document"])
+	fee_agreement = frappe.get_doc("Fee Agreement", created["fee_agreement"])
+	service_entry = frappe.get_doc("Legal Service Entry", created["legal_service_entry"])
+	invoice = frappe.get_doc("Sales Invoice", created["sales_invoice"])
+
+	add_result(
+		"matter",
+		"فتح وعرض Matter",
+		bool(shareable_matter.name and shareable_matter.customer == DEMO_CUSTOMER),
+		f"الملف الأساسي {shareable_matter.name} مرتبط بالعميل {shareable_matter.customer}، والملف الداخلي {internal_matter.name} موجود لاختبار السرية.",
+	)
+	add_result(
+		"structure",
+		"Legal Track / Case structure",
+		legal_track.matter == shareable_matter.name and court_case.matter == shareable_matter.name,
+		f"المسار {legal_track.name} والقضية {court_case.name} مرتبطان بالملف المركزي.",
+	)
+	add_result(
+		"hearing_procedural",
+		"Hearing / Procedural Event flow",
+		hearing.matter == shareable_matter.name and procedural_event.case == court_case.name,
+		f"الجلسة {hearing.name} والإجراء {procedural_event.name} مرتبطان بالملف والمسار والقضية.",
+	)
+	add_result(
+		"documents",
+		"Legal Document registry",
+		document.matter == shareable_matter.name and document.document_status in {"معتمد", "مُشارك"},
+		f"المستند {document.name} مصنف ضمن {document.document_category} ومربوط بالجلسة والإجراء القانوني.",
+	)
+	add_result(
+		"finance_core",
+		"Fee Agreement + Legal Service Entry",
+		fee_agreement.matter == shareable_matter.name and service_entry.fee_agreement == fee_agreement.name,
+		f"اتفاقية الأتعاب {fee_agreement.name} وسجل الخدمة {service_entry.name} مرتبطان بالملف نفسه.",
+	)
+	add_result(
+		"invoice_linkage",
+		"Invoice linkage",
+		frappe.db.get_value("Sales Invoice", invoice.name, "matter") == shareable_matter.name,
+		f"الفاتورة {invoice.name} مرتبطة بالملف {shareable_matter.name}.",
+	)
+
+	portal_query_guard = frappe.get_attr("casecentral.permissions.get_permission_query_conditions_for_matter")(user=DEMO_CLIENT_EMAIL)
+	published_for_portal = portal_access.get_published_shares_for_user(DEMO_CLIENT_EMAIL)
+	portal_payload = portal_access.get_portal_page_payload(DEMO_CLIENT_EMAIL)
+	add_result(
+		"permissions",
+		"Permissions / confidentiality baseline",
+		portal_query_guard == "1=0" and len(published_for_portal) >= 5 and all(row["share_name"] != internal_matter.name for row in published_for_portal),
+		f"مستخدم البوابة لا يملك وصولًا داخليًا مباشرًا، ويرى {len(published_for_portal)} عناصر منشورة فقط.",
+	)
+
+	notification_count = frappe.db.count("Case Notification Log", {"reference_name": ["in", [hearing.name, invoice.name, created['task']]]})
+	add_result(
+		"notification_engine",
+		"Notification Engine baseline",
+		notification_count >= 2,
+		f"تم إنشاء {notification_count} سجلًا في Case Notification Log لعناصر السيناريو الأساسية.",
+		follow_up=notification_count < 3,
+	)
+
+	dashboard_checks = {}
+	for user in [created["lawyer_user"], created["secretary_user"], created["billing_user"]]:
+		with as_user(user):
+			payload = dashboard_api.get_dashboard_payload()
+		dashboard_checks[user] = payload.get("dashboard_key")
+	add_result(
+		"dashboards",
+		"Role-based dashboards",
+		set(dashboard_checks.values()) == {"lawyer", "secretary", "finance"},
+		f"نتائج أدوار اللوحات: {dashboard_checks}.",
+	)
+
+	add_result(
+		"portal_share",
+		"Portal Share model",
+		frappe.db.count("Portal Share", {"customer": DEMO_CUSTOMER, "publication_status": "منشور"}) >= 5,
+		f"تم إنشاء Portal Shares فعلية للملف والجلسة والمستند والاتفاقية والفاتورة.",
+	)
+
+	add_result(
+		"portal_phase1",
+		"Client Portal Phase 1",
+		len(portal_payload["matters"]) == 1 and len(portal_payload["documents"]) >= 1 and len(portal_payload["invoices"]) >= 1,
+		f"البوابة تعرض {len(portal_payload['matters'])} ملفًا منشورًا و{len(portal_payload['documents'])} مستندًا و{len(portal_payload['invoices'])} فاتورة.",
+	)
+
+	portal_notifications = portal_payload.get("notifications", [])
+	add_result(
+		"portal_notifications",
+		"Portal notifications baseline",
+		len(portal_notifications) >= 5,
+		f"يوجد {len(portal_notifications)} إشعارًا بوابيًا ناتجًا عن عمليات النشر.",
+	)
+
+	return {"seed": seed, "results": results, "generated_at": now_datetime()}
+
+
+def ensure_company():
+	if not frappe.db.exists("Company", COMPANY):
+		frappe.throw(f"Company {COMPANY} غير موجودة على الموقع.")
+
+
+def ensure_reference_data():
+	item_code = ensure_service_item()
+	legal_service = ensure_legal_service(item_code)
+	file_type = ensure_file_type()
+	document_category = ensure_document_category()
+	return {
+		"item_code": item_code,
+		"legal_service": legal_service,
+		"file_type": file_type,
+		"document_category": document_category,
+	}
+
+
+def ensure_internal_demo_users():
+	return {
+		"lawyer": ensure_system_user(DEMO_LAWYER_EMAIL, "أحمد", "القيسي", ["Projects User", "المحامي"]),
+		"secretary": ensure_system_user(DEMO_SECRETARY_EMAIL, "هالة", "الصبري", ["Projects User", "السكرتير القضائي"]),
+		"billing": ensure_system_user(DEMO_BILLING_EMAIL, "مها", "الحداد", ["Accounts User", "مسؤول الفوترة"]),
+	}
+
+
+def ensure_portal_user():
+	return ensure_user(
+		DEMO_CLIENT_EMAIL,
+		first_name="سارة",
+		last_name="النعيمي",
+		user_type="Website User",
+		role_names=[],
+	)
+
+
+def ensure_system_user(email, first_name, last_name, role_names):
+	user = ensure_user(email, first_name=first_name, last_name=last_name, user_type="System User", role_names=role_names)
+	return user.name
+
+
+def ensure_user(email, first_name, last_name, user_type, role_names):
+	if frappe.db.exists("User", email):
+		user = frappe.get_doc("User", email)
+	else:
+		user = frappe.get_doc(
+			{
+				"doctype": "User",
+				"email": email,
+				"first_name": first_name,
+				"last_name": last_name,
+				"enabled": 1,
+				"send_welcome_email": 0,
+				"user_type": user_type,
+			}
+		)
+		user.flags.no_welcome_mail = True
+		user.insert(ignore_permissions=True)
+
+	user.first_name = first_name
+	user.last_name = last_name
+	user.user_type = user_type
+	user.enabled = 1
+	set_user_roles(user, role_names)
+	user.save(ignore_permissions=True)
+	return user
+
+
+def set_user_roles(user, role_names):
+	existing = {row.role for row in user.roles}
+	for role_name in role_names:
+		if frappe.db.exists("Role", role_name) and role_name not in existing:
+			user.append("roles", {"role": role_name})
+
+
+def ensure_customer():
+	name = frappe.db.get_value("Customer", {"customer_name": DEMO_CUSTOMER}, "name")
+	if name:
+		customer = frappe.get_doc("Customer", name)
+	else:
+		customer = frappe.get_doc(
+			{
+				"doctype": "Customer",
+				"customer_name": DEMO_CUSTOMER,
+				"customer_group": "تجاري",
+				"territory": "Yemen",
+				"customer_type": "Company",
+			}
+		)
+		customer.insert(ignore_permissions=True)
+	return customer
+
+
+def ensure_contact(customer_name, portal_user_email):
+	existing = frappe.db.get_value("Contact", {"email_id": DEMO_CLIENT_EMAIL}, "name")
+	if existing:
+		contact = frappe.get_doc("Contact", existing)
+	else:
+		contact = frappe.get_doc(
+			{
+				"doctype": "Contact",
+				"first_name": "سارة",
+				"last_name": "النعيمي",
+				"user": portal_user_email,
+				"email_id": DEMO_CLIENT_EMAIL,
+				"mobile_no": "777000111",
+				"is_primary_contact": 1,
+				"links": [{"link_doctype": "Customer", "link_name": customer_name}],
+			}
+		)
+		contact.insert(ignore_permissions=True)
+
+	if not any(link.link_doctype == "Customer" and link.link_name == customer_name for link in contact.links):
+		contact.append("links", {"link_doctype": "Customer", "link_name": customer_name})
+	contact.user = portal_user_email
+	contact.email_id = DEMO_CLIENT_EMAIL
+	contact.mobile_no = "777000111"
+	contact.save(ignore_permissions=True)
+	return contact
+
+
+def update_customer_contact_fields(customer_name, contact_name):
+	customer = frappe.get_doc("Customer", customer_name)
+	customer.customer_primary_contact = contact_name
+	customer.mobile_no = "777000111"
+	customer.email_id = DEMO_CLIENT_EMAIL
+	customer.save(ignore_permissions=True)
+
+
+def ensure_service_item():
+	item_code = "DEMO-LEGAL-SERVICE"
+	if frappe.db.exists("Item", item_code):
+		item = frappe.get_doc("Item", item_code)
+	else:
+		item = frappe.get_doc(
+			{
+				"doctype": "Item",
+				"item_code": item_code,
+				"item_name": "خدمة تمثيل قضائي تجريبية",
+				"is_stock_item": 0,
+				"item_group": "الخدمات",
+				"stock_uom": "Nos",
+			}
+		)
+		item.insert(ignore_permissions=True)
+	return item_code
+
+
+def ensure_legal_service(item_code):
+	name = frappe.db.get_value("Legal Service", {"legal_service": "التمثيل القضائي التجاري"}, "name")
+	if name:
+		doc = frappe.get_doc("Legal Service", name)
+	else:
+		doc = frappe.get_doc(
+			{
+				"doctype": "Legal Service",
+				"legal_service": "التمثيل القضائي التجاري",
+				"billing_model": "مبلغ ثابت",
+				"default_billable": 1,
+				"item": item_code,
+				"item_code": item_code,
+				"item_group": "الخدمات",
+				"uom": "Nos",
+				"rate": 250000,
+				"description": "خدمة قانونية تجريبية لعرض مسار النزاع القضائي التجاري.",
+			}
+		)
+		doc.insert(ignore_permissions=True)
+	return doc.name
+
+
+def ensure_file_type():
+	name = frappe.db.get_value("File Type", {"file_type": "قضية تجارية"}, "name")
+	if name:
+		return name
+	doc = frappe.get_doc({"doctype": "File Type", "file_type": "قضية تجارية", "abbr": "تجاري"})
+	doc.insert(ignore_permissions=True)
+	return doc.name
+
+
+def ensure_document_category():
+	name = frappe.db.get_value("Document Category", {"category_name": "مذكرة قانونية"}, "name")
+	if name:
+		return name
+	doc = frappe.get_doc(
+		{
+			"doctype": "Document Category",
+			"category_name": "مذكرة قانونية",
+			"category_scope": "عام",
+			"default_confidentiality": "قابل للمشاركة مع العميل",
+		}
+	)
+	doc.insert(ignore_permissions=True)
+	return doc.name
+
+
+def ensure_matter(**kwargs):
+	name = frappe.db.get_value("Matter", {"matter_title": kwargs["matter_title"]}, "name")
+	if name:
+		doc = frappe.get_doc("Matter", name)
+	else:
+		doc = frappe.new_doc("Matter")
+	doc.update(
+		{
+			"matter_title": kwargs["matter_title"],
+			"customer": kwargs["customer"],
+			"company": COMPANY,
+			"service": kwargs["service"],
+			"file_type": kwargs["file_type"],
+			"status": kwargs["status"],
+			"priority": kwargs["priority"],
+			"confidentiality_level": kwargs["confidentiality_level"],
+			"responsible_lawyer": kwargs["responsible_lawyer"],
+			"posting_date": nowdate(),
+			"summary": kwargs["summary"],
+			"description": kwargs["description"],
+			"last_action": kwargs["last_action"],
+			"next_hearing_date": add_days(nowdate(), 3) if kwargs["confidentiality_level"] == "قابل للمشاركة مع العميل" else None,
+		}
+	)
+	save_doc(doc)
+	return doc
+
+
+def ensure_legal_track(matter_name):
+	name = frappe.db.get_value("Legal Track", {"matter": matter_name, "track_title": "مسار التقاضي الابتدائي"}, "name")
+	if name:
+		doc = frappe.get_doc("Legal Track", name)
+	else:
+		doc = frappe.new_doc("Legal Track")
+	doc.update(
+		{
+			"track_title": "مسار التقاضي الابتدائي",
+			"matter": matter_name,
+			"track_type": "نزاع قضائي",
+			"track_status": "نشط",
+			"summary": "يمثل هذا المسار مرحلة الدعوى الابتدائية أمام المحكمة التجارية.",
+		}
+	)
+	save_doc(doc)
+	return doc
+
+
+def ensure_court_case(matter_name):
+	name = frappe.db.get_value("Case", {"matter": matter_name, "petitioner": DEMO_CUSTOMER}, "name")
+	if name:
+		doc = frappe.get_doc("Case", name)
+	else:
+		doc = frappe.new_doc("Case")
+	doc.update(
+		{
+			"matter": matter_name,
+			"petitioner": DEMO_CUSTOMER,
+			"respondent": "مؤسسة السهم السريع للمقاولات",
+			"court_case_role": "الدعوى الأصلية",
+			"status": "InProgress",
+			"representing": "Plaintiff",
+			"court_name": "المحكمة التجارية الابتدائية - صنعاء",
+			"case_no": "تجاري/1447/23",
+			"subject": "مطالبة بقيمة توريدات ومستحقات عقد تجاري",
+		}
+	)
+	save_doc(doc)
+	return doc
+
+
+def ensure_procedural_event(matter_name, legal_track_name, case_name):
+	name = frappe.db.get_value("Procedural Event", {"matter": matter_name, "event_title": "إيداع مذكرة الرد الأولى"}, "name")
+	if name:
+		doc = frappe.get_doc("Procedural Event", name)
+	else:
+		doc = frappe.new_doc("Procedural Event")
+	doc.update(
+		{
+			"event_title": "إيداع مذكرة الرد الأولى",
+			"event_type": "مذكرة",
+			"event_status": "منجز",
+			"matter": matter_name,
+			"legal_track": legal_track_name,
+			"case": case_name,
+			"event_date": add_days(nowdate(), -2),
+			"summary": "تم إيداع مذكرة الرد الأولى مع حافظة مستندات مختصرة.",
+			"source_type": "إدخال يدوي",
+		}
+	)
+	save_doc(doc)
+	return doc
+
+
+def ensure_hearing(matter_name, legal_track_name, case_name, secretary_user, procedural_event_name):
+	name = frappe.db.get_value("Hearing", {"matter": matter_name, "hearing_title": "جلسة نظر أولى"}, "name")
+	if name:
+		doc = frappe.get_doc("Hearing", name)
+	else:
+		doc = frappe.new_doc("Hearing")
+	doc.update(
+		{
+			"hearing_title": "جلسة نظر أولى",
+			"matter": matter_name,
+			"legal_track": legal_track_name,
+			"case": case_name,
+			"hearing_date": add_days(nowdate(), 3),
+			"hearing_time": "10:00:00",
+			"court_name": "المحكمة التجارية الابتدائية - صنعاء",
+			"chamber": "الدائرة الثانية",
+			"judge_bench": "القاضي/ خالد المقطري",
+			"hearing_type": "نظر",
+			"hearing_purpose": "سماع طلبات الخصوم وتأكيد المرفقات الأساسية.",
+			"preparation_status": "قيد التحضير",
+			"follow_up_responsible": secretary_user,
+			"hearing_status": "مجدولة",
+			"procedural_event": procedural_event_name,
+		}
+	)
+	save_doc(doc)
+	return doc
+
+
+def ensure_legal_document(matter_name, legal_track_name, case_name, hearing_name, procedural_event_name, category_name):
+	name = frappe.db.get_value("Legal Document", {"matter": matter_name, "document_title": "مذكرة رد أولى"}, "name")
+	if name:
+		doc = frappe.get_doc("Legal Document", name)
+	else:
+		doc = frappe.new_doc("Legal Document")
+	doc.update(
+		{
+			"document_title": "مذكرة رد أولى",
+			"document_category": category_name,
+			"document_status": "معتمد",
+			"confidentiality_level": "قابل للمشاركة مع العميل",
+			"document_date": add_days(nowdate(), -1),
+			"matter": matter_name,
+			"legal_track": legal_track_name,
+			"case": case_name,
+			"hearing": hearing_name,
+			"procedural_event": procedural_event_name,
+			"review_notes": "نسخة معتمدة للنشر في البوابة دون ملاحظات داخلية.",
+		}
+	)
+	save_doc(doc)
+	return doc
+
+
+def ensure_fee_agreement(matter_name, legal_track_name, customer_name, lawyer_user):
+	name = frappe.db.get_value("Fee Agreement", {"matter": matter_name, "agreement_title": "اتفاقية أتعاب التقاضي التجاري"}, "name")
+	if name:
+		doc = frappe.get_doc("Fee Agreement", name)
+	else:
+		doc = frappe.new_doc("Fee Agreement")
+	doc.update(
+		{
+			"agreement_title": "اتفاقية أتعاب التقاضي التجاري",
+			"matter": matter_name,
+			"legal_track": legal_track_name,
+			"customer": customer_name,
+			"company": COMPANY,
+			"currency": "YER",
+			"responsible_lawyer": lawyer_user,
+			"agreement_status": "نشطة",
+			"pricing_model": "مبلغ ثابت",
+			"default_billable": 1,
+			"fixed_fee_amount": 250000,
+			"start_date": nowdate(),
+			"notes": "اتفاقية أتعاب تجريبية لمرحلة التقاضي الابتدائي.",
+		}
+	)
+	save_doc(doc)
+	return doc
+
+
+def ensure_legal_service_entry(matter_name, legal_track_name, case_name, agreement_name, legal_service_name):
+	name = frappe.db.get_value("Legal Service Entry", {"matter": matter_name, "fee_agreement": agreement_name}, "name")
+	if name:
+		doc = frappe.get_doc("Legal Service Entry", name)
+	else:
+		doc = frappe.new_doc("Legal Service Entry")
+	doc.update(
+		{
+			"matter": matter_name,
+			"legal_track": legal_track_name,
+			"case": case_name,
+			"fee_agreement": agreement_name,
+			"legal_service": legal_service_name,
+			"billing_model": "مبلغ ثابت",
+			"billable": 1,
+			"posting_date": nowdate(),
+			"qty": 1,
+			"rate": 250000,
+		}
+	)
+	save_doc(doc)
+	return doc
+
+
+def ensure_task(matter_name, case_name, owner):
+	existing = frappe.db.get_value("Task", {"subject": "متابعة استلام أصل العقد من العميل"}, "name")
+	if existing:
+		doc = frappe.get_doc("Task", existing)
+	else:
+		doc = frappe.new_doc("Task")
+	doc.update(
+		{
+			"subject": "متابعة استلام أصل العقد من العميل",
+			"status": "Open",
+			"priority": "Medium",
+			"owner": owner,
+			"exp_end_date": add_days(nowdate(), -1),
+			"matter": matter_name,
+			"case": case_name,
+			"description": "مهمة تجريبية لاختبار التنبيهات واللوحات المرتبطة بالمتابعة.",
+		}
+	)
+	save_doc(doc)
+	return doc
+
+
+def ensure_sales_invoice(customer_name, matter_name, item_code):
+	existing = frappe.db.get_value("Sales Invoice", {"customer": customer_name, "matter": matter_name}, "name")
+	if existing:
+		doc = frappe.get_doc("Sales Invoice", existing)
+		return doc
+
+	doc = frappe.new_doc("Sales Invoice")
+	doc.customer = customer_name
+	doc.company = COMPANY
+	doc.currency = "YER"
+	doc.posting_date = add_days(nowdate(), -5)
+	doc.due_date = add_days(nowdate(), -1)
+	doc.set("items", [])
+	doc.append(
+		"items",
+		{
+			"item_code": item_code,
+			"item_name": "خدمة تمثيل قضائي تجريبية",
+			"qty": 1,
+			"rate": 250000,
+			"amount": 250000,
+			"reference_doctype": "Legal Service Entry",
+			"reference_name": frappe.db.get_value("Legal Service Entry", {"matter": matter_name}, "name"),
+		},
+	)
+	doc.matter = matter_name
+	doc.set_missing_values()
+	doc.calculate_taxes_and_totals()
+	doc.insert(ignore_permissions=True)
+	try:
+		doc.submit()
+	except Exception:
+		frappe.db.rollback()
+		doc = frappe.get_doc("Sales Invoice", doc.name)
+	return doc
+
+
+def ensure_portal_share(doctype, reference_name, customer_name, portal_user_email, title, summary):
+	existing = frappe.db.get_value("Portal Share", {"share_doctype": doctype, "share_name": reference_name, "customer": customer_name}, "name")
+	if existing:
+		doc = frappe.get_doc("Portal Share", existing)
+	else:
+		doc = frappe.new_doc("Portal Share")
+	doc.update(
+		{
+			"share_doctype": doctype,
+			"share_name": reference_name,
+			"customer": customer_name,
+			"portal_user": portal_user_email,
+			"client_visible_title": title,
+			"client_summary": summary,
+			"publication_status": "منشور",
+			"allow_download": 0,
+			"allow_client_reply": 0,
+		}
+	)
+	save_doc(doc)
+	return doc
+
+
+def process_notification_baseline(hearing_name, invoice_name, task_name):
+	for reference_doctype, reference_name in [
+		("Hearing", hearing_name),
+		("Sales Invoice", invoice_name),
+		("Task", task_name),
+	]:
+		notification_engine.process_document_event(reference_doctype, reference_name)
+
+
+def save_doc(doc):
+	if doc.is_new():
+		doc.insert(ignore_permissions=True)
+	else:
+		doc.save(ignore_permissions=True)
+	return doc
+
+
+@contextmanager
+def as_user(user):
+	current = frappe.session.user
+	frappe.set_user(user)
+	try:
+		yield
+	finally:
+		frappe.set_user(current)
