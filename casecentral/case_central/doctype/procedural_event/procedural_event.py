@@ -7,6 +7,15 @@ from frappe.model.document import Document
 from frappe.utils import today
 
 
+HEARING_TO_EVENT_STATUS = {
+	"مجدولة": "مجدول",
+	"مؤجلة": "مؤجل",
+	"منعقدة": "منجز",
+	"ملغاة": "ملغى",
+	"بانتظار التأكيد": "بانتظار الإجراء التالي",
+}
+
+
 class ProceduralEvent(Document):
 	def validate(self):
 		self.set_event_defaults()
@@ -74,7 +83,7 @@ def create_or_update_linked_event(hearing_doc):
 		"event_title": hearing_doc.hearing_title,
 		"event_date": hearing_doc.hearing_date,
 		"event_time": hearing_doc.hearing_time,
-		"event_status": hearing_doc.hearing_status,
+		"event_status": HEARING_TO_EVENT_STATUS.get(hearing_doc.hearing_status, "مجدول"),
 		"summary": hearing_doc.hearing_purpose,
 		"details": hearing_doc.outcome_details or hearing_doc.hearing_notes,
 		"responsible_user": hearing_doc.follow_up_responsible,
