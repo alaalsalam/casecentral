@@ -150,7 +150,13 @@ def process_invoice_rule(rule, reference_name=None):
 		fields=["name", "customer_name", "owner", "due_date", "status", "outstanding_amount", "matter"],
 	):
 		invoice_row.doctype = "Sales Invoice"
-		scheduled_for = add_to_date(f"{invoice_row.due_date} 00:00:00", hours=get_rule_offset_hours(rule), as_datetime=True)
+		scheduled_for = get_datetime(
+			add_to_date(
+				f"{invoice_row.due_date} 00:00:00",
+				hours=get_rule_offset_hours(rule),
+				as_datetime=True,
+			)
+		)
 		if now < scheduled_for:
 			continue
 

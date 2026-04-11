@@ -666,8 +666,8 @@ def ensure_sales_invoice(customer_name, matter_name, item_code):
 	try:
 		doc.submit()
 	except Exception:
-		frappe.db.rollback()
-		doc = frappe.get_doc("Sales Invoice", doc.name)
+		if frappe.db.exists("Sales Invoice", doc.name):
+			doc = frappe.get_doc("Sales Invoice", doc.name)
 	return doc
 
 
