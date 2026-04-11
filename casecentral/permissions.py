@@ -338,7 +338,9 @@ def _get_access_context(user):
 	partner = full_firm or bool(roles & PARTNER_ROLES)
 	legal = full_firm or bool(roles & LEGAL_ACCESS_ROLES)
 	finance = full_firm or bool(roles & FINANCE_ACCESS_ROLES)
-	portal = user == "Guest" or is_website_user or bool(roles & PORTAL_ROLES) or "Portal User" in roles
+	portal = (not full_firm) and (
+		user == "Guest" or is_website_user or bool(roles & PORTAL_ROLES) or "Portal User" in roles
+	)
 	return {
 		"roles": roles,
 		"full_firm": full_firm,
