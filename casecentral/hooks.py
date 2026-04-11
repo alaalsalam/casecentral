@@ -188,13 +188,27 @@ after_install = "casecentral.install.after_install"
 # -----------
 # Permissions evaluated in scripted ways
 
-# permission_query_conditions = {
-#	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-#	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
+permission_query_conditions = {
+	"Matter": "casecentral.permissions.get_permission_query_conditions_for_matter",
+	"Legal Track": "casecentral.permissions.get_permission_query_conditions_for_legal_track",
+	"Case": "casecentral.permissions.get_permission_query_conditions_for_case",
+	"Hearing": "casecentral.permissions.get_permission_query_conditions_for_hearing",
+	"Procedural Event": "casecentral.permissions.get_permission_query_conditions_for_procedural_event",
+	"Legal Document": "casecentral.permissions.get_permission_query_conditions_for_legal_document",
+	"Fee Agreement": "casecentral.permissions.get_permission_query_conditions_for_fee_agreement",
+	"Legal Service Entry": "casecentral.permissions.get_permission_query_conditions_for_legal_service_entry",
+}
+
+has_permission = {
+	"Matter": "casecentral.permissions.has_permission_for_matter",
+	"Legal Track": "casecentral.permissions.has_permission_for_legal_track",
+	"Case": "casecentral.permissions.has_permission_for_case",
+	"Hearing": "casecentral.permissions.has_permission_for_hearing",
+	"Procedural Event": "casecentral.permissions.has_permission_for_procedural_event",
+	"Legal Document": "casecentral.permissions.has_permission_for_legal_document",
+	"Fee Agreement": "casecentral.permissions.has_permission_for_fee_agreement",
+	"Legal Service Entry": "casecentral.permissions.has_permission_for_legal_service_entry",
+}
 
 # DocType Class
 # ---------------
