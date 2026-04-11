@@ -1,13 +1,13 @@
 {
  "charts": [],
- "content": "[{\"id\":\"zkQlSSmwUA\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Case Central</span>\",\"col\":12}},{\"id\":\"DWgn1wYllm\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Customer\",\"col\":3}},{\"id\":\"PAyPv1xREA\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Matter\",\"col\":3}},{\"id\":\"Bf8EmZW4X1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Case\",\"col\":3}},{\"id\":\"RfdbBJE5--\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Caveat\",\"col\":3}},{\"id\":\"Uk5zrabl7W\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Task\",\"col\":3}},{\"id\":\"8Gw3-JUC-s\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Dashboard\",\"col\":3}},{\"id\":\"CffZAne9zA\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"r84gKKGl3v\",\"type\":\"card\",\"data\":{\"card_name\":\"Matter Management\",\"col\":4}},{\"id\":\"IAqlYA_j7W\",\"type\":\"card\",\"data\":{\"card_name\":\"Case Management\",\"col\":4}},{\"id\":\"pGvcbAvNtp\",\"type\":\"card\",\"data\":{\"card_name\":\"Appointments\",\"col\":4}},{\"id\":\"vo9eEh5vWO\",\"type\":\"card\",\"data\":{\"card_name\":\"Operations\",\"col\":4}},{\"id\":\"CLmoYTPsPU\",\"type\":\"card\",\"data\":{\"card_name\":\"Quality Management\",\"col\":4}},{\"id\":\"RQvtolJSLV\",\"type\":\"card\",\"data\":{\"card_name\":\"Books and Journals\",\"col\":4}},{\"id\":\"k-bGe7ImE9\",\"type\":\"card\",\"data\":{\"card_name\":\"Masters\",\"col\":4}},{\"id\":\"RxQvZZH7ME\",\"type\":\"card\",\"data\":{\"card_name\":\"Setup\",\"col\":4}},{\"id\":\"2phxWUdck8\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}}]",
- "creation": "2022-12-27 17:17:22.857757",
+ "content": "[{\"id\":\"header-Case Central\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">العمليات القانونية</span>\",\"col\":12}},{\"id\":\"shortcut-1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"العميل\",\"col\":3}},{\"id\":\"shortcut-2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"الملف\",\"col\":3}},{\"id\":\"shortcut-3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"القضية القضائية\",\"col\":3}},{\"id\":\"shortcut-4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"الجلسة\",\"col\":3}},{\"id\":\"shortcut-5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"المستند القانوني\",\"col\":3}},{\"id\":\"shortcut-6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"لوحات المتابعة\",\"col\":3}},{\"id\":\"spacer\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"card-1\",\"type\":\"card\",\"data\":{\"card_name\":\"التشغيل القانوني\",\"col\":4}},{\"id\":\"card-2\",\"type\":\"card\",\"data\":{\"card_name\":\"المتابعة والتنفيذ\",\"col\":4}},{\"id\":\"card-3\",\"type\":\"card\",\"data\":{\"card_name\":\"المستندات والأتعاب\",\"col\":4}}]",
+ "creation": "2026-04-11 00:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
  "for_user": "",
  "hide_custom": 0,
- "icon": "projects",
+ "icon": "briefcase",
  "idx": 0,
  "is_hidden": 0,
  "label": "Case Central",
@@ -15,7 +15,60 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Matter Management",
+   "label": "التشغيل القانوني",
+   "link_count": 5,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "العميل",
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "الملف",
+   "link_to": "Matter",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "المسار القانوني",
+   "link_to": "Legal Track",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "القضية القضائية",
+   "link_to": "Case",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "الجلسة",
+   "link_to": "Hearing",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "المتابعة والتنفيذ",
    "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
@@ -23,8 +76,34 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "الإجراء",
+   "link_to": "Procedural Event",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "المهمة",
+   "link_to": "Task",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "سجل الإشعارات",
+   "link_to": "Case Notification Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "لوحات المتابعة",
-   "link_count": 0,
    "link_to": "legal-operations-dashboard",
    "link_type": "Page",
    "onboard": 0,
@@ -33,9 +112,16 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Client",
-   "link_count": 0,
-   "link_to": "Customer",
+   "label": "المستندات والأتعاب",
+   "link_count": 5,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "المستند القانوني",
+   "link_to": "Legal Document",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -43,9 +129,8 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Matter",
-   "link_count": 0,
-   "link_to": "Matter",
+   "label": "اتفاقية الأتعاب",
+   "link_to": "Fee Agreement",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -53,18 +138,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Task",
-   "link_count": 0,
-   "link_to": "Task",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Legal Service Entry",
-   "link_count": 0,
+   "label": "قيد خدمة قانونية",
    "link_to": "Legal Service Entry",
    "link_type": "DocType",
    "onboard": 0,
@@ -73,17 +147,8 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Case Management",
-   "link_count": 2,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Case",
-   "link_count": 0,
-   "link_to": "Case",
+   "label": "فاتورة المبيعات",
+   "link_to": "Sales Invoice",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -91,282 +156,14 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Caveat",
-   "link_count": 0,
-   "link_to": "Caveat",
+   "label": "مشاركة البوابة",
+   "link_to": "Portal Share",
    "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Quality Management",
-   "link_count": 2,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Quality Goal",
-   "link_count": 0,
-   "link_to": "Quality Goal",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Quality Review",
-   "link_count": 0,
-   "link_to": "Quality Review",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Books and Journals",
-   "link_count": 3,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Book",
-   "link_count": 0,
-   "link_to": "Book",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Book Type",
-   "link_count": 0,
-   "link_to": "Book Type",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Lend Book",
-   "link_count": 0,
-   "link_to": "Lend Book",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Operations",
-   "link_count": 2,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Document Outward",
-   "link_count": 0,
-   "link_to": "Document Outward",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Legal Service",
-   "link_count": 0,
-   "link_to": "Legal Service",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Appointments",
-   "link_count": 5,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Customer Appointment",
-   "link_count": 0,
-   "link_to": "Customer Appointment",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Lawyer Schedule",
-   "link_count": 0,
-   "link_to": "Lawyer Schedule",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Timesheet",
-   "link_count": 0,
-   "link_to": "Timesheet",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Meeting Room",
-   "link_count": 0,
-   "link_to": "Meeting Room",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Appointment Type",
-   "link_count": 0,
-   "link_to": "Appointment Type",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Masters",
-   "link_count": 5,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Matter Type",
-   "link_count": 0,
-   "link_to": "Matter Type",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Service Type",
-   "link_count": 0,
-   "link_to": "Service Type",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "File Type",
-   "link_count": 0,
-   "link_to": "File Type",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Service",
-   "link_count": 0,
-   "link_to": "Service",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Task Type",
-   "link_count": 0,
-   "link_to": "Task Type",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Setup",
-   "link_count": 3,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Branch",
-   "link_count": 0,
-   "link_to": "Branch",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Matter Template",
-   "link_count": 0,
-   "link_to": "Project Template",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Case Central Settings",
-   "link_count": 0,
-   "link_to": "Case Central Settings",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Reports",
-   "link_count": 1,
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "Case Central Metrics",
-   "link_count": 0,
-   "link_to": "Case Central Metrics",
-   "link_type": "Report",
    "onboard": 0,
    "type": "Link"
   }
  ],
- "modified": "2024-08-25 15:49:54.034113",
+ "modified": "2026-04-11 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Case Central",
  "name": "Case Central",
@@ -375,59 +172,89 @@
  "parent_page": "",
  "public": 1,
  "quick_lists": [],
- "roles": [],
- "sequence_id": 2.0,
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "الشريك الإداري"
+  },
+  {
+   "role": "الشريك المهني"
+  },
+  {
+   "role": "مدير المكتب"
+  },
+  {
+   "role": "المحامي"
+  },
+  {
+   "role": "المحامي المتدرب"
+  },
+  {
+   "role": "السكرتير القضائي"
+  },
+  {
+   "role": "مسؤول الفوترة"
+  },
+  {
+   "role": "المحاسب"
+  },
+  {
+   "role": "مدير الجودة"
+  },
+  {
+   "role": "المسؤول التقني"
+  }
+ ],
+ "sequence_id": 1.0,
  "shortcuts": [
-  {
-   "color": "Grey",
-   "doc_view": "List",
-   "label": "Caveat",
-   "link_to": "Caveat",
-   "type": "DocType"
-  },
-  {
-   "color": "Green",
-   "doc_view": "List",
-   "format": "{} Matters",
-   "label": "Matter",
-   "link_to": "Matter",
-   "stats_filter": "{\"status\":[\"!=\",\"Cancelled\"]}",
-   "type": "DocType"
-  },
-  {
-   "color": "Green",
-   "doc_view": "List",
-   "format": "{}",
-   "label": "Customer",
-   "link_to": "Customer",
-   "stats_filter": "{\"disabled\":[\"=\",0]}",
-   "type": "DocType"
-  },
-  {
-   "color": "Green",
-   "doc_view": "List",
-   "format": "{} InProgress",
-   "label": "Case",
-   "link_to": "Case",
-   "stats_filter": "{\"status\":[\"=\",\"InProgress\"]}",
-   "type": "DocType"
-  },
-  {
-   "color": "Grey",
-   "doc_view": "List",
-   "label": "Dashboard",
-   "link_to": "Case Central",
-   "type": "Dashboard"
-  },
   {
    "color": "Blue",
    "doc_view": "List",
-   "format": "{} Assigned",
-   "label": "Task",
-   "link_to": "Task",
-   "stats_filter": "",
+   "label": "العميل",
+   "link_to": "Customer",
+   "stats_filter": "[]",
    "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "الملف",
+   "link_to": "Matter",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "القضية القضائية",
+   "link_to": "Case",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "الجلسة",
+   "link_to": "Hearing",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "المستند القانوني",
+   "link_to": "Legal Document",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Dark Grey",
+   "label": "لوحات المتابعة",
+   "link_to": "legal-operations-dashboard",
+   "type": "Page"
   }
  ],
- "title": "Case Central"
+ "title": "العمليات القانونية"
 }

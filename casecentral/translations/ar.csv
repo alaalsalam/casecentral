@@ -1,0 +1,240 @@
+Case Central,العمليات القانونية
+Legal Documents,سجل المستندات القانونية
+Case Central Settings,إعدادات العمليات القانونية
+Case Management,إدارة القضايا القضائية
+Matter Management,إدارة الملفات القانونية
+Books and Journals,الكتب والمراجع
+Quality Management,إدارة الجودة
+Operations,العمليات
+Appointments,المواعيد
+Masters,البيانات المرجعية
+Setup,الإعدادات
+Reports,التقارير
+Dashboard,لوحات المتابعة
+Client,العميل
+Clients,العملاء
+Customer,العميل
+Customer Name,اسم العميل
+Client Name,اسم العميل
+Matter,الملف
+Matter Type,نوع الملف
+Matter Template,قالب الملف
+Legal Track,المسار القانوني
+Case,القضية القضائية
+Court Case,القضية القضائية
+Case History,سجل القضية
+Caveat,الإنذار القضائي
+Task,المهمة
+Task Type,نوع المهمة
+Legal Service,الخدمة القانونية
+Legal Service Entry,قيد خدمة قانونية
+Legal Service Rate,تسعيرة الخدمة القانونية
+Fee Agreement,اتفاقية الأتعاب
+Sales Invoice,فاتورة المبيعات
+Payment Entry,سند الدفع
+Reminder Rule,قاعدة التذكير
+Notification Log,سجل الإشعارات
+Case Notification Log,سجل الإشعارات
+Portal Share,مشاركة البوابة
+Legal Document,المستند القانوني
+Document Category,تصنيف المستند
+Legal Notice,الإشعار القانوني
+Postal Order,الإرسالية البريدية
+Legal Templates,القوالب القانونية
+Document Outward,صادر المستندات
+Hearing,الجلسة
+Hearing Date,تاريخ الجلسة
+Purpose of Hearing,غرض الجلسة
+Procedural Event,الإجراء
+Customer Appointment,موعد العميل
+Appointment Type,نوع الموعد
+Lawyer Schedule,جدول المحامي
+Meeting Room,غرفة الاجتماع
+Meeting Room Schedule,جدول غرفة الاجتماع
+Book,كتاب
+Book Type,نوع الكتاب
+Lend Book,إعارة كتاب
+Branch,الفرع
+Quality Goal,هدف الجودة
+Quality Review,مراجعة الجودة
+File Type,نوع الملف
+Service Type,نوع الخدمة
+Service,الخدمة
+Title,العنوان
+Description,الوصف
+Category,الفئة
+Type,النوع
+Name,الاسم
+Date,التاريخ
+Posting Date,تاريخ القيد
+Published Date,تاريخ النشر
+Status,الحالة
+Series,السلسلة
+Naming Series,سلسلة الترقيم
+Reference DocType,نوع المرجع
+Reference Name,اسم المرجع
+Related Doctype,النوع المرتبط
+Template Name,اسم القالب
+Template File,ملف القالب
+The template file for generating legal document.,ملف القالب المستخدم لإنشاء المستند القانوني.
+Reminder Rule,قاعدة التذكير
+Open,مفتوح
+Working,قيد العمل
+Pending,معلّق
+Completed,مكتمل
+Cancelled,ملغي
+Closed,مغلق
+Active,نشط
+Disabled,معطّل
+Available,متاح
+Scheduled,مجدول
+InProgress,قيد التنفيذ
+In-Progress,قيد التنفيذ
+Disposed,مفصول فيها
+NOC,لا ممانعة
+Not Complied,غير منفذ
+Complied,منفذ
+In,وارد
+Out,صادر
+Issued,صادر
+Posted,مُرسل
+Delivered,تم التسليم
+Returned,أُعيد
+Undelivered,غير مسلّم
+Expired,منتهي
+Address,العنوان
+Address Line 1,العنوان 1
+Address Line 2,العنوان 2
+Address and Contact,العنوان وبيانات التواصل
+Address HTML,العنوان المنسق
+Contact & Address,التواصل والعنوان
+Contact HTML,بيانات التواصل المنسقة
+Contact No,رقم التواصل
+Contact Email,البريد الإلكتروني للتواصل
+Mobile No,رقم الجوال
+Mobile Number,رقم الجوال
+Phone,الهاتف
+Email,البريد الإلكتروني
+Company,الشركة
+Currency,العملة
+User,المستخدم
+Color,اللون
+Day,اليوم
+Time,الوقت
+From Time,من وقت
+To Time,إلى وقت
+From,من
+To,إلى
+Duration (In Minutes),المدة بالدقائق
+Default Duration (In Minutes),المدة الافتراضية بالدقائق
+Schedule,الجدول
+Schedule Details,تفاصيل الجدول
+Schedule Name,اسم الجدول
+Employee,الموظف
+Employee Name,اسم الموظف
+Employee Id,رقم الموظف
+Employee Schedules,جداول الموظفين
+Google Calendar,تقويم جوجل
+Google Meet Link,رابط Google Meet
+Guest Name,اسم الضيف
+Guest User,مستخدم ضيف
+Add Video Conferencing,إضافة اجتماع مرئي
+Allow Video Conferencing,السماح بالاجتماع المرئي
+Allow Appointments,السماح بالمواعيد
+Allow Overlap,السماح بالتداخل
+Meeting Room Capacity,سعة غرفة الاجتماع
+Business Details,تفاصيل المنشأة
+Business on Date,نشاط في التاريخ
+Legal Document Registry,سجل المستندات القانونية
+Legal Document Type,نوع المستند القانوني
+Inwards / Outwards,الوارد والصادر
+Outward Details,تفاصيل الصادر
+Postal Details,تفاصيل البريد
+PO Type,نوع الإرسالية
+Document No,رقم المستند
+Other Document,مستند آخر
+Page Count,عدد الصفحات
+Preview Link,رابط المعاينة
+Addressee,الجهة المرسل إليها
+Documents Collected By,استلام المستند بواسطة
+Mode of Delivery,طريقة التسليم
+Delivery / Return Date,تاريخ التسليم أو الإرجاع
+Is Check Bounce Notice,هل هو إشعار شيك مرتجع
+Published Date,تاريخ النشر
+Matter Type Abbr,اختصار نوع الملف
+Service Abbr,اختصار الخدمة
+File Type Abbr,اختصار نوع الملف
+Case Type Abbr,اختصار نوع القضية
+Book Type Abbr,اختصار نوع الكتاب
+Abbr,الاختصار
+Item,الصنف
+Item Code,رمز الصنف
+Item Name,اسم الصنف
+Item Group,مجموعة الأصناف
+Purchase Invoice,فاتورة الشراء
+Create Book on Purchase Invoice,إنشاء كتاب من فاتورة الشراء
+Book Details,تفاصيل الكتاب
+Book Id,معرّف الكتاب
+Book Image,صورة الكتاب
+Book Price,سعر الكتاب
+Book Subtitle,العنوان الفرعي للكتاب
+Book Title,عنوان الكتاب
+Book location,موقع الكتاب
+Lended To,أُعير إلى
+Lending Date,تاريخ الإعارة
+Lending Details,تفاصيل الإعارة
+File Location,موقع الملف
+Event,الحدث
+Decision Date,تاريخ القرار
+Filed Date,تاريخ الإيداع
+Filing Date,تاريخ الإيداع
+Result,النتيجة
+Remark,ملاحظة
+Details,التفاصيل
+Party Name,اسم الطرف
+Party Type,صفة الطرف
+Party Details,تفاصيل الطرف
+Linked Matter,الملف المرتبط
+Party,الطرف
+Respondent,المدعى عليه
+Petitioner,المدعي
+Plaintiff,المدعي
+Defendant,المدعى عليه
+Applicant,مقدم الطلب
+Appellant,المستأنف
+Complainant,المشتكي
+Accused,المتهم
+Judge,القاضي
+Nature of Case,طبيعة القضية
+Nature of Disposal,طبيعة الفصل
+Pleadings / Issues,الدفوع والمسائل
+Evidence / TCR,الأدلة والملف
+Memos,المذكرات
+Exhibits,المرفقات
+Witnesses Examined,الشهود الذين تم سماعهم
+Witness Examined,الشاهد الذي تم سماعه
+Witness Name,اسم الشاهد
+Witness No.,رقم الشاهد
+List of Exhibits for Plaintiff,قائمة مرفقات المدعي
+List of Exhibits for Defendant,قائمة مرفقات المدعى عليه
+List of Witnesses Examined for the Plaintiff,قائمة الشهود للمدعي
+List of Witnesses Examined for the Defendant,قائمة الشهود للمدعى عليه
+Form 1,النموذج 1
+Form 2,النموذج 2
+Form 3,النموذج 3
+Form 4,النموذج 4
+IA Details,تفاصيل الطلبات العارضة
+Interim Applications,الطلبات العارضة
+Dashboard,لوحة المتابعة
+Dashboard:legal-operations-dashboard,لوحات المتابعة
+Matter Summary,ملخص الملفات
+Matter Count,عدد الملفات
+Case Count,عدد القضايا
+Task Summary,ملخص المهام
+Task Clearance Rate,معدل إنجاز المهام
+Matter Clearance Rate,معدل إغلاق الملفات
+Case Clearance Rate,معدل إغلاق القضايا
+Matter By Service,الملفات حسب الخدمة
+Case By Courts,القضايا حسب المحكمة
+Case Central Metrics,مؤشرات العمليات القانونية
+Dashboard,لوحة المتابعة

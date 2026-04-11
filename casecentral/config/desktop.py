@@ -5,6 +5,6 @@ def get_data():
 		{
 			"module_name": "Case Central",
 			"type": "module",
-			"label": _("Case Central")
+			"label": _("العمليات القانونية")
 		}
 	]

@@ -23,7 +23,7 @@ casecentral.LegalOperationsDashboard = class LegalOperationsDashboard {
 			<div class="casecentral-dashboard" dir="rtl">
 				<div class="casecentral-dashboard__hero">
 					<div>
-						<div class="casecentral-dashboard__eyebrow">Dashboard</div>
+						<div class="casecentral-dashboard__eyebrow">تشغيل يومي حسب الدور</div>
 						<h2 class="casecentral-dashboard__title">جارٍ التحميل...</h2>
 						<p class="casecentral-dashboard__subtitle"></p>
 					</div>
