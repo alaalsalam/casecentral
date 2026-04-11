@@ -1,0 +1,66 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="cc-portal" dir="rtl">
+	<div class="cc-portal__nav">
+		{% for item in portal_nav %}
+		<a href="{{ item.route }}" class="{% if item.key == active_tab %}is-active{% endif %}">{{ item.label }}</a>
+		{% endfor %}
+	</div>
+	<div class="cc-portal__hero">
+		<div>
+			<h1 class="cc-portal__title">ملفاتي</h1>
+			<p class="cc-portal__subtitle">تظهر هنا الملفات التي نشرها المكتب لك بشكل صريح وآمن.</p>
+		</div>
+		<div class="cc-portal__hero-note">
+			<span>العميل</span>
+			<strong>{{ page_payload.customer_names | join("، ") if page_payload.customer_names else "غير مرتبط بعد" }}</strong>
+		</div>
+	</div>
+
+	<div class="cc-portal__cards">
+		<div class="cc-portal__card">
+			<div class="cc-portal__card-label">الملفات المنشورة</div>
+			<div class="cc-portal__card-value">{{ page_payload.counts.get("Matter", 0) }}</div>
+		</div>
+		<div class="cc-portal__card">
+			<div class="cc-portal__card-label">المستندات المنشورة</div>
+			<div class="cc-portal__card-value">{{ page_payload.counts.get("Legal Document", 0) }}</div>
+		</div>
+		<div class="cc-portal__card">
+			<div class="cc-portal__card-label">الجلسات المنشورة</div>
+			<div class="cc-portal__card-value">{{ page_payload.counts.get("Hearing", 0) }}</div>
+		</div>
+		<div class="cc-portal__card">
+			<div class="cc-portal__card-label">الفواتير المنشورة</div>
+			<div class="cc-portal__card-value">{{ page_payload.counts.get("Sales Invoice", 0) }}</div>
+		</div>
+	</div>
+
+	<div class="cc-portal__section">
+		<div class="cc-portal__section-head">
+			<h2>الملفات المنشورة لك</h2>
+			<span>{{ page_payload.matters | length }} ملف</span>
+		</div>
+		{% if page_payload.matters %}
+		<div class="cc-portal__list">
+			{% for matter in page_payload.matters %}
+			<a class="cc-portal__list-item" href="/portal/matter?share={{ matter.name | urlencode }}">
+				<div class="cc-portal__list-main">
+					<strong>{{ matter.title }}</strong>
+					<p>{{ matter.summary or matter.matter_status or "لا يوجد ملخص منشور بعد." }}</p>
+				</div>
+				<div class="cc-portal__meta">
+					<span>الحالة: {{ matter.matter_status or "غير محددة" }}</span>
+					<span>المحامي: {{ matter.responsible_lawyer or "غير محدد" }}</span>
+					<span>الجلسة القادمة: {{ frappe.format_value(matter.next_hearing_date, {"fieldtype": "Date"}) if matter.next_hearing_date else "لا توجد" }}</span>
+				</div>
+			</a>
+			{% endfor %}
+		</div>
+		{% else %}
+		<div class="cc-portal__empty">لا توجد ملفات منشورة لك حاليًا.</div>
+		{% endif %}
+	</div>
+</div>
+{% endblock %}

@@ -1,0 +1,180 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="cc-portal" dir="rtl">
+	<div class="cc-portal__nav">
+		{% for item in portal_nav %}
+		<a href="{{ item.route }}" class="{% if item.key == active_tab %}is-active{% endif %}">{{ item.label }}</a>
+		{% endfor %}
+	</div>
+	<div class="cc-portal__hero">
+		<div>
+			<h1 class="cc-portal__title">{{ matter_payload.matter.title }}</h1>
+			<p class="cc-portal__subtitle">{{ matter_payload.matter.summary or "هذا الملف معروض لك بناءً على النشر الصريح من المكتب." }}</p>
+		</div>
+		<div class="cc-portal__hero-note">
+			<span>الحالة</span>
+			<strong>{{ matter_payload.matter.status or "غير محددة" }}</strong>
+		</div>
+	</div>
+
+	<div class="cc-portal__cards">
+		<div class="cc-portal__card">
+			<div class="cc-portal__card-label">المحامي المسؤول</div>
+			<div class="cc-portal__card-value cc-portal__card-value--text">{{ matter_payload.matter.responsible_lawyer or "غير محدد" }}</div>
+		</div>
+		<div class="cc-portal__card">
+			<div class="cc-portal__card-label">آخر تحديث منشور</div>
+			<div class="cc-portal__card-value cc-portal__card-value--text">{{ frappe.format_value(matter_payload.matter.last_published_update, {"fieldtype": "Datetime"}) if matter_payload.matter.last_published_update else "غير متاح" }}</div>
+		</div>
+		<div class="cc-portal__card">
+			<div class="cc-portal__card-label">الجلسة القادمة</div>
+			<div class="cc-portal__card-value cc-portal__card-value--text">{{ frappe.format_value(matter_payload.next_hearing.hearing_date, {"fieldtype": "Date"}) if matter_payload.next_hearing else "لا توجد جلسة منشورة" }}</div>
+		</div>
+		<div class="cc-portal__card">
+			<div class="cc-portal__card-label">الفواتير المرتبطة</div>
+			<div class="cc-portal__card-value">{{ matter_payload.invoices | length }}</div>
+		</div>
+	</div>
+
+	<div class="cc-portal__section">
+		<div class="cc-portal__detail-grid">
+			<div><span>رقم الملف</span><strong>{{ matter_payload.matter.name }}</strong></div>
+			<div><span>تاريخ الفتح</span><strong>{{ frappe.format_value(matter_payload.matter.posting_date, {"fieldtype": "Date"}) if matter_payload.matter.posting_date else "غير محدد" }}</strong></div>
+			<div><span>آخر إجراء منشور</span><strong>{{ matter_payload.matter.last_action or "غير متاح" }}</strong></div>
+			<div><span>العميل</span><strong>{{ matter_payload.matter.customer_name or matter_payload.matter.customer or "غير محدد" }}</strong></div>
+		</div>
+	</div>
+
+	<div class="cc-portal__section">
+		<div class="cc-portal__section-head">
+			<h2>الجلسات المنشورة</h2>
+			<span>{{ matter_payload.hearings | length }} جلسة</span>
+		</div>
+		{% if matter_payload.hearings %}
+		<div class="cc-portal__table-wrap">
+			<table class="cc-portal__table">
+				<thead>
+					<tr>
+						<th>العنوان</th>
+						<th>التاريخ</th>
+						<th>المحكمة</th>
+						<th>الحالة</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for hearing in matter_payload.hearings %}
+					<tr>
+						<td>{{ hearing.title }}</td>
+						<td>{{ frappe.format_value(hearing.hearing_date, {"fieldtype": "Date"}) if hearing.hearing_date else "غير محدد" }}</td>
+						<td>{{ hearing.court_name or "غير محدد" }}</td>
+						<td>{{ hearing.hearing_status or "غير محددة" }}</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+		{% else %}
+		<div class="cc-portal__empty">لا توجد جلسات منشورة لهذا الملف.</div>
+		{% endif %}
+	</div>
+
+	<div class="cc-portal__section">
+		<div class="cc-portal__section-head">
+			<h2>المستندات المشتركة</h2>
+			<span>{{ matter_payload.documents | length }} مستند</span>
+		</div>
+		{% if matter_payload.documents %}
+		<div class="cc-portal__list">
+			{% for doc in matter_payload.documents %}
+			<div class="cc-portal__list-item cc-portal__list-item--static">
+				<div class="cc-portal__list-main">
+					<strong>{{ doc.title }}</strong>
+					<p>{{ doc.summary or doc.document_status or "مستند منشور ضمن هذا الملف." }}</p>
+				</div>
+				<div class="cc-portal__meta">
+					<span>الفئة: {{ doc.document_category or "غير محددة" }}</span>
+					<span>التاريخ: {{ frappe.format_value(doc.document_date, {"fieldtype": "Date"}) if doc.document_date else "غير محدد" }}</span>
+					{% if doc.can_download and doc.file_url %}
+					<span><a href="{{ doc.file_url }}" target="_blank">تنزيل الملف</a></span>
+					{% endif %}
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+		{% else %}
+		<div class="cc-portal__empty">لا توجد مستندات منشورة لهذا الملف.</div>
+		{% endif %}
+	</div>
+
+	<div class="cc-portal__section">
+		<div class="cc-portal__section-head">
+			<h2>الفواتير المرتبطة</h2>
+			<span>{{ matter_payload.invoices | length }} فاتورة</span>
+		</div>
+		{% if matter_payload.invoices %}
+		<div class="cc-portal__table-wrap">
+			<table class="cc-portal__table">
+				<thead>
+					<tr>
+						<th>الرقم</th>
+						<th>التاريخ</th>
+						<th>الاستحقاق</th>
+						<th>الإجمالي</th>
+						<th>المتبقي</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for invoice in matter_payload.invoices %}
+					<tr>
+						<td>{{ invoice.title }}</td>
+						<td>{{ frappe.format_value(invoice.invoice_date, {"fieldtype": "Date"}) if invoice.invoice_date else "غير محدد" }}</td>
+						<td>{{ frappe.format_value(invoice.due_date, {"fieldtype": "Date"}) if invoice.due_date else "غير محدد" }}</td>
+						<td>{{ frappe.format_value(invoice.grand_total, {"fieldtype": "Currency", "options": invoice.currency}) if invoice.grand_total is not none else "غير محدد" }}</td>
+						<td>{{ frappe.format_value(invoice.outstanding_amount, {"fieldtype": "Currency", "options": invoice.currency}) if invoice.outstanding_amount is not none else "غير محدد" }}</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+		{% else %}
+		<div class="cc-portal__empty">لا توجد فواتير منشورة لهذا الملف.</div>
+		{% endif %}
+	</div>
+
+	<div class="cc-portal__section">
+		<div class="cc-portal__section-head">
+			<h2>اتفاقيات الأتعاب المنشورة</h2>
+			<span>{{ matter_payload.fee_agreements | length }} اتفاقية</span>
+		</div>
+		{% if matter_payload.fee_agreements %}
+		<div class="cc-portal__table-wrap">
+			<table class="cc-portal__table">
+				<thead>
+					<tr>
+						<th>العنوان</th>
+						<th>النموذج</th>
+						<th>الحالة</th>
+						<th>من</th>
+						<th>إلى</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for agreement in matter_payload.fee_agreements %}
+					<tr>
+						<td>{{ agreement.title }}</td>
+						<td>{{ agreement.pricing_model or "غير محدد" }}</td>
+						<td>{{ agreement.agreement_status or "غير محددة" }}</td>
+						<td>{{ frappe.format_value(agreement.start_date, {"fieldtype": "Date"}) if agreement.start_date else "غير محدد" }}</td>
+						<td>{{ frappe.format_value(agreement.end_date, {"fieldtype": "Date"}) if agreement.end_date else "غير محدد" }}</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+		{% else %}
+		<div class="cc-portal__empty">لا توجد اتفاقيات أتعاب منشورة لهذا الملف.</div>
+		{% endif %}
+	</div>
+</div>
+{% endblock %}

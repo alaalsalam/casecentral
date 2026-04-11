@@ -117,7 +117,7 @@ fixtures = [
 app_include_js = "casecentral.bundle.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/casecentral/css/casecentral.css"
+web_include_css = "/assets/casecentral/css/portal.css"
 # web_include_js = "/assets/casecentral/js/casecentral.js"
 
 # include custom scss in every website theme (without file extension ".scss")
@@ -150,6 +150,7 @@ doctype_js = {
 # role_home_page = {
 #	"Role": "home_page"
 # }
+get_website_user_home_page = "casecentral.portal_access.get_website_user_home_page"
 
 # Generators
 # ----------
