@@ -55,7 +55,7 @@ def seed_demo_data():
 	legal_track = ensure_legal_track(shareable_matter.name)
 	court_case = ensure_court_case(shareable_matter.name)
 	procedural_event = ensure_procedural_event(shareable_matter.name, legal_track.name, court_case.name)
-	hearing = ensure_hearing(shareable_matter.name, legal_track.name, court_case.name, users["secretary"], procedural_event.name)
+	hearing = ensure_hearing(shareable_matter.name, legal_track.name, court_case.name, users["secretary"])
 	document = ensure_legal_document(shareable_matter.name, legal_track.name, court_case.name, hearing.name, procedural_event.name, refs["document_category"])
 	fee_agreement = ensure_fee_agreement(shareable_matter.name, legal_track.name, customer.name, users["lawyer"])
 	service_entry = ensure_legal_service_entry(shareable_matter.name, legal_track.name, court_case.name, fee_agreement.name, refs["legal_service"])
@@ -508,7 +508,7 @@ def ensure_procedural_event(matter_name, legal_track_name, case_name):
 	return doc
 
 
-def ensure_hearing(matter_name, legal_track_name, case_name, secretary_user, procedural_event_name):
+def ensure_hearing(matter_name, legal_track_name, case_name, secretary_user):
 	name = frappe.db.get_value("Hearing", {"matter": matter_name, "hearing_title": "جلسة نظر أولى"}, "name")
 	if name:
 		doc = frappe.get_doc("Hearing", name)
@@ -530,7 +530,6 @@ def ensure_hearing(matter_name, legal_track_name, case_name, secretary_user, pro
 			"preparation_status": "قيد التحضير",
 			"follow_up_responsible": secretary_user,
 			"hearing_status": "مجدولة",
-			"procedural_event": procedural_event_name,
 		}
 	)
 	save_doc(doc)
