@@ -619,12 +619,12 @@ def ensure_task(matter_name, case_name, owner):
 		doc = frappe.get_doc("Task", existing)
 	else:
 		doc = frappe.new_doc("Task")
+		doc.owner = owner
 	doc.update(
 		{
 			"subject": "متابعة استلام أصل العقد من العميل",
 			"status": "Open",
 			"priority": "Medium",
-			"owner": owner,
 			"exp_end_date": add_days(nowdate(), -1),
 			"matter": matter_name,
 			"case": case_name,
