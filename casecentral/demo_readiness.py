@@ -346,8 +346,9 @@ def update_customer_contact_fields(customer_name, contact_name):
 
 def ensure_service_item():
 	item_code = "DEMO-LEGAL-SERVICE"
-	if frappe.db.exists("Item", item_code):
-		item = frappe.get_doc("Item", item_code)
+	existing_name = frappe.db.get_value("Item", {"item_code": item_code}, "name") or frappe.db.get_value("Item", item_code, "name")
+	if existing_name:
+		item = frappe.get_doc("Item", existing_name)
 	else:
 		item = frappe.get_doc(
 			{
@@ -359,7 +360,7 @@ def ensure_service_item():
 				"stock_uom": "Nos",
 			}
 		)
-		item.insert(ignore_permissions=True)
+		item.insert(ignore_permissions=True, ignore_if_duplicate=True)
 	return item_code
 
 
