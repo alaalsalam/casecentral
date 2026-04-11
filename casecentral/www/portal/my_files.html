@@ -35,6 +35,36 @@
 			<div class="cc-portal__card-label">الفواتير المنشورة</div>
 			<div class="cc-portal__card-value">{{ page_payload.counts.get("Sales Invoice", 0) }}</div>
 		</div>
+		<div class="cc-portal__card">
+			<div class="cc-portal__card-label">إشعاراتي الحديثة</div>
+			<div class="cc-portal__card-value">{{ page_payload.unread_notifications }}</div>
+		</div>
+	</div>
+
+	<div class="cc-portal__section">
+		<div class="cc-portal__section-head">
+			<h2>آخر الإشعارات</h2>
+			<span>{{ page_payload.notifications | length }} إشعار</span>
+		</div>
+		{% if page_payload.notifications %}
+		<div class="cc-portal__list">
+			{% for notification in page_payload.notifications %}
+			<div class="cc-portal__list-item cc-portal__list-item--static">
+				<div class="cc-portal__list-main">
+					<strong>{{ notification.title }}</strong>
+					<p>{{ notification.message or "تمت إضافة عنصر منشور جديد لك داخل البوابة." }}</p>
+				</div>
+				<div class="cc-portal__meta">
+					<span>الحالة: {{ notification.status }}</span>
+					<span>الوقت: {{ frappe.format_value(notification.published_on, {"fieldtype": "Datetime"}) if notification.published_on else "غير محدد" }}</span>
+					<span>العنصر: {{ notification.reference_doctype }} / {{ notification.reference_name }}</span>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+		{% else %}
+		<div class="cc-portal__empty">لا توجد إشعارات بوابية حديثة لك حاليًا.</div>
+		{% endif %}
 	</div>
 
 	<div class="cc-portal__section">

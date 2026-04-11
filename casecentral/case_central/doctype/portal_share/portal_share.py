@@ -30,6 +30,16 @@ class PortalShare(Document):
 		self.set_publication_defaults()
 		self.sync_share_title()
 
+	def after_insert(self):
+		from casecentral.portal_notifications import handle_portal_share_change
+
+		handle_portal_share_change(self, method="after_insert")
+
+	def on_update(self):
+		from casecentral.portal_notifications import handle_portal_share_change
+
+		handle_portal_share_change(self, method="on_update")
+
 	def validate_share_doctype(self):
 		if self.share_doctype not in ALLOWED_SHARE_DOCTYPES:
 			frappe.throw(_("نوع السجل المنشور غير مدعوم في هذه المرحلة."))

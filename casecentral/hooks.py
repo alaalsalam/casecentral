@@ -199,6 +199,7 @@ permission_query_conditions = {
 	"Fee Agreement": "casecentral.permissions.get_permission_query_conditions_for_fee_agreement",
 	"Legal Service Entry": "casecentral.permissions.get_permission_query_conditions_for_legal_service_entry",
 	"Case Notification Log": "casecentral.permissions.get_permission_query_conditions_for_case_notification_log",
+	"Portal Notification Log": "casecentral.permissions.get_permission_query_conditions_for_portal_notification_log",
 	"Portal Share": "casecentral.permissions.get_permission_query_conditions_for_portal_share",
 }
 
@@ -212,6 +213,7 @@ has_permission = {
 	"Fee Agreement": "casecentral.permissions.has_permission_for_fee_agreement",
 	"Legal Service Entry": "casecentral.permissions.has_permission_for_legal_service_entry",
 	"Case Notification Log": "casecentral.permissions.has_permission_for_case_notification_log",
+	"Portal Notification Log": "casecentral.permissions.has_permission_for_portal_notification_log",
 	"Portal Share": "casecentral.permissions.has_permission_for_portal_share",
 }
 
@@ -287,6 +289,7 @@ scheduler_events = {
 		"casecentral.notification_engine.process_scheduled_rules"
 	],
 	"daily": [
+		"casecentral.portal_notifications.process_expired_portal_shares",
 		"casecentral.case_central.doctype.caveat.caveat.set_expired_status",
         "casecentral.case_central.doctype.customer_appointment.customer_appointment.update_appointment_status"
 	]

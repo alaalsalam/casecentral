@@ -154,6 +154,34 @@ def get_permission_query_conditions_for_case_notification_log(user=None):
 	"""
 
 
+def get_permission_query_conditions_for_portal_notification_log(user=None):
+	user = user or frappe.session.user
+	context = _get_access_context(user)
+	if context["portal"]:
+		return "1=0"
+	if context["full_firm"]:
+		return None
+	if not _has_doctype_permission("Portal Notification Log", user, "read"):
+		return "1=0"
+
+	user_sql = frappe.db.escape(user)
+	matter_scope = _build_matter_scope_clause("matter_ref", user, context, allow_finance=True)
+	return f"""
+	(
+		(
+			`tabPortal Notification Log`.matter is not null
+			and exists(
+				select 1
+				from `tabMatter` matter_ref
+				where matter_ref.name = `tabPortal Notification Log`.matter
+					and {matter_scope}
+			)
+		)
+		or (`tabPortal Notification Log`.matter is null and `tabPortal Notification Log`.owner = {user_sql})
+	)
+	"""
+
+
 def get_permission_query_conditions_for_portal_share(user=None):
 	user = user or frappe.session.user
 	context = _get_access_context(user)
@@ -259,6 +287,20 @@ def has_permission_for_case_notification_log(doc, user=None, permission_type=Non
 
 	if not document.matter:
 		return False
+
+	return has_permission_for_matter(document.matter, user=user, permission_type="read")
+
+
+def has_permission_for_portal_notification_log(doc, user=None, permission_type=None):
+	user = user or frappe.session.user
+	document = _coerce_doc("Portal Notification Log", doc) if doc else None
+	if not _has_doctype_permission("Portal Notification Log", user, permission_type):
+		return False
+	if not document:
+		return True
+
+	if not document.matter:
+		return document.owner == user
 
 	return has_permission_for_matter(document.matter, user=user, permission_type="read")
 
@@ -382,6 +424,9 @@ def _has_doctype_permission(doctype, user, permission_type):
 		return context["legal"] or context["finance"]
 
 	if doctype == "Case Notification Log":
+		return context["legal"] or context["finance"]
+
+	if doctype == "Portal Notification Log":
 		return context["legal"] or context["finance"]
 
 	if doctype == "Portal Share":

@@ -1,0 +1,221 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-04-11 00:00:00.000000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "notification_title",
+  "notification_type",
+  "status",
+  "portal_user",
+  "customer",
+  "portal_share",
+  "reference_doctype",
+  "reference_name",
+  "matter",
+  "legal_track",
+  "case",
+  "published_on",
+  "visible_until",
+  "is_read",
+  "read_on",
+  "subject",
+  "message",
+  "unique_key"
+ ],
+ "fields": [
+  {
+   "description": "عنوان مختصر يظهر للعميل في البوابة.",
+   "fieldname": "notification_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "عنوان الإشعار",
+   "reqd": 1
+  },
+  {
+   "description": "نوع الإشعار البوابي الحالي.",
+   "fieldname": "notification_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "نوع الإشعار",
+   "options": "نشر عنصر للعميل",
+   "reqd": 1
+  },
+  {
+   "default": "نشط",
+   "description": "الحالة الحالية للإشعار داخل البوابة.",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "الحالة",
+   "options": "نشط\nمقروء\nملغي\nمنتهي",
+   "reqd": 1
+  },
+  {
+   "description": "مستخدم البوابة المستهدف مباشرة عند وجوده.",
+   "fieldname": "portal_user",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "مستخدم البوابة",
+   "options": "User"
+  },
+  {
+   "description": "العميل المرتبط بالإشعار البوابي.",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "العميل",
+   "options": "Customer"
+  },
+  {
+   "description": "سجل النشر الذي نتج عنه هذا الإشعار.",
+   "fieldname": "portal_share",
+   "fieldtype": "Link",
+   "label": "سجل النشر",
+   "options": "Portal Share",
+   "reqd": 1
+  },
+  {
+   "description": "نوع العنصر المنشور للعميل.",
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "نوع العنصر",
+   "options": "DocType",
+   "reqd": 1
+  },
+  {
+   "description": "العنصر الفعلي المرتبط بالإشعار.",
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "العنصر المرجعي",
+   "options": "reference_doctype",
+   "reqd": 1
+  },
+  {
+   "description": "الملف القانوني المرتبط عند الحاجة لدعم التتبع والحوكمة.",
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "label": "الملف القانوني",
+   "options": "Matter"
+  },
+  {
+   "description": "المسار القانوني المرتبط عند وجوده.",
+   "fieldname": "legal_track",
+   "fieldtype": "Link",
+   "label": "المسار القانوني",
+   "options": "Legal Track"
+  },
+  {
+   "description": "القضية القضائية المرتبطة عند وجودها.",
+   "fieldname": "case",
+   "fieldtype": "Link",
+   "label": "القضية القضائية",
+   "options": "Case"
+  },
+  {
+   "description": "وقت نشر العنصر الذي أنشأ الإشعار.",
+   "fieldname": "published_on",
+   "fieldtype": "Datetime",
+   "label": "وقت النشر"
+  },
+  {
+   "description": "نهاية صلاحية ظهور هذا الإشعار إن كانت مرتبطة بمدة النشر.",
+   "fieldname": "visible_until",
+   "fieldtype": "Datetime",
+   "label": "مرئي حتى"
+  },
+  {
+   "default": "0",
+   "description": "هل تم الاطلاع على الإشعار داخل البوابة.",
+   "fieldname": "is_read",
+   "fieldtype": "Check",
+   "label": "تمت القراءة"
+  },
+  {
+   "description": "وقت الاطلاع على الإشعار داخل البوابة.",
+   "fieldname": "read_on",
+   "fieldtype": "Datetime",
+   "label": "وقت القراءة"
+  },
+  {
+   "description": "عنوان الرسالة كما تظهر للعميل.",
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "label": "العنوان",
+   "reqd": 1
+  },
+  {
+   "description": "نص مختصر يشرح ما تم نشره أو تحديثه للعميل.",
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "الرسالة"
+  },
+  {
+   "description": "مفتاح فريد لمنع تكرار الإشعار البوابي لنفس عملية النشر.",
+   "fieldname": "unique_key",
+   "fieldtype": "Data",
+   "label": "مفتاح منع التكرار",
+   "read_only": 1,
+   "unique": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Case Central",
+ "name": "Portal Notification Log",
+ "name_case": "Title Case",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Projects User",
+   "select": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Projects Manager",
+   "select": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "select": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "select": 1
+  }
+ ],
+ "quick_entry": 1,
+ "search_fields": "notification_title,portal_share,portal_user,reference_name,subject",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "notification_title",
+ "track_changes": 1
+}

@@ -2,6 +2,8 @@ import frappe
 from frappe import _
 from frappe.utils import now_datetime
 
+from casecentral.portal_notifications import get_portal_notifications_for_user
+
 
 SUPPORTED_PORTAL_DOCTYPES = {"Matter", "Legal Document", "Hearing", "Sales Invoice", "Fee Agreement"}
 
@@ -107,6 +109,7 @@ def get_portal_page_payload(user):
 	validate_portal_user(user)
 	shares = get_published_shares_for_user(user)
 	grouped = build_grouped_share_payload(shares)
+	notifications = get_portal_notifications_for_user(user, limit=6)
 	return {
 		"user": user,
 		"customer_names": get_portal_customer_names(user),
@@ -117,6 +120,8 @@ def get_portal_page_payload(user):
 		"hearings": grouped.get("Hearing", []),
 		"invoices": grouped.get("Sales Invoice", []),
 		"fee_agreements": grouped.get("Fee Agreement", []),
+		"notifications": notifications,
+		"unread_notifications": sum(1 for row in notifications if not row.get("is_read")),
 	}
 
 
