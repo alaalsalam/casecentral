@@ -197,6 +197,7 @@ permission_query_conditions = {
 	"Legal Document": "casecentral.permissions.get_permission_query_conditions_for_legal_document",
 	"Fee Agreement": "casecentral.permissions.get_permission_query_conditions_for_fee_agreement",
 	"Legal Service Entry": "casecentral.permissions.get_permission_query_conditions_for_legal_service_entry",
+	"Case Notification Log": "casecentral.permissions.get_permission_query_conditions_for_case_notification_log",
 }
 
 has_permission = {
@@ -208,6 +209,7 @@ has_permission = {
 	"Legal Document": "casecentral.permissions.has_permission_for_legal_document",
 	"Fee Agreement": "casecentral.permissions.has_permission_for_fee_agreement",
 	"Legal Service Entry": "casecentral.permissions.has_permission_for_legal_service_entry",
+	"Case Notification Log": "casecentral.permissions.has_permission_for_case_notification_log",
 }
 
 # DocType Class
@@ -278,6 +280,9 @@ doc_events = {
 #	],
 # }
 scheduler_events = {
+	"hourly": [
+		"casecentral.notification_engine.process_scheduled_rules"
+	],
 	"daily": [
 		"casecentral.case_central.doctype.caveat.caveat.set_expired_status",
         "casecentral.case_central.doctype.customer_appointment.customer_appointment.update_appointment_status"

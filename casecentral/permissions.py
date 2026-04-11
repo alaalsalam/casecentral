@@ -126,6 +126,34 @@ def get_permission_query_conditions_for_legal_service_entry(user=None):
 	return _get_linked_query_conditions("Legal Service Entry", user=user, allow_finance=True)
 
 
+def get_permission_query_conditions_for_case_notification_log(user=None):
+	user = user or frappe.session.user
+	context = _get_access_context(user)
+	if context["portal"]:
+		return "1=0"
+	if context["full_firm"]:
+		return None
+	if not _has_doctype_permission("Case Notification Log", user, "read"):
+		return "1=0"
+
+	user_sql = frappe.db.escape(user)
+	matter_scope = _build_matter_scope_clause("matter_ref", user, context, allow_finance=True)
+	return f"""
+	(
+		`tabCase Notification Log`.recipient_user = {user_sql}
+		or (
+			`tabCase Notification Log`.matter is not null
+			and exists(
+				select 1
+				from `tabMatter` matter_ref
+				where matter_ref.name = `tabCase Notification Log`.matter
+					and {matter_scope}
+			)
+		)
+	)
+	"""
+
+
 def has_permission_for_matter(doc, user=None, permission_type=None):
 	return _has_matter_permission(doc, user=user, permission_type=permission_type, allow_finance=True)
 
@@ -188,6 +216,23 @@ def has_permission_for_fee_agreement(doc, user=None, permission_type=None):
 
 def has_permission_for_legal_service_entry(doc, user=None, permission_type=None):
 	return _has_linked_permission("Legal Service Entry", doc, user=user, permission_type=permission_type, allow_finance=True)
+
+
+def has_permission_for_case_notification_log(doc, user=None, permission_type=None):
+	user = user or frappe.session.user
+	document = _coerce_doc("Case Notification Log", doc) if doc else None
+	if not _has_doctype_permission("Case Notification Log", user, permission_type):
+		return False
+	if not document:
+		return True
+
+	if document.recipient_user == user:
+		return True
+
+	if not document.matter:
+		return False
+
+	return has_permission_for_matter(document.matter, user=user, permission_type="read")
 
 
 def _get_matter_query_conditions(user=None, allow_finance=False):
@@ -292,6 +337,9 @@ def _has_doctype_permission(doctype, user, permission_type):
 		return context["legal"]
 
 	if doctype in FINANCE_DOCTYPES:
+		return context["legal"] or context["finance"]
+
+	if doctype == "Case Notification Log":
 		return context["legal"] or context["finance"]
 
 	return False

@@ -3,6 +3,7 @@ from frappe import _
 from casecentral.case_central.doctype.legal_service_entry.legal_service_entry import (
 	sync_legal_service_entry_invoice_state,
 )
+from casecentral.notification_engine import process_document_event
 
 def manage_invoice_submit_cancel(doc, method):
 	if doc.items:
@@ -12,6 +13,9 @@ def manage_invoice_submit_cancel(doc, method):
 					set_invoiced(item, method, doc.name)
 				if item.reference_doctype == "Legal Service Entry":
 					sync_legal_service_entry_invoice_state(item.reference_name)
+
+	if method == "on_submit":
+		process_document_event("Sales Invoice", doc.name, event_types=["فاتورة متأخرة"])
 
 def set_invoiced(item, method, ref_invoice=None):
     invoiced = False

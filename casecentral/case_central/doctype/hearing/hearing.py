@@ -10,6 +10,7 @@ from casecentral.case_central.doctype.procedural_event.procedural_event import (
 	create_or_update_linked_event,
 	delete_linked_event,
 )
+from casecentral.notification_engine import process_document_event
 
 
 ACTIVE_HEARING_STATUSES = ("مجدولة", "مؤجلة", "بانتظار التأكيد")
@@ -24,10 +25,12 @@ class Hearing(Document):
 	def after_insert(self):
 		self.sync_procedural_event()
 		update_case_next_hearing(self.case)
+		process_document_event("Hearing", self.name, event_types=["جلسة قادمة", "جلسة قريبة والتحضير غير مكتمل"])
 
 	def on_update(self):
 		self.sync_procedural_event()
 		update_case_next_hearing(self.case)
+		process_document_event("Hearing", self.name, event_types=["جلسة قادمة", "جلسة قريبة والتحضير غير مكتمل"])
 
 	def on_trash(self):
 		procedural_event = self.procedural_event
