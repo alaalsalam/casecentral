@@ -1,0 +1,179 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-04-11 00:00:00.000000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "rule_title",
+  "is_active",
+  "is_system_rule",
+  "description",
+  "event_type",
+  "reference_doctype",
+  "trigger_timing",
+  "offset_value",
+  "offset_unit",
+  "recipient_policy",
+  "send_in_app",
+  "email_ready",
+  "cooldown_hours",
+  "escalation_after_hours",
+  "escalate_to_role"
+ ],
+ "fields": [
+  {
+   "description": "اسم واضح يشرح متى تُستخدم هذه القاعدة.",
+   "fieldname": "rule_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "اسم القاعدة",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "description": "تعطيل القاعدة يوقف إنشاء الإشعارات منها دون حذفها.",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "مفعلة"
+  },
+  {
+   "default": "0",
+   "description": "تشير إلى أن القاعدة جزء من baseline الافتراضي ويمكن تعديلها بحذر.",
+   "fieldname": "is_system_rule",
+   "fieldtype": "Check",
+   "label": "قاعدة نظامية",
+   "read_only": 1
+  },
+  {
+   "description": "شرح مختصر للغرض التشغيلي من القاعدة وما الذي ترسله.",
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "الوصف"
+  },
+  {
+   "description": "نوع الحدث الذي تراقبه القاعدة.",
+   "fieldname": "event_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "نوع الحدث",
+   "options": "جلسة قادمة\nجلسة قريبة والتحضير غير مكتمل\nمهمة متأخرة\nفاتورة متأخرة",
+   "reqd": 1
+  },
+  {
+   "description": "الكيان المصدر الذي تنطبق عليه هذه القاعدة. يُضبط تلقائيًا بحسب نوع الحدث.",
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "المستند المصدر",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "default": "قبل الموعد",
+   "description": "متى يتم تقييم القاعدة بالنسبة لتاريخ الحدث أو تاريخ الاستحقاق.",
+   "fieldname": "trigger_timing",
+   "fieldtype": "Select",
+   "label": "توقيت التشغيل",
+   "options": "قبل الموعد\nعند الموعد\nبعد الموعد",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "description": "عدد الساعات أو الأيام قبل الحدث أو بعده.",
+   "fieldname": "offset_value",
+   "fieldtype": "Int",
+   "label": "قيمة الإزاحة",
+   "reqd": 1
+  },
+  {
+   "default": "ساعة",
+   "description": "وحدة حساب الإزاحة الزمنية.",
+   "fieldname": "offset_unit",
+   "fieldtype": "Select",
+   "label": "وحدة الإزاحة",
+   "options": "ساعة\nيوم",
+   "reqd": 1
+  },
+  {
+   "description": "سياسة تحديد المستلمين الأساسية لهذه القاعدة.",
+   "fieldname": "recipient_policy",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "سياسة المستلمين",
+   "options": "المحامي المسؤول\nالمحامي المسؤول + السكرتير القضائي\nمالك السجل\nمسؤول الفوترة / المحاسب",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "description": "إن كانت مفعلة، يُنشأ إشعار داخل النظام مع تسجيله في السجل.",
+   "fieldname": "send_in_app",
+   "fieldtype": "Check",
+   "label": "داخل النظام"
+  },
+  {
+   "default": "0",
+   "description": "تهيئة لقناة البريد لاحقًا دون تنفيذ الإرسال الفعلي الآن.",
+   "fieldname": "email_ready",
+   "fieldtype": "Check",
+   "label": "جاهز للبريد"
+  },
+  {
+   "default": "24",
+   "description": "أقل فترة بين إشعارين لنفس المستلم على نفس السجل لتقليل الضوضاء.",
+   "fieldname": "cooldown_hours",
+   "fieldtype": "Int",
+   "label": "فاصل التكرار بالساعات"
+  },
+  {
+   "default": "0",
+   "description": "عدد الساعات بعد الإشعار الأساسي قبل إنشاء تصعيد إضافي.",
+   "fieldname": "escalation_after_hours",
+   "fieldtype": "Int",
+   "label": "التصعيد بعد ساعات"
+  },
+  {
+   "description": "الدور الذي يستلم التصعيد عند تفعيل منطق التصعيد في هذه القاعدة.",
+   "fieldname": "escalate_to_role",
+   "fieldtype": "Select",
+   "label": "دور التصعيد",
+   "options": "\nالشريك الإداري\nالشريك المهني\nمدير المكتب"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Case Central",
+ "name": "Reminder Rule",
+ "name_case": "Title Case",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "search_fields": "rule_title,event_type,recipient_policy",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "rule_title",
+ "track_changes": 1
+}
