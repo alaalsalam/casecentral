@@ -433,7 +433,7 @@ def ensure_matter(**kwargs):
 			"summary": kwargs["summary"],
 			"description": kwargs["description"],
 			"last_action": kwargs["last_action"],
-			"next_hearing_date": add_days(nowdate(), 3) if kwargs["confidentiality_level"] == "قابل للمشاركة مع العميل" else None,
+			"next_hearing_date": add_days(nowdate(), 1) if kwargs["confidentiality_level"] == "قابل للمشاركة مع العميل" else None,
 		}
 	)
 	save_doc(doc)
@@ -479,7 +479,7 @@ def ensure_court_case(matter_name):
 			"subject": "مطالبة بقيمة توريدات ومستحقات عقد تجاري",
 			"date_of_registration": add_days(nowdate(), -10),
 			"date_of_filing": add_days(nowdate(), -8),
-			"next_hearing_date": add_days(nowdate(), 3),
+			"next_hearing_date": add_days(nowdate(), 1),
 		}
 	)
 	save_doc(doc)
@@ -521,7 +521,7 @@ def ensure_hearing(matter_name, legal_track_name, case_name, secretary_user):
 			"matter": matter_name,
 			"legal_track": legal_track_name,
 			"case": case_name,
-			"hearing_date": add_days(nowdate(), 3),
+			"hearing_date": add_days(nowdate(), 1),
 			"hearing_time": "10:00:00",
 			"court_name": "المحكمة التجارية الابتدائية - صنعاء",
 			"chamber": "الدائرة الثانية",
@@ -625,7 +625,7 @@ def ensure_task(matter_name, case_name, owner):
 			"subject": "متابعة استلام أصل العقد من العميل",
 			"status": "Open",
 			"priority": "Medium",
-			"exp_end_date": add_days(nowdate(), -1),
+			"exp_end_date": add_days(nowdate(), -3),
 			"matter": matter_name,
 			"case": case_name,
 			"description": "مهمة تجريبية لاختبار التنبيهات واللوحات المرتبطة بالمتابعة.",
@@ -639,33 +639,37 @@ def ensure_sales_invoice(customer_name, matter_name, item_code):
 	existing = frappe.db.get_value("Sales Invoice", {"customer": customer_name, "matter": matter_name}, "name")
 	if existing:
 		doc = frappe.get_doc("Sales Invoice", existing)
-		return doc
+	else:
+		doc = frappe.new_doc("Sales Invoice")
+		doc.customer = customer_name
+		doc.company = COMPANY
+		doc.currency = "YER"
+		doc.set("items", [])
+		doc.append(
+			"items",
+			{
+				"item_code": item_code,
+				"item_name": "خدمة تمثيل قضائي تجريبية",
+				"qty": 1,
+				"rate": 250000,
+				"amount": 250000,
+				"reference_doctype": "Legal Service Entry",
+				"reference_name": frappe.db.get_value("Legal Service Entry", {"matter": matter_name}, "name"),
+			},
+		)
+		doc.matter = matter_name
 
-	doc = frappe.new_doc("Sales Invoice")
-	doc.customer = customer_name
-	doc.company = COMPANY
-	doc.currency = "YER"
-	doc.posting_date = nowdate()
-	doc.due_date = add_days(nowdate(), 7)
-	doc.set("items", [])
-	doc.append(
-		"items",
-		{
-			"item_code": item_code,
-			"item_name": "خدمة تمثيل قضائي تجريبية",
-			"qty": 1,
-			"rate": 250000,
-			"amount": 250000,
-			"reference_doctype": "Legal Service Entry",
-			"reference_name": frappe.db.get_value("Legal Service Entry", {"matter": matter_name}, "name"),
-		},
-	)
-	doc.matter = matter_name
+	doc.posting_date = add_days(nowdate(), -10)
+	doc.due_date = add_days(nowdate(), -8)
 	doc.set_missing_values()
 	doc.calculate_taxes_and_totals()
-	doc.insert(ignore_permissions=True)
+	if doc.is_new():
+		doc.insert(ignore_permissions=True)
+	else:
+		doc.save(ignore_permissions=True)
 	try:
-		doc.submit()
+		if doc.docstatus == 0:
+			doc.submit()
 	except Exception:
 		if frappe.db.exists("Sales Invoice", doc.name):
 			doc = frappe.get_doc("Sales Invoice", doc.name)
