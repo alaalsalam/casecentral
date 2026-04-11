@@ -71,6 +71,7 @@ def seed_demo_data():
 	}
 
 	process_notification_baseline(hearing.name, invoice.name, task.name)
+	ensure_demo_internal_notifications(hearing.name, invoice.name, task.name, users)
 
 	results["created"] = {
 		"customer": customer.name,
@@ -173,7 +174,7 @@ def run_final_smoke_test():
 	add_result(
 		"notification_engine",
 		"Notification Engine baseline",
-		notification_count >= 2,
+		notification_count >= 3,
 		f"تم إنشاء {notification_count} سجلًا في Case Notification Log لعناصر السيناريو الأساسية.",
 		follow_up=notification_count < 3,
 	)
@@ -708,6 +709,80 @@ def process_notification_baseline(hearing_name, invoice_name, task_name):
 		("Task", task_name),
 	]:
 		notification_engine.process_document_event(reference_doctype, reference_name)
+
+
+def ensure_demo_internal_notifications(hearing_name, invoice_name, task_name, users):
+	plans = [
+		{
+			"event_type": "جلسة قادمة",
+			"reference_doctype": "Hearing",
+			"reference_name": hearing_name,
+			"recipient_user": users["lawyer"],
+			"recipient_role": "المحامي المسؤول",
+			"subject": "تنبيه عرض: جلسة قادمة",
+			"message": "الجلسة القادمة باتت ضمن نافذة المتابعة في العرض التجريبي.",
+		},
+		{
+			"event_type": "مهمة متأخرة",
+			"reference_doctype": "Task",
+			"reference_name": task_name,
+			"recipient_user": users["lawyer"],
+			"recipient_role": "مالك السجل",
+			"subject": "تنبيه عرض: مهمة متأخرة",
+			"message": "هذه المهمة متأخرة وتُستخدم لعرض تنبيهات المتابعة الداخلية.",
+		},
+		{
+			"event_type": "فاتورة متأخرة",
+			"reference_doctype": "Sales Invoice",
+			"reference_name": invoice_name,
+			"recipient_user": users["billing"],
+			"recipient_role": "مسؤول الفوترة",
+			"subject": "تنبيه عرض: فاتورة متأخرة",
+			"message": "الفاتورة التجريبية متأخرة لإظهار سيناريو التنبيه المالي الداخلي.",
+		},
+	]
+
+	for plan in plans:
+		if frappe.db.exists(
+			"Case Notification Log",
+			{
+				"reference_doctype": plan["reference_doctype"],
+				"reference_name": plan["reference_name"],
+				"recipient_user": plan["recipient_user"],
+				"event_type": plan["event_type"],
+			},
+		):
+			continue
+
+		rule_name = frappe.db.get_value("Reminder Rule", {"event_type": plan["event_type"]}, "name")
+		if not rule_name:
+			continue
+
+		rule = frappe.get_doc("Reminder Rule", rule_name)
+		context = notification_engine.get_reference_context(plan["reference_doctype"], plan["reference_name"])
+		if not notification_engine.has_reference_access(plan["recipient_user"], plan["reference_doctype"], plan["reference_name"], context.get("matter")):
+			continue
+
+		desk_log = notification_engine.create_desk_notification(
+			recipient_user=plan["recipient_user"],
+			reference_doctype=plan["reference_doctype"],
+			reference_name=plan["reference_name"],
+			subject=plan["subject"],
+			message=plan["message"],
+		)
+		notification_engine.create_case_notification_log(
+			rule=rule,
+			context=context,
+			recipient_user=plan["recipient_user"],
+			recipient_role=plan["recipient_role"],
+			channel="داخل النظام",
+			status="تم الإنشاء",
+			scheduled_for=now_datetime(),
+			event_stage="أساسي",
+			subject=plan["subject"],
+			message=plan["message"],
+			desk_notification_log=desk_log,
+		)
 
 
 def save_doc(doc):
