@@ -51,12 +51,12 @@ frappe.ui.form.on('Case', {
 	},
 	petitioner: function(frm){
 		if (frm.doc.petitioner && frm.doc.respondent) {
-			frm.set_value("case_title", frm.doc.petitioner + " ضد " + frm.doc.respondent);
+			frm.set_value("case_title", frm.doc.petitioner + " " + __("vs") + " " + frm.doc.respondent);
 		}
 	},
 	respondent: function(frm){
 		if (frm.doc.petitioner && frm.doc.respondent) {
-			frm.set_value("case_title", frm.doc.petitioner + " ضد " + frm.doc.respondent);
+			frm.set_value("case_title", frm.doc.petitioner + " " + __("vs") + " " + frm.doc.respondent);
 		}
 	},
 	ecase_type: function(frm){

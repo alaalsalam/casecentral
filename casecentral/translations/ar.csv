@@ -218,6 +218,54 @@ Witness No.,رقم الشاهد
 List of Exhibits for Plaintiff,قائمة مرفقات المدعي
 List of Exhibits for Defendant,قائمة مرفقات المدعى عليه
 List of Witnesses Examined for the Plaintiff,قائمة الشهود للمدعي
+List of Witnesses Examined for the Defendant,قائمة الشهود للمدعى عليه
+Court Case Title,عنوان القضية القضائية
+External Reference,المرجع الخارجي
+Legacy external reference or judicial platform identifier when available.,مرجع خارجي قديم أو رقم منصة قضائية عند توفره.
+Legal track this court case belongs to within the matter.,المسار القانوني الذي تندرج تحته هذه القضية داخل الملف.
+Case Year,سنة القضية
+Case Number,رقم القضية
+Legal Service,الخدمة القانونية
+Client Mobile,جوال العميل
+Petitioner / Applicant,المدعي / مقدم الطلب
+Respondent / Opponent,المدعى عليه / الخصم
+Court Case Role,نوع القضية القضائية
+Primary Claim,الدعوى الأصلية
+Appeal,استئناف
+Objection,اعتراض
+Cassation,نقض
+Judicial Enforcement,تنفيذ قضائي
+Sub Claim,دعوى فرعية
+Incidental Request,طلب عارض
+"Defines this court case position in the litigation chain, such as primary, appeal, or enforcement.",يبين موقع هذه القضية ضمن التسلسل القضائي مثل أصلية أو استئناف أو تنفيذ.
+Parent Court Case,القضية الأصل
+Used when this case is an appeal, enforcement, or extension of another court case.,يستخدم عند كون هذه القضية طعنًا أو تنفيذًا أو امتدادًا لقضية قضائية أخرى.
+Legacy Hearing History,السجل القديم للجلسات
+Used only as a transitional layer for legacy data. New hearings must be recorded in Hearing.,يُستخدم فقط كطبقة انتقالية للبيانات القديمة. الجلسات الجديدة يجب تسجيلها في Hearing.
+Court Case Details,بيانات القضية القضائية
+Court / Chamber / Judge,المحكمة / الدائرة / القاضي
+Next Hearing Date,موعد الجلسة القادمة
+Court Case Status,حالة القضية القضائية
+Registration Number,رقم القيد
+Filing Number,رقم الإيداع
+Filing Year,سنة الإيداع
+Scrutiny Status,حالة التدقيق
+Representation Role,صفة التمثيل
+Representation Details,تفاصيل التمثيل
+Date of Disposal,تاريخ الفصل
+Date of Registration,تاريخ القيد
+Date of Filing,تاريخ الإيداع
+Prayer Information,الطلبات
+Prayer,طلبات الدعوى
+Party Information,بيانات الخصوم
+Petitioner / Applicant Details,تفاصيل المدعين / مقدمي الطلب
+Respondent / Opponent Details,تفاصيل الخصوم
+vs,ضد
+New Court Case,قضية قضائية جديدة
+A court case cannot be linked to itself as a parent case.,لا يمكن ربط القضية القضائية بنفسها كقضية أصل.
+The court case and parent case must belong to the same matter.,يجب أن ترتبط القضية القضائية والقضية الأصل بنفس الملف القانوني.
+The court case must be under the same legal track as the parent case.,يجب أن تكون القضية القضائية ضمن نفس المسار القانوني للقضية الأصل.
+Notification,إشعار
 Expected Start Date,تاريخ البدء المتوقع
 Expected Closing Date,تاريخ الإقفال المتوقع
 Referral Source,جهة الإحالة

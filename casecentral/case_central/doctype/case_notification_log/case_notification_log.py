@@ -16,10 +16,10 @@ class CaseNotificationLog(Document):
 			self.triggered_on = now_datetime()
 
 		if not self.event_stage:
-			self.event_stage = "أساسي"
+			self.event_stage = "Primary"
 
 		if not self.status:
-			self.status = "تم الإنشاء"
+			self.status = "Created"
 
 		if not self.log_title:
-			self.log_title = _("{0} - {1}").format(self.event_type or _("إشعار"), self.reference_name or "")
+			self.log_title = _("{0} - {1}").format(self.event_type or _("Notification"), self.reference_name or "")

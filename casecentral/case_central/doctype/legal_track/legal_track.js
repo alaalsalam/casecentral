@@ -29,7 +29,7 @@ function set_track_title(frm) {
 			return;
 		}
 
-		const track_type = frm.doc.track_type || "نزاع قضائي";
+		const track_type = frm.doc.track_type || "Litigation";
 		frm.set_value("track_title", `${track_type} - ${message.matter_title}`);
 	});
 }
