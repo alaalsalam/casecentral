@@ -132,6 +132,20 @@ VALUE_MAPPINGS = {
 		"ملغي": "Revoked",
 		"منتهي": "Expired",
 	},
+	("Fee Agreement", "agreement_status"): {
+		"مسودة": "Draft",
+		"نشطة": "Active",
+		"معلقة": "On Hold",
+		"منتهية": "Expired",
+		"مغلقة": "Closed",
+	},
+	("Fee Agreement", "pricing_model"): {
+		"مبلغ ثابت": "Fixed Fee",
+		"بالساعة": "Hourly",
+		"دوري": "Periodic",
+		"مرحلي": "Stage-Based",
+		"نجاح مشروط": "Success Fee",
+	},
 }
 
 
