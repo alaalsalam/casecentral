@@ -36,135 +36,135 @@
    "fieldname": "naming_series",
    "fieldtype": "Select",
    "hidden": 1,
-   "label": "سلسلة الترقيم",
+   "label": "Naming Series",
    "options": "HEAR-.YYYY.-.####"
   },
   {
-   "description": "عنوان مختصر للجلسة يظهر في القوائم والرزنامة.",
+   "description": "Short hearing title shown in lists and calendars.",
    "fieldname": "hearing_title",
    "fieldtype": "Data",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "عنوان الجلسة",
+   "label": "Hearing Title",
    "reqd": 1
   },
   {
-   "description": "الملف القانوني المرتبط بهذه الجلسة.",
+   "description": "Matter linked to this hearing.",
    "fieldname": "matter",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "الملف القانوني",
+   "label": "Matter",
    "options": "Matter",
    "reqd": 1
   },
   {
-   "description": "المسار القانوني المرتبط بهذه الجلسة.",
+   "description": "Legal track linked to this hearing.",
    "fieldname": "legal_track",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "المسار القانوني",
+   "label": "Legal Track",
    "options": "Legal Track"
   },
   {
-   "description": "القضية القضائية المرتبطة بهذه الجلسة إن وجدت.",
+   "description": "Court case linked to this hearing when applicable.",
    "fieldname": "case",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "القضية القضائية",
+   "label": "Court Case",
    "options": "Case"
   },
   {
    "default": "now",
-   "description": "تاريخ انعقاد الجلسة.",
+   "description": "Date the hearing will take place.",
    "fieldname": "hearing_date",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "تاريخ الجلسة",
+   "label": "Hearing Date",
    "reqd": 1
   },
   {
-   "description": "وقت الجلسة إن كان معروفًا.",
+   "description": "Hearing time when known.",
    "fieldname": "hearing_time",
    "fieldtype": "Time",
-   "label": "وقت الجلسة"
+   "label": "Hearing Time"
   },
   {
-   "description": "المحكمة أو الجهة القضائية التي ستنعقد أمامها الجلسة.",
+   "description": "Court or judicial authority before which the hearing will be held.",
    "fieldname": "court_name",
    "fieldtype": "Data",
-   "label": "المحكمة",
+   "label": "Court Name",
    "reqd": 1
   },
   {
-   "description": "الدائرة أو الشعبة أو القاعة عند الحاجة.",
+   "description": "Chamber, division, or room when needed.",
    "fieldname": "chamber",
    "fieldtype": "Data",
-   "label": "الدائرة / الشعبة"
+   "label": "Chamber / Division"
   },
   {
-   "description": "اسم القاضي أو الهيئة القضائية.",
+   "description": "Judge name or judicial bench.",
    "fieldname": "judge_bench",
    "fieldtype": "Data",
-   "label": "القاضي / الهيئة"
+   "label": "Judge / Bench"
   },
   {
-   "default": "نظر",
-   "description": "طبيعة الجلسة القضائية.",
+   "default": "Review",
+   "description": "Nature of the hearing.",
    "fieldname": "hearing_type",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "نوع الجلسة",
-   "options": "نظر\nمرافعة\nتقديم مذكرة\nنطق بالحكم\nإثبات حضور\nاستجواب\nتنفيذ\nأخرى",
+   "label": "Hearing Type",
+   "options": "Review\nPleading\nMemo Submission\nJudgment Pronouncement\nAttendance Confirmation\nExamination\nEnforcement\nOther",
    "reqd": 1
   },
   {
-   "description": "الهدف المباشر من الجلسة.",
+   "description": "Immediate purpose of the hearing.",
    "fieldname": "hearing_purpose",
    "fieldtype": "Small Text",
-   "label": "الغرض من الجلسة"
+   "label": "Hearing Purpose"
   },
   {
-   "description": "ملخص ما تم أثناء الجلسة.",
+   "description": "Summary of what happened during the hearing.",
    "fieldname": "hearing_notes",
    "fieldtype": "Text",
-   "label": "ما تم في الجلسة"
+   "label": "Hearing Notes"
   },
   {
-   "description": "قرار الجلسة أو نتيجتها العملية.",
+   "description": "Decision or practical outcome of the hearing.",
    "fieldname": "outcome_details",
    "fieldtype": "Text",
-   "label": "القرار / النتيجة"
+   "label": "Outcome Details"
   },
   {
-   "description": "موعد الجلسة التالية إذا تحدد أثناء هذه الجلسة.",
+   "description": "Next hearing date if it was set during this hearing.",
    "fieldname": "next_hearing_date",
    "fieldtype": "Date",
-   "label": "الجلسة القادمة"
+   "label": "Next Hearing Date"
   },
   {
-   "default": "غير مكتمل",
-   "description": "حالة التحضير قبل انعقاد الجلسة.",
+   "default": "Not Started",
+   "description": "Preparation status before the hearing takes place.",
    "fieldname": "preparation_status",
    "fieldtype": "Select",
-   "label": "حالة التحضير",
-   "options": "غير مكتمل\nقيد التحضير\nمكتمل"
+   "label": "Preparation Status",
+   "options": "Not Started\nIn Preparation\nComplete"
   },
   {
-   "description": "المستخدم المسؤول عن متابعة ما بعد الجلسة.",
+   "description": "User responsible for follow-up after the hearing.",
    "fieldname": "follow_up_responsible",
    "fieldtype": "Link",
-   "label": "مسؤول المتابعة",
+   "label": "Follow-up Responsible",
    "options": "User"
   },
   {
-   "default": "مجدولة",
-   "description": "الحالة الحالية للجلسة.",
+   "default": "Scheduled",
+   "description": "Current status of the hearing.",
    "fieldname": "hearing_status",
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "حالة الجلسة",
-   "options": "مجدولة\nمؤجلة\nمنعقدة\nملغاة\nبانتظار التأكيد",
+   "label": "Hearing Status",
+   "options": "Scheduled\nAdjourned\nHeld\nCancelled\nPending Confirmation",
    "reqd": 1
   },
   {
@@ -176,10 +176,10 @@
    "read_only": 1
   },
   {
-   "description": "مرجع صف السجل القديم عند ترحيل بيانات Case History.",
+   "description": "Legacy Case History row reference used during migration.",
    "fieldname": "legacy_case_history_row",
    "fieldtype": "Data",
-   "label": "مرجع السجل القديم",
+   "label": "Legacy Row Reference",
    "read_only": 1
   }
  ],

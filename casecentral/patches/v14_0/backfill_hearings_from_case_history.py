@@ -47,9 +47,9 @@ def execute():
 					"legal_track": case_row.legal_track,
 					"case": case_row.name,
 					"hearing_date": history_row.hearing_date,
-					"court_name": case_row.court_number_and_judge or "غير محددة",
+					"court_name": case_row.court_number_and_judge or "Not Set",
 					"judge_bench": history_row.judge or case_row.court_number_and_judge,
-					"hearing_type": "نظر",
+					"hearing_type": "Review",
 					"hearing_purpose": history_row.purpose_of_hearing,
 					"hearing_notes": history_row.business_details,
 					"outcome_details": history_row.business_details,
@@ -64,9 +64,9 @@ def execute():
 def get_hearing_status(hearing_date, next_row):
 	hearing_date = getdate(hearing_date)
 	if hearing_date >= getdate(today()):
-		return "مجدولة"
+		return "Scheduled"
 
 	if next_row and next_row.hearing_date:
-		return "مؤجلة"
+		return "Adjourned"
 
-	return "منعقدة"
+	return "Held"

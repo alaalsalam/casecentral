@@ -27,122 +27,122 @@
  ],
  "fields": [
   {
-   "description": "اسم واضح يشرح متى تُستخدم هذه القاعدة.",
+   "description": "Clear rule title explaining when this rule is used.",
    "fieldname": "rule_title",
    "fieldtype": "Data",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "اسم القاعدة",
+   "label": "Rule Title",
    "reqd": 1
   },
   {
    "default": "1",
-   "description": "تعطيل القاعدة يوقف إنشاء الإشعارات منها دون حذفها.",
+   "description": "Disabling the rule stops notifications from being created without deleting the rule.",
    "fieldname": "is_active",
    "fieldtype": "Check",
    "in_list_view": 1,
-   "label": "مفعلة"
+   "label": "Is Active"
   },
   {
    "default": "0",
-   "description": "تشير إلى أن القاعدة جزء من baseline الافتراضي ويمكن تعديلها بحذر.",
+   "description": "Indicates that the rule is part of the default baseline and should be changed carefully.",
    "fieldname": "is_system_rule",
    "fieldtype": "Check",
-   "label": "قاعدة نظامية",
+   "label": "Is System Rule",
    "read_only": 1
   },
   {
-   "description": "شرح مختصر للغرض التشغيلي من القاعدة وما الذي ترسله.",
+   "description": "Short explanation of the operational purpose of the rule and what it sends.",
    "fieldname": "description",
    "fieldtype": "Small Text",
-   "label": "الوصف"
+   "label": "Description"
   },
   {
-   "description": "نوع الحدث الذي تراقبه القاعدة.",
+   "description": "Event type monitored by this rule.",
    "fieldname": "event_type",
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "نوع الحدث",
-   "options": "جلسة قادمة\nجلسة قريبة والتحضير غير مكتمل\nمهمة متأخرة\nفاتورة متأخرة",
+   "label": "Event Type",
+   "options": "Upcoming Hearing\nUpcoming Hearing With Incomplete Preparation\nOverdue Task\nOverdue Invoice",
    "reqd": 1
   },
   {
-   "description": "الكيان المصدر الذي تنطبق عليه هذه القاعدة. يُضبط تلقائيًا بحسب نوع الحدث.",
+   "description": "Source document this rule applies to. Set automatically based on the event type.",
    "fieldname": "reference_doctype",
    "fieldtype": "Link",
-   "label": "المستند المصدر",
+   "label": "Reference DocType",
    "options": "DocType",
    "read_only": 1
   },
   {
-   "default": "قبل الموعد",
-   "description": "متى يتم تقييم القاعدة بالنسبة لتاريخ الحدث أو تاريخ الاستحقاق.",
+   "default": "Before Due Time",
+   "description": "When the rule is evaluated relative to the event date or due date.",
    "fieldname": "trigger_timing",
    "fieldtype": "Select",
-   "label": "توقيت التشغيل",
-   "options": "قبل الموعد\nعند الموعد\nبعد الموعد",
+   "label": "Trigger Timing",
+   "options": "Before Due Time\nAt Due Time\nAfter Due Time",
    "reqd": 1
   },
   {
    "default": "0",
-   "description": "عدد الساعات أو الأيام قبل الحدث أو بعده.",
+   "description": "Number of hours or days before or after the event.",
    "fieldname": "offset_value",
    "fieldtype": "Int",
-   "label": "قيمة الإزاحة",
+   "label": "Offset Value",
    "reqd": 1
   },
   {
-   "default": "ساعة",
-   "description": "وحدة حساب الإزاحة الزمنية.",
+   "default": "Hour",
+   "description": "Unit used for the timing offset.",
    "fieldname": "offset_unit",
    "fieldtype": "Select",
-   "label": "وحدة الإزاحة",
-   "options": "ساعة\nيوم",
+   "label": "Offset Unit",
+   "options": "Hour\nDay",
    "reqd": 1
   },
   {
-   "description": "سياسة تحديد المستلمين الأساسية لهذه القاعدة.",
+   "description": "Base recipient resolution policy for this rule.",
    "fieldname": "recipient_policy",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "سياسة المستلمين",
-   "options": "المحامي المسؤول\nالمحامي المسؤول + السكرتير القضائي\nمالك السجل\nمسؤول الفوترة / المحاسب",
+   "label": "Recipient Policy",
+   "options": "Responsible Lawyer\nResponsible Lawyer + Court Secretary\nRecord Owner\nBilling Officer / Accountant",
    "reqd": 1
   },
   {
    "default": "1",
-   "description": "إن كانت مفعلة، يُنشأ إشعار داخل النظام مع تسجيله في السجل.",
+   "description": "When enabled, an in-app notification is created and recorded in the log.",
    "fieldname": "send_in_app",
    "fieldtype": "Check",
-   "label": "داخل النظام"
+   "label": "Send In App"
   },
   {
    "default": "0",
-   "description": "تهيئة لقناة البريد لاحقًا دون تنفيذ الإرسال الفعلي الآن.",
+   "description": "Keeps the rule email-ready without performing actual sending yet.",
    "fieldname": "email_ready",
    "fieldtype": "Check",
-   "label": "جاهز للبريد"
+   "label": "Email Ready"
   },
   {
    "default": "24",
-   "description": "أقل فترة بين إشعارين لنفس المستلم على نفس السجل لتقليل الضوضاء.",
+   "description": "Minimum time between two notifications for the same recipient on the same record to reduce noise.",
    "fieldname": "cooldown_hours",
    "fieldtype": "Int",
-   "label": "فاصل التكرار بالساعات"
+   "label": "Cooldown Hours"
   },
   {
    "default": "0",
-   "description": "عدد الساعات بعد الإشعار الأساسي قبل إنشاء تصعيد إضافي.",
+   "description": "Number of hours after the primary notification before an escalation is created.",
    "fieldname": "escalation_after_hours",
    "fieldtype": "Int",
-   "label": "التصعيد بعد ساعات"
+   "label": "Escalation After Hours"
   },
   {
-   "description": "الدور الذي يستلم التصعيد عند تفعيل منطق التصعيد في هذه القاعدة.",
+   "description": "Role that receives escalations when escalation logic is enabled for this rule.",
    "fieldname": "escalate_to_role",
    "fieldtype": "Select",
-   "label": "دور التصعيد",
+   "label": "Escalation Role",
    "options": "\nالشريك الإداري\nالشريك المهني\nمدير المكتب"
   }
  ],

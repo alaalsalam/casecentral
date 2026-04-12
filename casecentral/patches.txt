@@ -9,3 +9,4 @@ casecentral.patches.v14_0.backfill_case_legal_track
 casecentral.patches.v14_0.backfill_hearings_from_case_history
 casecentral.patches.v14_0.backfill_legal_document_registry
 casecentral.patches.v14_0.backfill_legal_finance_core
+casecentral.patches.v14_0.normalize_i18n_source_values

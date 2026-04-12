@@ -30,144 +30,144 @@
  ],
  "fields": [
   {
-   "description": "عنوان النشر كما يظهر داخليًا في سجل المشاركة.",
+   "description": "Internal publication title as shown in the share log.",
    "fieldname": "share_title",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "عنوان النشر",
+   "label": "Share Title",
    "reqd": 1
   },
   {
-   "default": "مسودة",
-   "description": "النشر لا يصبح ظاهرًا للعميل إلا عندما تكون الحالة منشور.",
+   "default": "Draft",
+   "description": "The item is visible to the client only when the status is Published.",
    "fieldname": "publication_status",
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "حالة النشر",
-   "options": "مسودة\nمنشور\nملغى\nمنتهي",
+   "label": "Publication Status",
+   "options": "Draft\nPublished\nRevoked\nExpired",
    "reqd": 1
   },
   {
-   "description": "العميل الذي سيتاح له هذا العنصر عبر البوابة.",
+   "description": "Client who will receive this item through the portal.",
    "fieldname": "customer",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "العميل",
+   "label": "Client",
    "options": "Customer",
    "reqd": 1
   },
   {
-   "description": "يمكن تحديد مستخدم بوابة بعينه إذا لزم، وإلا يعتمد الربط على العميل.",
+   "description": "Specific portal user when needed; otherwise access relies on the linked client.",
    "fieldname": "portal_user",
    "fieldtype": "Link",
-   "label": "مستخدم البوابة",
+   "label": "Portal User",
    "options": "User"
   },
   {
-   "description": "نوع السجل الذي يتم نشره للعميل بشكل صريح.",
+   "description": "Document type explicitly published to the client.",
    "fieldname": "share_doctype",
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "نوع السجل المنشور",
+   "label": "Published DocType",
    "options": "Matter\nLegal Document\nHearing\nSales Invoice\nFee Agreement",
    "reqd": 1
   },
   {
-   "description": "السجل الفعلي الذي تم اختياره للنشر.",
+   "description": "Actual record selected for publication.",
    "fieldname": "share_name",
    "fieldtype": "Dynamic Link",
    "in_list_view": 1,
-   "label": "السجل المنشور",
+   "label": "Published Record",
    "options": "share_doctype",
    "reqd": 1
   },
   {
-   "description": "تصنيف داخلي يوضح طبيعة العنصر في البوابة.",
+   "description": "Internal classification describing the item inside the portal.",
    "fieldname": "share_scope",
    "fieldtype": "Select",
-   "label": "نطاق النشر",
-   "options": "ملف\nمستند\nجلسة\nفاتورة\nاتفاقية أتعاب",
+   "label": "Share Scope",
+   "options": "Matter\nDocument\nHearing\nInvoice\nFee Agreement",
    "read_only": 1
   },
   {
-   "description": "الملف القانوني المرتبط بالسجل المنشور عند وجوده، ويُستخدم للحوكمة والاستعلام الآمن.",
+   "description": "Matter linked to the published record when available. Used for governance and safe queries.",
    "fieldname": "matter",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "الملف القانوني",
+   "label": "Matter",
    "options": "Matter",
    "read_only": 1
   },
   {
-   "description": "المسار القانوني المرتبط بالسجل المنشور عند وجوده.",
+   "description": "Legal track linked to the published record when available.",
    "fieldname": "legal_track",
    "fieldtype": "Link",
-   "label": "المسار القانوني",
+   "label": "Legal Track",
    "options": "Legal Track",
    "read_only": 1
   },
   {
-   "description": "القضية القضائية المرتبطة بالسجل المنشور عند وجودها.",
+   "description": "Court case linked to the published record when available.",
    "fieldname": "case",
    "fieldtype": "Link",
-   "label": "القضية القضائية",
+   "label": "Court Case",
    "options": "Case",
    "read_only": 1
   },
   {
-   "description": "وقت النشر الفعلي عندما تصبح الحالة منشور.",
+   "description": "Actual publication time once the status becomes Published.",
    "fieldname": "published_on",
    "fieldtype": "Datetime",
-   "label": "وقت النشر",
+   "label": "Published On",
    "read_only": 1
   },
   {
-   "description": "المستخدم الداخلي الذي قام بالنشر.",
+   "description": "Internal user who performed the publication.",
    "fieldname": "published_by",
    "fieldtype": "Link",
-   "label": "نُشر بواسطة",
+   "label": "Published By",
    "options": "User",
    "read_only": 1
   },
   {
-   "description": "يمكن تحديد تاريخ انتهاء اختياري بعدها يتوقف الظهور في البوابة.",
+   "description": "Optional visibility end time after which the item stops appearing in the portal.",
    "fieldname": "visible_until",
    "fieldtype": "Datetime",
-   "label": "مرئي حتى"
+   "label": "Visible Until"
   },
   {
-   "description": "العنوان الذي سيظهر للعميل بدل العنوان الداخلي إن لزم.",
+   "description": "Title shown to the client instead of the internal title when needed.",
    "fieldname": "client_visible_title",
    "fieldtype": "Data",
-   "label": "العنوان الظاهر للعميل"
+   "label": "Client Visible Title"
   },
   {
-   "description": "ملخص مختصر وآمن يمكن عرضه لاحقًا في البوابة.",
+   "description": "Short safe summary that can be shown in the portal.",
    "fieldname": "client_summary",
    "fieldtype": "Small Text",
-   "label": "ملخص للعميل"
+   "label": "Client Summary"
   },
   {
    "default": "1",
-   "description": "تجهيز مبكر لإتاحة تنزيل الملف أو المستند عند دعم ذلك في البوابة.",
+   "description": "Early switch to allow document download once supported in the portal.",
    "fieldname": "allow_download",
    "fieldtype": "Check",
-   "label": "يسمح بالتنزيل"
+   "label": "Allow Download"
   },
   {
    "default": "0",
-   "description": "تهيئة لاحقة للسماح بتعليق أو رد من العميل على هذا العنصر.",
+   "description": "Deferred switch to allow a client reply on this item.",
    "fieldname": "allow_client_reply",
    "fieldtype": "Check",
-   "label": "يسمح برد العميل"
+   "label": "Allow Client Reply"
   },
   {
-   "description": "ملاحظات داخلية حول سبب النشر أو تعليمات التعامل معه.",
+   "description": "Internal notes about why the item was published or how it should be handled.",
    "fieldname": "internal_notes",
    "fieldtype": "Small Text",
-   "label": "ملاحظات داخلية"
+   "label": "Internal Notes"
   }
  ],
  "index_web_pages_for_search": 1,

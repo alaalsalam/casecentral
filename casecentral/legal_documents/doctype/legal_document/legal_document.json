@@ -35,7 +35,7 @@
    "fieldname": "naming_series",
    "fieldtype": "Select",
    "hidden": 1,
-   "label": "سلسلة الترقيم",
+   "label": "Naming Series",
    "options": "LDOC-.YYYY.-.####"
   },
   {
@@ -43,7 +43,7 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "عنوان المستند",
+   "label": "Document Title",
    "reqd": 1
   },
   {
@@ -51,26 +51,26 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "فئة المستند",
+   "label": "Document Category",
    "options": "Document Category",
    "reqd": 1
   },
   {
-   "default": "مسودة",
+   "default": "Draft",
    "fieldname": "document_status",
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "حالة المستند",
-   "options": "مسودة\nقيد المراجعة\nمعتمد\nمُودع\nمُرسل\nمُشارك\nمؤرشف",
+   "label": "Document Status",
+   "options": "Draft\nUnder Review\nApproved\nFiled\nSent\nShared\nArchived",
    "reqd": 1
   },
   {
-   "default": "لفريق الملف فقط",
+   "default": "Matter Team Only",
    "fieldname": "confidentiality_level",
    "fieldtype": "Select",
-   "label": "مستوى السرية",
-   "options": "عام داخل المكتب\nلفريق الملف فقط\nللشركاء فقط\nقابل للمشاركة مع العميل\nغير قابل للمشاركة مطلقًا",
+   "label": "Confidentiality Level",
+   "options": "Internal Office\nMatter Team Only\nPartners Only\nClient Shareable\nStrictly Internal",
    "reqd": 1
   },
   {
@@ -78,14 +78,14 @@
    "fieldname": "document_date",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "تاريخ المستند",
+   "label": "Document Date",
    "reqd": 1
   },
   {
    "fieldname": "matter",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "الملف القانوني",
+   "label": "Matter",
    "options": "Matter",
    "reqd": 1
   },
@@ -93,75 +93,75 @@
    "fieldname": "legal_track",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "المسار القانوني",
+   "label": "Legal Track",
    "options": "Legal Track"
   },
   {
    "fieldname": "case",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "القضية القضائية",
+   "label": "Court Case",
    "options": "Case"
   },
   {
    "fieldname": "hearing",
    "fieldtype": "Link",
-   "label": "الجلسة",
+   "label": "Hearing",
    "options": "Hearing"
   },
   {
    "fieldname": "procedural_event",
    "fieldtype": "Link",
-   "label": "الإجراء القانوني",
+   "label": "Procedural Event",
    "options": "Procedural Event"
   },
   {
    "fieldname": "template_name",
    "fieldtype": "Link",
-   "label": "القالب",
+   "label": "Template",
    "options": "Legal Templates"
   },
   {
    "fieldname": "primary_file",
    "fieldtype": "Attach",
-   "label": "الملف الأساسي"
+   "label": "Primary File"
   },
   {
    "fieldname": "external_reference",
    "fieldtype": "Data",
-   "label": "المرجع الخارجي"
+   "label": "External Reference"
   },
   {
    "default": "1",
    "fieldname": "version_no",
    "fieldtype": "Int",
-   "label": "رقم النسخة",
+   "label": "Version Number",
    "reqd": 1
   },
   {
    "default": "1",
    "fieldname": "is_current_version",
    "fieldtype": "Check",
-   "label": "هي النسخة الحالية"
+   "label": "Is Current Version"
   },
   {
    "fieldname": "source_doctype",
    "fieldtype": "Link",
-   "label": "نوع المصدر",
+   "label": "Source DocType",
    "options": "DocType",
    "read_only": 1
   },
   {
    "fieldname": "source_name",
    "fieldtype": "Dynamic Link",
-   "label": "المصدر",
+   "label": "Source Name",
    "options": "source_doctype",
    "read_only": 1
   },
   {
    "fieldname": "review_notes",
    "fieldtype": "Small Text",
-   "label": "ملاحظات المراجعة"
+   "label": "Review Notes"
   }
  ],
  "index_web_pages_for_search": 1,

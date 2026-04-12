@@ -37,7 +37,7 @@
    "fieldname": "log_title",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "عنوان الإشعار",
+   "label": "Notification Title",
    "reqd": 1
   },
   {
@@ -45,7 +45,7 @@
    "fieldname": "reminder_rule",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "قاعدة التذكير",
+   "label": "Reminder Rule",
    "options": "Reminder Rule"
   },
   {
@@ -54,16 +54,16 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "نوع الحدث",
+   "label": "Event Type",
    "reqd": 1
   },
   {
-   "default": "أساسي",
+   "default": "Primary",
    "description": "يوضح ما إذا كان هذا السجل إشعارًا أساسيًا أو تصعيدًا.",
    "fieldname": "event_stage",
    "fieldtype": "Select",
-   "label": "مرحلة الإشعار",
-   "options": "أساسي\nتصعيد",
+   "label": "Event Stage",
+   "options": "Primary\nEscalation",
    "reqd": 1
   },
   {
@@ -71,8 +71,8 @@
    "fieldname": "channel",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "القناة",
-   "options": "داخل النظام\nبريد إلكتروني",
+   "label": "Channel",
+   "options": "In App\nEmail",
    "reqd": 1
   },
   {
@@ -80,8 +80,8 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "الحالة",
-   "options": "تم الإنشاء\nجاهز للإرسال\nتم التخطي\nفشل",
+   "label": "Status",
+   "options": "Created\nReady to Send\nSkipped\nFailed",
    "reqd": 1
   },
   {
@@ -89,34 +89,34 @@
    "fieldname": "recipient_user",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "المستلم",
+   "label": "Recipient User",
    "options": "User"
   },
   {
    "description": "الدور الذي استُخدم في تحديد المستلم عند الحاجة.",
    "fieldname": "recipient_role",
    "fieldtype": "Data",
-   "label": "دور المستلم"
+   "label": "Recipient Role"
   },
   {
    "description": "الوقت المنطقي الذي استحق فيه الإشعار.",
    "fieldname": "scheduled_for",
    "fieldtype": "Datetime",
-   "label": "وقت الاستحقاق"
+   "label": "Scheduled For"
   },
   {
    "default": "now",
    "description": "وقت إنشاء سجل الإشعار فعليًا.",
    "fieldname": "triggered_on",
    "fieldtype": "Datetime",
-   "label": "وقت الإنشاء",
+   "label": "Triggered On",
    "reqd": 1
   },
   {
    "description": "نوع المستند الذي نتج عنه الإشعار.",
    "fieldname": "reference_doctype",
    "fieldtype": "Link",
-   "label": "نوع المستند المرجعي",
+   "label": "Reference DocType",
    "options": "DocType",
    "reqd": 1
   },
@@ -124,7 +124,7 @@
    "description": "المستند الفعلي المرتبط بهذا الإشعار.",
    "fieldname": "reference_name",
    "fieldtype": "Dynamic Link",
-   "label": "المستند المرجعي",
+   "label": "Reference Name",
    "options": "reference_doctype",
    "reqd": 1
   },
@@ -133,47 +133,47 @@
    "fieldname": "matter",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "الملف القانوني",
+   "label": "Matter",
    "options": "Matter"
   },
   {
    "description": "المسار القانوني المرتبط بالإشعار عند وجوده.",
    "fieldname": "legal_track",
    "fieldtype": "Link",
-   "label": "المسار القانوني",
+   "label": "Legal Track",
    "options": "Legal Track"
   },
   {
    "description": "القضية القضائية المرتبطة بالإشعار عند وجودها.",
    "fieldname": "case",
    "fieldtype": "Link",
-   "label": "القضية القضائية",
+   "label": "Court Case",
    "options": "Case"
   },
   {
    "description": "نسخة من مستوى السرية وقت إنشاء الإشعار لدعم الحوكمة اللاحقة.",
    "fieldname": "confidentiality_level",
    "fieldtype": "Data",
-   "label": "مستوى السرية"
+   "label": "Confidentiality Level"
   },
   {
    "description": "عنوان الرسالة المرسل للمستخدم أو المسجل في القناة.",
    "fieldname": "subject",
    "fieldtype": "Data",
-   "label": "عنوان الرسالة",
+   "label": "Subject",
    "reqd": 1
   },
   {
    "description": "المحتوى المختصر الذي يصف الإجراء المطلوب أو سبب التنبيه.",
    "fieldname": "message",
    "fieldtype": "Small Text",
-   "label": "نص الرسالة"
+   "label": "Message"
   },
   {
    "description": "مفتاح فريد يمنع التكرار غير المقصود لنفس الإشعار.",
    "fieldname": "unique_key",
    "fieldtype": "Data",
-   "label": "مفتاح منع التكرار",
+   "label": "Unique Key",
    "read_only": 1,
    "unique": 1
   },
@@ -181,7 +181,7 @@
    "description": "مرجع إشعار Frappe الداخلي عند إنشاء إشعار داخل النظام.",
    "fieldname": "desk_notification_log",
    "fieldtype": "Link",
-   "label": "إشعار النظام",
+   "label": "Desk Notification",
    "options": "Notification Log",
    "read_only": 1
   },
@@ -189,7 +189,7 @@
    "description": "سبب التخطي أو الفشل عند تعذر إنشاء الإشعار.",
    "fieldname": "error_message",
    "fieldtype": "Small Text",
-   "label": "سبب التخطي أو الفشل",
+   "label": "Skip / Failure Reason",
    "read_only": 1
   }
  ],

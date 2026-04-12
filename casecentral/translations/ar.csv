@@ -226,6 +226,337 @@ Form 4,النموذج 4
 IA Details,تفاصيل الطلبات العارضة
 Interim Applications,الطلبات العارضة
 Dashboard,لوحة المتابعة
+Legal Operations,العمليات القانونية
+Professional legal practice management for Arabic-first firms,نظام احترافي لإدارة أعمال المحاماة للمكاتب العربية
+Operations Dashboards,لوحات المتابعة
+Refresh,تحديث
+Role-based daily operations,تشغيل يومي حسب الدور
+Loading...,جارٍ التحميل...
+Loading,جارٍ التحميل
+Preparing operations dashboard...,جارٍ تجهيز لوحة المتابعة...
+Ready,جاهزة
+View Details,عرض التفاصيل
+There is not enough data for this section yet.,لا توجد بيانات كافية لهذا القسم حاليًا.
+Item,العنصر
+Management & Partners,الإدارة والشركاء
+Management Workspace,مساحة الإدارة والشركاء
+Executive Oversight,المراقبة التنفيذية
+Finance & Controls,المالية والرقابة
+Lawyer Workspace,مساحة المحامي
+Daily Work,عملي اليومي
+Follow-up & Output,المتابعة والمخرجات
+Court Secretary Workspace,مساحة السكرتير القضائي
+Hearing Management,إدارة الجلسات
+Daily Coordination,التنسيق اليومي
+Billing Workspace,الفوترة والمحاسبة
+Billing & Collection,الفوترة والتحصيل
+Services & Agreements,الخدمات والاتفاقيات
+Legal Document Registry,سجل المستندات القانونية
+Registry Operations,السجل القانوني
+Inbound & Outbound,الوارد والصادر
+Reference Setup,الإعدادات المرجعية
+My Files,ملفاتي
+My Documents,مستنداتي
+My Invoices,فواتيري
+Matter Details,تفاصيل الملف
+A published matter reference is required.,معرّف الملف المنشور مطلوب.
+These pages are available to portal clients only.,هذه الصفحات مخصصة للعملاء عبر البوابة فقط.
+This page shows the matters your firm published to you explicitly and securely.,تظهر هنا الملفات التي نشرها المكتب لك بشكل صريح وآمن.
+Not linked yet,غير مرتبط بعد
+Published Matters,الملفات المنشورة
+Published Documents,المستندات المنشورة
+Published Hearings,الجلسات المنشورة
+Published Invoices,الفواتير المنشورة
+Recent Notifications,آخر الإشعارات
+Notifications,إشعارات
+A new published item is now available to you in the portal.,تمت إضافة عنصر منشور جديد لك داخل البوابة.
+Time,الوقت
+Not Set,غير محدد
+There are no recent portal notifications for you right now.,لا توجد إشعارات بوابية حديثة لك حاليًا.
+Matters,ملفات
+No published summary is available yet.,لا يوجد ملخص منشور بعد.
+Responsible Lawyer,المحامي المسؤول
+Next Hearing,الجلسة القادمة
+None,لا توجد
+There are no published matters for you right now.,لا توجد ملفات منشورة لك حاليًا.
+This page shows documents and fee agreements published to you only.,تظهر هنا المستندات واتفاقيات الأتعاب التي نشرها المكتب لك فقط.
+Documents,مستندات
+A legal document has been published to you.,مستند قانوني منشور لك.
+Not Linked,غير مرتبط
+Download File,تنزيل الملف
+There are no published documents for you right now.,لا توجد مستندات منشورة لك حاليًا.
+Published Fee Agreements,اتفاقيات الأتعاب المنشورة
+Agreements,اتفاقيات
+Pricing Model,نموذج الأتعاب
+Amount,القيمة
+There are no published fee agreements for you right now.,لا توجد اتفاقيات أتعاب منشورة لك حاليًا.
+This page shows only the invoices explicitly published to you, with simplified and clear information.,تظهر هنا الفواتير التي نشرها المكتب لك فقط، مع معلومات مبسطة وواضحة.
+Open Invoices,فواتير مفتوحة
+Invoices,فواتير
+Number,الرقم
+Due Date,الاستحقاق
+Total,الإجمالي
+Outstanding,المتبقي
+There are no published invoices for you right now.,لا توجد فواتير منشورة لك حاليًا.
+This matter is available to you because the firm published it explicitly.,هذا الملف معروض لك بناءً على النشر الصريح من المكتب.
+Last Published Update,آخر تحديث منشور
+Not Available,غير متاح
+No published hearing,لا توجد جلسة منشورة
+Linked Invoices,الفواتير المرتبطة
+Matter Number,رقم الملف
+Opened On,تاريخ الفتح
+Last Published Action,آخر إجراء منشور
+Hearings,جلسات
+Court,المحكمة
+There are no published hearings for this matter.,لا توجد جلسات منشورة لهذا الملف.
+Shared Documents,المستندات المشتركة
+A document has been published within this matter.,مستند منشور ضمن هذا الملف.
+There are no published documents for this matter.,لا توجد مستندات منشورة لهذا الملف.
+There are no published invoices for this matter.,لا توجد فواتير منشورة لهذا الملف.
+From,من
+To,إلى
+There are no published fee agreements for this matter.,لا توجد اتفاقيات أتعاب منشورة لهذا الملف.
+Publishing is not allowed from a portal account.,لا يمكن تنفيذ النشر من حساب بوابة.
+Revoking publication is not allowed from a portal account.,لا يمكن إلغاء النشر من حساب بوابة.
+This interface is available to portal users only.,هذه الواجهة مخصصة لمستخدمي البوابة فقط.
+The requested item does not match this page type.,العنصر المطلوب لا يطابق نوع الصفحة.
+You do not have permission to access this published item.,لا تملك صلاحية الوصول إلى هذا العنصر المنشور.
+Published Item,عنصر منشور
+Item Published to Client,نشر عنصر للعميل
+Active,نشط
+Read,مقروء
+Revoked,ملغي
+Expired,منتهي
+You do not have permission to access this portal notification.,لا تملك صلاحية الوصول إلى هذا الإشعار البوابي.
+Item,العنصر
+{0} is now available to you,{0} جديد متاح لك
+{0}: {1},{0}: {1}
+{0} "{1}" is now available to you in the portal.,أصبح {0} "{1}" متاحًا لك داخل البوابة.
+Escalation,تصعيد
+Alert,تنبيه
+{0}: {1} - {2},{0}: {1} - {2}
+The hearing {0} on {1} is still marked as {2}.,الجلسة {0} بتاريخ {1} ما زالت بحالة {2}.
+Urgent follow-up is required.,يتطلب متابعة عاجلة.
+Please review preparation and related tasks.,يرجى مراجعة التحضير والمهام المرتبطة.
+There is an upcoming hearing titled {0} on {1}. {2},هناك جلسة قادمة بعنوان {0} بتاريخ {1}. {2}
+The task {0} has been overdue since {1}. Please resolve it or update its status.,المهمة {0} متأخرة منذ {1}. يرجى المعالجة أو تحديث الحالة.
+Management follow-up is required.,تتطلب متابعة إدارية.
+Please follow up on collection.,يرجى متابعة التحصيل.
+Invoice {0} for customer {1} is overdue with outstanding amount {2}. {3},الفاتورة {0} للعميل {1} متأخرة وقيمتها غير المسددة {2}. {3}
+Lawyer Dashboard,لوحة المحامي
+Direct visibility into my matters, hearings, and urgent tasks.,متابعة ملفاتي وجلساتي والمهام العاجلة بشكل مباشر.
+Open Matters,ملفاتي المفتوحة
+Open legal matters assigned to the responsible lawyer.,الملفات القانونية المفتوحة للمحامي المسؤول.
+Hearings This Week,جلسات هذا الأسبوع
+All upcoming hearings within the next seven days.,كل الجلسات القادمة خلال الأيام السبعة المقبلة.
+Overdue Tasks,مهامي المتأخرة
+Tasks that have passed their expected date and need follow-up.,المهام التي تجاوزت تاريخها المتوقع وتحتاج متابعة.
+Unbilled Services,خدمات غير مفوترة
+Billable legal services that are not linked to invoices yet.,الخدمات القانونية القابلة للفوترة ولم تُربط بعد بفواتير.
+Recent work notifications assigned to you.,إشعارات العمل الحديثة التي خُصصت لك.
+Upcoming Hearings,الجلسات القادمة
+Stage,المرحلة
+Partner & Office Manager Dashboard,لوحة الشريك ومدير المكتب
+A concise view of critical matters, escalations, and operational signals.,رؤية مختصرة للملفات الحرجة والتصعيدات والإشارات التشغيلية.
+Critical Matters,الملفات الحرجة
+Matters that need management follow-up or a near-term legal decision.,الملفات التي تتطلب متابعة إدارية أو قرارًا مهنيًا قريبًا.
+Critical Alerts,تنبيهات حرجة
+Operational escalations that warrant a management or partner decision.,التصعيدات التشغيلية التي تستحق قرارًا إداريًا أو مهنيًا.
+Overdue Invoices,الفواتير المتأخرة
+Number of unpaid overdue invoices within your finance scope.,عدد الفواتير المتأخرة غير المسددة ضمن نطاق صلاحياتك المالية.
+The overdue invoices card is hidden because Sales Invoice read access is not available for this role in the current setup.,بطاقة الفواتير المتأخرة غير معروضة لأن صلاحية قراءة الفواتير غير متاحة لهذا الدور في النظام الحالي.
+Matters Requiring Decision,ملفات تحتاج قرار
+Next Hearing,الجلسة القادمة
+Lawyer Workload,أداء المحامين
+Recent Escalations,آخر التصعيدات
+Recipient,المستلم
+Court Secretary Dashboard,لوحة السكرتير القضائي
+Focused on near-term hearings, preparation, and daily alerts.,تركيز على الجلسات القريبة والتحضير والتنبيهات اليومية.
+Today's Hearings,جلسات اليوم
+Number of hearings scheduled for today.,عدد الجلسات المجدولة لليوم.
+Hearings Needing Preparation,جلسات تحتاج تحضير
+Upcoming hearings whose preparation is not complete yet.,الجلسات القريبة التي لم يكتمل تحضيرها بعد.
+The core operational hearing calendar for this week.,الرزنامة التشغيلية الأساسية لهذا الأسبوع.
+Recent notifications related to hearings and follow-up.,الإشعارات الحديثة المرتبطة بالجلسات والمتابعة.
+Hearing Calendar,رزنامة الجلسات
+Preparation Status,حالة التحضير
+The missing documents card is deferred until explicit document-completeness rules are introduced.,بطاقة الملفات الناقصة مستندات مؤجلة حتى تتوفر قواعد اكتمال المستندات بشكل صريح.
+Accountant & Billing Dashboard,لوحة المحاسب ومسؤول الفوترة
+Track due amounts, collections, and services ready for billing.,متابعة الاستحقاقات والتحصيل والخدمات الجاهزة للفوترة.
+Due Invoices,فواتير مستحقة
+Unpaid invoices that are due now or later this week.,الفواتير غير المسددة التي حل أجلها أو يقترب هذا الأسبوع.
+Invoices that passed the due date and remain unpaid.,الفواتير التي تجاوزت تاريخ الاستحقاق وما زالت غير مسددة.
+Outstanding Balance,إجمالي غير محصل
+Total outstanding balance across unpaid invoices.,إجمالي الرصيد القائم في الفواتير غير المحصلة.
+Legal services ready for billing and not linked to sales yet.,خدمات قانونية جاهزة للفوترة ولم تُربط بعد بمبيعات.
+The unbilled services card is hidden because Legal Service Entry read access is not available.,بطاقة الخدمات غير المفوترة غير معروضة لعدم توفر صلاحية قراءة Legal Service Entry.
+Finance Alerts,تنبيهات مالية
+Recent alerts related to invoicing and collection.,تنبيهات حديثة مرتبطة بالفواتير والتحصيل.
+Oldest Overdue Invoices,أقدم الفواتير المتأخرة
+Recent Finance Alerts,آخر التنبيهات المالية
+Create Matter,فتح ملف جديد
+Add Hearing,إضافة جلسة
+Add Legal Service Entry,إضافة خدمة قانونية
+Upload Legal Document,رفع مستند
+View Critical Matters,عرض الملفات الحرجة
+View Escalations,عرض التصعيدات
+View Hearings,عرض الجلسات
+View Notifications,عرض الإشعارات
+View Invoices,عرض الفواتير
+Record Payment,تسجيل دفعة
+View Services,عرض الخدمات
+Matter Title,اسم الملف
+A short internal title that identifies the matter in the firm.,عنوان مختصر يعرّف الملف داخل المكتب.
+Work Template,قالب العمل
+Optional task template used to generate the initial work plan for this matter.,قالب مهام اختياري لتوليد خطة العمل الأولية للملف.
+Client,العميل
+Primary client linked to the legal matter.,الموكل الرئيسي المرتبط بالملف القانوني.
+Client Mobile,جوال العميل
+Primary contact number for the client.,رقم التواصل الأساسي للعميل.
+Matter Classification,تصنيف الملف
+Internal classification describing the overall legal and operational nature of the matter.,تصنيف داخلي يحدد الطبيعة العامة للملف قانونيًا وإداريًا.
+Legal Service Type,نوع الخدمة القانونية
+Operational category of the legal service within the matter.,تصنيف تشغيلي للخدمة القانونية ضمن الملف.
+Primary legal service currently associated with the matter.,الخدمة القانونية الأساسية المرتبطة بالملف حاليًا.
+Matter Status,حالة الملف
+Internal operational status of the matter.,حالة تشغيلية داخلية للملف.
+Priority,الأولوية
+Confidentiality Level,مستوى السرية
+Priority level for following up this matter.,درجة أولوية المتابعة لهذا الملف.
+Allowed access level for this matter.,مستوى الوصول المسموح به إلى هذا الملف.
+Normal,عادي
+Important,مهم
+Urgent,عاجل
+Critical,حرج
+Internal Office,عام داخل المكتب
+Matter Team Only,لفريق الملف فقط
+Partners Only,للشركاء فقط
+Finance Only,للمحاسبة فقط
+Client Shareable,قابل للمشاركة مع العميل
+Strictly Internal,غير قابل للمشاركة مطلقًا
+Legal Track Title,اسم المسار القانوني
+Short title describing the legal track within the matter.,عنوان مختصر يوضح المسار القانوني داخل الملف.
+Track Type,نوع المسار القانوني
+Track Status,حالة المسار
+Operational classification of the track inside the matter, such as litigation, enforcement, or advisory.,التصنيف التشغيلي للمسار داخل الملف مثل نزاع قضائي أو تنفيذ أو استشارة.
+Current status of the legal track within the matter.,الحالة الحالية للمسار القانوني داخل الملف.
+Litigation,نزاع قضائي
+Enforcement,تنفيذ
+Advisory,استشارة
+Contract,عقد
+Collection,تحصيل
+Appeal,استئناف
+Settlement,صلح وتسوية
+Other,أخرى
+On Hold,معلق
+Parent Track,المسار الأب
+Track Summary,ملخص المسار
+Hearing Title,عنوان الجلسة
+Court Name,المحكمة
+Hearing Time,وقت الجلسة
+Chamber / Division,الدائرة / الشعبة
+Judge / Bench,القاضي / الهيئة
+Hearing Type,نوع الجلسة
+Review,نظر
+Pleading,مرافعة
+Memo Submission,تقديم مذكرة
+Judgment Pronouncement,نطق بالحكم
+Attendance Confirmation,إثبات حضور
+Examination,استجواب
+Hearing Purpose,الغرض من الجلسة
+Hearing Notes,ما تم في الجلسة
+Outcome Details,القرار / النتيجة
+Next Hearing Date,الجلسة القادمة
+Not Started,غير مكتمل
+In Preparation,قيد التحضير
+Complete,مكتمل
+Follow-up Responsible,مسؤول المتابعة
+Scheduled,مجدولة
+Adjourned,مؤجلة
+Held,منعقدة
+Pending Confirmation,بانتظار التأكيد
+Legacy Row Reference,مرجع السجل القديم
+Document Title,عنوان المستند
+Document Status,حالة المستند
+Draft,مسودة
+Under Review,قيد المراجعة
+Approved,معتمد
+Filed,مُودع
+Sent,مُرسل
+Shared,مُشارك
+Archived,مؤرشف
+Document Date,تاريخ المستند
+Template,القالب
+Primary File,الملف الأساسي
+External Reference,المرجع الخارجي
+Version Number,رقم النسخة
+Is Current Version,هي النسخة الحالية
+Source DocType,نوع المصدر
+Source Name,المصدر
+Review Notes,ملاحظات المراجعة
+Rule Title,اسم القاعدة
+Is Active,مفعلة
+Is System Rule,قاعدة نظامية
+Event Type,نوع الحدث
+Reference DocType,المستند المصدر
+Trigger Timing,توقيت التشغيل
+Offset Value,قيمة الإزاحة
+Offset Unit,وحدة الإزاحة
+Recipient Policy,سياسة المستلمين
+Send In App,داخل النظام
+Email Ready,جاهز للبريد
+Cooldown Hours,فاصل التكرار بالساعات
+Escalation After Hours,التصعيد بعد ساعات
+Escalation Role,دور التصعيد
+Upcoming Hearing,جلسة قادمة
+Upcoming Hearing With Incomplete Preparation,جلسة قريبة والتحضير غير مكتمل
+Overdue Task,مهمة متأخرة
+Overdue Invoice,فاتورة متأخرة
+Before Due Time,قبل الموعد
+At Due Time,عند الموعد
+After Due Time,بعد الموعد
+Hour,ساعة
+Day,يوم
+Responsible Lawyer + Court Secretary,المحامي المسؤول + السكرتير القضائي
+Record Owner,مالك السجل
+Billing Officer / Accountant,مسؤول الفوترة / المحاسب
+Share Title,عنوان النشر
+Publication Status,حالة النشر
+Published,منشور
+Published DocType,نوع السجل المنشور
+Published Record,السجل المنشور
+Share Scope,نطاق النشر
+Visible Until,مرئي حتى
+Published By,نُشر بواسطة
+Client Visible Title,العنوان الظاهر للعميل
+Client Summary,ملخص للعميل
+Allow Download,يسمح بالتنزيل
+Allow Client Reply,يسمح برد العميل
+Internal Notes,ملاحظات داخلية
+Notification Title,عنوان الإشعار
+Event Stage,مرحلة الإشعار
+Primary,أساسي
+Channel,القناة
+In App,داخل النظام
+Created,تم الإنشاء
+Ready to Send,جاهز للإرسال
+Skipped,تم التخطي
+Failed,فشل
+Recipient User,المستلم
+Recipient Role,دور المستلم
+Scheduled For,وقت الاستحقاق
+Triggered On,وقت الإنشاء
+Reference Name,المستند المرجعي
+Subject,عنوان الرسالة
+Message,نص الرسالة
+Unique Key,مفتاح منع التكرار
+Desk Notification,إشعار النظام
+Skip / Failure Reason,سبب التخطي أو الفشل
+Notification Type,نوع الإشعار
+Portal User,مستخدم البوابة
+Portal Share,سجل النشر
+Is Read,تمت القراءة
+Read On,وقت القراءة
 Dashboard:legal-operations-dashboard,لوحات المتابعة
 Matter Summary,ملخص الملفات
 Matter Count,عدد الملفات

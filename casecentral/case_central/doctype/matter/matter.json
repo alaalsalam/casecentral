@@ -56,36 +56,36 @@
    "fieldname": "naming_series",
    "fieldtype": "Select",
    "hidden": 1,
-   "label": "سلسلة الترقيم",
+   "label": "Naming Series",
    "options": "MAT-.YYYY.-.####\nMID-.YY.-.###",
    "default": "MAT-.YYYY.-.####"
   },
   {
    "fieldname": "matter_title",
    "fieldtype": "Data",
-   "label": "اسم الملف",
+   "label": "Matter Title",
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "description": "عنوان مختصر يعرّف الملف داخل المكتب.",
+   "description": "A short internal title that identifies the matter in the firm.",
    "translatable": 1
   },
   {
    "fieldname": "project_template",
    "fieldtype": "Link",
-   "label": "قالب العمل",
+   "label": "Work Template",
    "options": "Project Template",
-   "description": "قالب مهام اختياري لتوليد خطة العمل الأولية للملف."
+   "description": "Optional task template used to generate the initial work plan for this matter."
   },
   {
    "allow_on_submit": 1,
    "fieldname": "customer",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "العميل",
+   "label": "Client",
    "options": "Customer",
    "reqd": 1,
-   "description": "الموكل الرئيسي المرتبط بالملف القانوني.",
+   "description": "Primary client linked to the legal matter.",
    "in_list_view": 1
   },
   {
@@ -94,8 +94,8 @@
    "fieldtype": "Read Only",
    "in_list_view": 0,
    "in_preview": 1,
-   "label": "اسم العميل",
-   "description": "الاسم المعروض للموكل الرئيسي."
+   "label": "Client Name",
+   "description": "Display name of the primary client."
   },
   {
    "allow_on_submit": 1,
@@ -104,18 +104,18 @@
    "fieldtype": "Read Only",
    "in_list_view": 0,
    "in_preview": 1,
-   "label": "جوال العميل",
+   "label": "Client Mobile",
    "options": "Phone",
-   "description": "رقم التواصل الأساسي للعميل."
+   "description": "Primary contact number for the client."
   },
   {
    "allow_on_submit": 1,
    "fetch_from": "customer.email_id",
    "fieldname": "contact_email",
    "fieldtype": "Read Only",
-   "label": "البريد الإلكتروني",
+   "label": "Email",
    "options": "Email",
-   "description": "البريد الإلكتروني الأساسي للعميل إن وجد."
+   "description": "Primary email address for the client when available."
   },
   {
    "fieldname": "column_break_6",
@@ -124,44 +124,44 @@
   {
    "fieldname": "responsible_lawyer",
    "fieldtype": "Link",
-   "label": "المحامي المسؤول",
+   "label": "Responsible Lawyer",
    "options": "User",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "description": "المستخدم المسؤول عن متابعة الملف يوميًا."
+   "description": "User responsible for the day-to-day handling of the matter."
   },
   {
    "fieldname": "company",
    "fieldtype": "Link",
-   "label": "الشركة",
+   "label": "Company",
    "options": "Company",
    "reqd": 1,
-   "description": "الكيان القانوني أو الشركة المالكة للملف داخل ERPNext."
+   "description": "Legal entity or company owning the matter inside ERPNext."
   },
   {
    "fieldname": "branch",
    "fieldtype": "Link",
-   "label": "الفرع",
+   "label": "Branch",
    "options": "Branch",
-   "description": "الفرع أو المكتب المسؤول عن الملف إن وجد."
+   "description": "Branch or office responsible for the matter when applicable."
   },
   {
    "fetch_from": "project_template.custom_matter_type",
    "fetch_if_empty": 1,
    "fieldname": "matter_type",
    "fieldtype": "Link",
-   "label": "تصنيف الملف",
+   "label": "Matter Classification",
    "options": "Matter Type",
-   "description": "تصنيف داخلي يحدد الطبيعة العامة للملف قانونيًا وإداريًا."
+   "description": "Internal classification describing the overall legal and operational nature of the matter."
   },
   {
    "fetch_from": "project_template.custom_service_type",
    "fetch_if_empty": 1,
    "fieldname": "service_type",
    "fieldtype": "Link",
-   "label": "نوع الخدمة القانونية",
+   "label": "Legal Service Type",
    "options": "Service Type",
-   "description": "تصنيف تشغيلي للخدمة القانونية ضمن الملف."
+   "description": "Operational category of the legal service within the matter."
   },
   {
    "fetch_from": "project_template.custom_service",
@@ -170,10 +170,10 @@
    "fieldtype": "Link",
    "in_list_view": 0,
    "in_standard_filter": 1,
-   "label": "الخدمة القانونية",
+   "label": "Legal Service",
    "options": "Service",
    "reqd": 1,
-   "description": "الخدمة القانونية الأساسية المرتبطة بالملف حاليًا."
+   "description": "Primary legal service currently associated with the matter."
   },
   {
    "fetch_from": "service.abbr",
@@ -185,10 +185,10 @@
   {
    "fieldname": "file_type",
    "fieldtype": "Link",
-   "label": "نوع الملف",
+   "label": "File Type",
    "options": "File Type",
    "reqd": 1,
-   "description": "التصنيف العام للملف مثل نزاع قضائي أو استشارة أو تنفيذ."
+   "description": "General file classification such as litigation, advisory, or enforcement."
   },
   {
    "fetch_from": "file_type.abbr",
@@ -205,37 +205,37 @@
    "default": "now",
    "fieldname": "posting_date",
    "fieldtype": "Date",
-   "label": "تاريخ الفتح",
-   "description": "تاريخ فتح الملف داخل المكتب."
+   "label": "Opened On",
+   "description": "Date this matter was opened in the firm."
   },
   {
    "fieldname": "status",
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "حالة الملف",
+   "label": "Matter Status",
    "options": "Open\nWorking\nPending\nCompleted\nCancelled",
-   "description": "حالة تشغيلية داخلية للملف. القيم الحالية محفوظة بالإنجليزية مؤقتًا للحفاظ على التوافق.",
+   "description": "Internal operational status of the matter.",
    "reqd": 1
   },
   {
    "fieldname": "priority",
    "fieldtype": "Select",
-   "label": "الأولوية",
-   "options": "عادي\nمهم\nعاجل\nحرج",
-   "default": "عادي",
+   "label": "Priority",
+   "options": "Normal\nImportant\nUrgent\nCritical",
+   "default": "Normal",
    "reqd": 1,
    "in_standard_filter": 1,
-   "description": "درجة أولوية المتابعة لهذا الملف."
+   "description": "Priority level for following up this matter."
   },
   {
    "fieldname": "confidentiality_level",
    "fieldtype": "Select",
-   "label": "مستوى السرية",
-   "options": "عام داخل المكتب\nلفريق الملف فقط\nللشركاء فقط\nللمحاسبة فقط\nقابل للمشاركة مع العميل\nغير قابل للمشاركة مطلقًا",
-   "default": "لفريق الملف فقط",
+   "label": "Confidentiality Level",
+   "options": "Internal Office\nMatter Team Only\nPartners Only\nFinance Only\nClient Shareable\nStrictly Internal",
+   "default": "Matter Team Only",
    "reqd": 1,
-   "description": "مستوى الوصول المسموح به إلى هذا الملف."
+   "description": "Allowed access level for this matter."
   },
   {
    "fieldname": "expected_start_date",

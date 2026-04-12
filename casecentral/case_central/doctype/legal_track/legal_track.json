@@ -29,26 +29,26 @@
    "fieldname": "naming_series",
    "fieldtype": "Select",
    "hidden": 1,
-   "label": "سلسلة الترقيم",
+   "label": "Naming Series",
    "options": "LTR-.YYYY.-.####"
   },
   {
-   "description": "عنوان مختصر يوضح المسار القانوني داخل الملف.",
+   "description": "Short title describing the legal track within the matter.",
    "fieldname": "track_title",
    "fieldtype": "Data",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "اسم المسار القانوني",
+   "label": "Legal Track Title",
    "reqd": 1,
    "translatable": 1
   },
   {
-   "description": "الملف القانوني الذي ينتمي إليه هذا المسار.",
+   "description": "Matter this legal track belongs to.",
    "fieldname": "matter",
    "fieldtype": "Link",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "الملف القانوني",
+   "label": "Matter",
    "options": "Matter",
    "reqd": 1
   },
@@ -57,7 +57,7 @@
    "fieldname": "customer",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "العميل",
+   "label": "Client",
    "options": "Customer",
    "read_only": 1
   },
@@ -65,67 +65,67 @@
    "fetch_from": "matter.customer_name",
    "fieldname": "customer_name",
    "fieldtype": "Read Only",
-   "label": "اسم العميل"
+   "label": "Client Name"
   },
   {
    "fieldname": "column_break_ewhj",
    "fieldtype": "Column Break"
   },
   {
-   "default": "نزاع قضائي",
-   "description": "التصنيف التشغيلي للمسار داخل الملف، مثل نزاع قضائي أو تنفيذ أو استشارة.",
+   "default": "Litigation",
+   "description": "Operational classification of the track inside the matter, such as litigation, enforcement, or advisory.",
    "fieldname": "track_type",
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "نوع المسار القانوني",
-   "options": "نزاع قضائي\nتنفيذ\nاستشارة\nعقد\nتحصيل\nاستئناف\nصلح وتسوية\nأخرى",
+   "label": "Track Type",
+   "options": "Litigation\nEnforcement\nAdvisory\nContract\nCollection\nAppeal\nSettlement\nOther",
    "reqd": 1
   },
   {
-   "default": "نشط",
-   "description": "الحالة الحالية للمسار القانوني داخل الملف.",
+   "default": "Active",
+   "description": "Current status of the legal track within the matter.",
    "fieldname": "track_status",
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "حالة المسار",
-   "options": "نشط\nمعلق\nمغلق",
+   "label": "Track Status",
+   "options": "Active\nOn Hold\nClosed",
    "reqd": 1
   },
   {
    "fetch_from": "matter.responsible_lawyer",
    "fieldname": "responsible_lawyer",
    "fieldtype": "Link",
-   "label": "المحامي المسؤول",
+   "label": "Responsible Lawyer",
    "options": "User",
    "read_only": 1
   },
   {
    "default": "now",
-   "description": "تاريخ بدء هذا المسار داخل الملف.",
+   "description": "Date this track started within the matter.",
    "fieldname": "opened_on",
    "fieldtype": "Date",
-   "label": "تاريخ بدء المسار"
+   "label": "Opened On"
   },
   {
-   "description": "تاريخ تقديري لإقفال هذا المسار إن وجد.",
+   "description": "Estimated closure date for this track when applicable.",
    "fieldname": "expected_close_date",
    "fieldtype": "Date",
-   "label": "تاريخ الإقفال المتوقع"
+   "label": "Expected Close Date"
   },
   {
-   "description": "يُستخدم عند وجود مسار فرعي أو تابع لمسار قانوني آخر داخل نفس الملف.",
+   "description": "Used when this is a child or dependent legal track under another track in the same matter.",
    "fieldname": "parent_legal_track",
    "fieldtype": "Link",
-   "label": "المسار الأب",
+   "label": "Parent Track",
    "options": "Legal Track"
   },
   {
-   "description": "ملخص مهني يشرح نطاق هذا المسار والغرض منه.",
+   "description": "Professional summary that explains the scope and purpose of this track.",
    "fieldname": "track_summary",
    "fieldtype": "Small Text",
-   "label": "ملخص المسار"
+   "label": "Track Summary"
   }
  ],
  "index_web_pages_for_search": 1,

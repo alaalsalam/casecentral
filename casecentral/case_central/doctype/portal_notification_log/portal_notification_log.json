@@ -34,7 +34,7 @@
    "fieldname": "notification_title",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "عنوان الإشعار",
+   "label": "Notification Title",
    "reqd": 1
   },
   {
@@ -42,18 +42,18 @@
    "fieldname": "notification_type",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "نوع الإشعار",
-   "options": "نشر عنصر للعميل",
+   "label": "Notification Type",
+   "options": "Item Published to Client",
    "reqd": 1
   },
   {
-   "default": "نشط",
+   "default": "Active",
    "description": "الحالة الحالية للإشعار داخل البوابة.",
    "fieldname": "status",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "الحالة",
-   "options": "نشط\nمقروء\nملغي\nمنتهي",
+   "label": "Status",
+   "options": "Active\nRead\nRevoked\nExpired",
    "reqd": 1
   },
   {
@@ -61,7 +61,7 @@
    "fieldname": "portal_user",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "مستخدم البوابة",
+   "label": "Portal User",
    "options": "User"
   },
   {
@@ -69,14 +69,14 @@
    "fieldname": "customer",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "العميل",
+   "label": "Client",
    "options": "Customer"
   },
   {
    "description": "سجل النشر الذي نتج عنه هذا الإشعار.",
    "fieldname": "portal_share",
    "fieldtype": "Link",
-   "label": "سجل النشر",
+   "label": "Portal Share",
    "options": "Portal Share",
    "reqd": 1
   },
@@ -84,7 +84,7 @@
    "description": "نوع العنصر المنشور للعميل.",
    "fieldname": "reference_doctype",
    "fieldtype": "Link",
-   "label": "نوع العنصر",
+   "label": "Reference DocType",
    "options": "DocType",
    "reqd": 1
   },
@@ -92,7 +92,7 @@
    "description": "العنصر الفعلي المرتبط بالإشعار.",
    "fieldname": "reference_name",
    "fieldtype": "Dynamic Link",
-   "label": "العنصر المرجعي",
+   "label": "Reference Name",
    "options": "reference_doctype",
    "reqd": 1
   },
@@ -100,66 +100,66 @@
    "description": "الملف القانوني المرتبط عند الحاجة لدعم التتبع والحوكمة.",
    "fieldname": "matter",
    "fieldtype": "Link",
-   "label": "الملف القانوني",
+   "label": "Matter",
    "options": "Matter"
   },
   {
    "description": "المسار القانوني المرتبط عند وجوده.",
    "fieldname": "legal_track",
    "fieldtype": "Link",
-   "label": "المسار القانوني",
+   "label": "Legal Track",
    "options": "Legal Track"
   },
   {
    "description": "القضية القضائية المرتبطة عند وجودها.",
    "fieldname": "case",
    "fieldtype": "Link",
-   "label": "القضية القضائية",
+   "label": "Court Case",
    "options": "Case"
   },
   {
    "description": "وقت نشر العنصر الذي أنشأ الإشعار.",
    "fieldname": "published_on",
    "fieldtype": "Datetime",
-   "label": "وقت النشر"
+   "label": "Published On"
   },
   {
    "description": "نهاية صلاحية ظهور هذا الإشعار إن كانت مرتبطة بمدة النشر.",
    "fieldname": "visible_until",
    "fieldtype": "Datetime",
-   "label": "مرئي حتى"
+   "label": "Visible Until"
   },
   {
    "default": "0",
    "description": "هل تم الاطلاع على الإشعار داخل البوابة.",
    "fieldname": "is_read",
    "fieldtype": "Check",
-   "label": "تمت القراءة"
+   "label": "Is Read"
   },
   {
    "description": "وقت الاطلاع على الإشعار داخل البوابة.",
    "fieldname": "read_on",
    "fieldtype": "Datetime",
-   "label": "وقت القراءة"
+   "label": "Read On"
   },
   {
    "description": "عنوان الرسالة كما تظهر للعميل.",
    "fieldname": "subject",
    "fieldtype": "Data",
-   "label": "العنوان",
+   "label": "Subject",
    "reqd": 1
   },
   {
    "description": "نص مختصر يشرح ما تم نشره أو تحديثه للعميل.",
    "fieldname": "message",
    "fieldtype": "Small Text",
-   "label": "الرسالة"
+   "label": "Message"
   },
   {
    "description": "مفتاح فريد لمنع تكرار الإشعار البوابي لنفس عملية النشر.",
    "fieldname": "unique_key",
    "fieldtype": "Data",
-   "label": "مفتاح منع التكرار",
+   "label": "Unique Key",
    "read_only": 1,
    "unique": 1
   }
