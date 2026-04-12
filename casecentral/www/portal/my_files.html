@@ -1,7 +1,7 @@
 {% extends "templates/web.html" %}
 
 {% block page_content %}
-<div class="cc-portal" dir="rtl">
+<div class="cc-portal" dir="{{ 'rtl' if frappe.local.lang == 'ar' else 'ltr' }}">
 	<div class="cc-portal__nav">
 		{% for item in portal_nav %}
 		<a href="{{ item.route }}" class="{% if item.key == active_tab %}is-active{% endif %}">{{ item.label }}</a>
@@ -9,42 +9,42 @@
 	</div>
 	<div class="cc-portal__hero">
 		<div>
-			<h1 class="cc-portal__title">ملفاتي</h1>
-			<p class="cc-portal__subtitle">تظهر هنا الملفات التي نشرها المكتب لك بشكل صريح وآمن.</p>
+			<h1 class="cc-portal__title">{{ _("My Files") }}</h1>
+			<p class="cc-portal__subtitle">{{ _("This page shows the matters your firm published to you explicitly and securely.") }}</p>
 		</div>
 		<div class="cc-portal__hero-note">
-			<span>العميل</span>
-			<strong>{{ page_payload.customer_names | join("، ") if page_payload.customer_names else "غير مرتبط بعد" }}</strong>
+			<span>{{ _("Client") }}</span>
+			<strong>{{ page_payload.customer_names | join("، ") if page_payload.customer_names else _("Not linked yet") }}</strong>
 		</div>
 	</div>
 
 	<div class="cc-portal__cards">
 		<div class="cc-portal__card">
-			<div class="cc-portal__card-label">الملفات المنشورة</div>
+			<div class="cc-portal__card-label">{{ _("Published Matters") }}</div>
 			<div class="cc-portal__card-value">{{ page_payload.counts.get("Matter", 0) }}</div>
 		</div>
 		<div class="cc-portal__card">
-			<div class="cc-portal__card-label">المستندات المنشورة</div>
+			<div class="cc-portal__card-label">{{ _("Published Documents") }}</div>
 			<div class="cc-portal__card-value">{{ page_payload.counts.get("Legal Document", 0) }}</div>
 		</div>
 		<div class="cc-portal__card">
-			<div class="cc-portal__card-label">الجلسات المنشورة</div>
+			<div class="cc-portal__card-label">{{ _("Published Hearings") }}</div>
 			<div class="cc-portal__card-value">{{ page_payload.counts.get("Hearing", 0) }}</div>
 		</div>
 		<div class="cc-portal__card">
-			<div class="cc-portal__card-label">الفواتير المنشورة</div>
+			<div class="cc-portal__card-label">{{ _("Published Invoices") }}</div>
 			<div class="cc-portal__card-value">{{ page_payload.counts.get("Sales Invoice", 0) }}</div>
 		</div>
 		<div class="cc-portal__card">
-			<div class="cc-portal__card-label">إشعاراتي الحديثة</div>
+			<div class="cc-portal__card-label">{{ _("Recent Notifications") }}</div>
 			<div class="cc-portal__card-value">{{ page_payload.unread_notifications }}</div>
 		</div>
 	</div>
 
 	<div class="cc-portal__section">
 		<div class="cc-portal__section-head">
-			<h2>آخر الإشعارات</h2>
-			<span>{{ page_payload.notifications | length }} إشعار</span>
+			<h2>{{ _("Recent Notifications") }}</h2>
+			<span>{{ page_payload.notifications | length }} {{ _("Notifications") }}</span>
 		</div>
 		{% if page_payload.notifications %}
 		<div class="cc-portal__list">
@@ -52,25 +52,25 @@
 			<div class="cc-portal__list-item cc-portal__list-item--static">
 				<div class="cc-portal__list-main">
 					<strong>{{ notification.title }}</strong>
-					<p>{{ notification.message or "تمت إضافة عنصر منشور جديد لك داخل البوابة." }}</p>
+					<p>{{ notification.message or _("A new published item is now available to you in the portal.") }}</p>
 				</div>
 				<div class="cc-portal__meta">
-					<span>الحالة: {{ notification.status }}</span>
-					<span>الوقت: {{ frappe.format_value(notification.published_on, {"fieldtype": "Datetime"}) if notification.published_on else "غير محدد" }}</span>
-					<span>العنصر: {{ notification.reference_doctype }} / {{ notification.reference_name }}</span>
+					<span>{{ _("Status") }}: {{ _(notification.status) }}</span>
+					<span>{{ _("Time") }}: {{ frappe.format_value(notification.published_on, {"fieldtype": "Datetime"}) if notification.published_on else _("Not Set") }}</span>
+					<span>{{ _("Item") }}: {{ _(notification.reference_doctype) }} / {{ notification.reference_name }}</span>
 				</div>
 			</div>
 			{% endfor %}
 		</div>
 		{% else %}
-		<div class="cc-portal__empty">لا توجد إشعارات بوابية حديثة لك حاليًا.</div>
+		<div class="cc-portal__empty">{{ _("There are no recent portal notifications for you right now.") }}</div>
 		{% endif %}
 	</div>
 
 	<div class="cc-portal__section">
 		<div class="cc-portal__section-head">
-			<h2>الملفات المنشورة لك</h2>
-			<span>{{ page_payload.matters | length }} ملف</span>
+			<h2>{{ _("Published Matters") }}</h2>
+			<span>{{ page_payload.matters | length }} {{ _("Matters") }}</span>
 		</div>
 		{% if page_payload.matters %}
 		<div class="cc-portal__list">
@@ -78,18 +78,18 @@
 			<a class="cc-portal__list-item" href="/portal/matter?share={{ matter.name | urlencode }}">
 				<div class="cc-portal__list-main">
 					<strong>{{ matter.title }}</strong>
-					<p>{{ matter.summary or matter.matter_status or "لا يوجد ملخص منشور بعد." }}</p>
+					<p>{{ matter.summary or _(matter.matter_status) or _("No published summary is available yet.") }}</p>
 				</div>
 				<div class="cc-portal__meta">
-					<span>الحالة: {{ matter.matter_status or "غير محددة" }}</span>
-					<span>المحامي: {{ matter.responsible_lawyer or "غير محدد" }}</span>
-					<span>الجلسة القادمة: {{ frappe.format_value(matter.next_hearing_date, {"fieldtype": "Date"}) if matter.next_hearing_date else "لا توجد" }}</span>
+					<span>{{ _("Status") }}: {{ _(matter.matter_status) if matter.matter_status else _("Not Set") }}</span>
+					<span>{{ _("Responsible Lawyer") }}: {{ matter.responsible_lawyer or _("Not Set") }}</span>
+					<span>{{ _("Next Hearing") }}: {{ frappe.format_value(matter.next_hearing_date, {"fieldtype": "Date"}) if matter.next_hearing_date else _("None") }}</span>
 				</div>
 			</a>
 			{% endfor %}
 		</div>
 		{% else %}
-		<div class="cc-portal__empty">لا توجد ملفات منشورة لك حاليًا.</div>
+		<div class="cc-portal__empty">{{ _("There are no published matters for you right now.") }}</div>
 		{% endif %}
 	</div>
 </div>

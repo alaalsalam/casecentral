@@ -1,7 +1,7 @@
 {% extends "templates/web.html" %}
 
 {% block page_content %}
-<div class="cc-portal" dir="rtl">
+<div class="cc-portal" dir="{{ 'rtl' if frappe.local.lang == 'ar' else 'ltr' }}">
 	<div class="cc-portal__nav">
 		{% for item in portal_nav %}
 		<a href="{{ item.route }}" class="{% if item.key == active_tab %}is-active{% endif %}">{{ item.label }}</a>
@@ -9,58 +9,58 @@
 	</div>
 	<div class="cc-portal__hero">
 		<div>
-			<h1 class="cc-portal__title">فواتيري</h1>
-			<p class="cc-portal__subtitle">تظهر هنا الفواتير التي نشرها المكتب لك فقط، مع معلومات مبسطة وواضحة.</p>
+			<h1 class="cc-portal__title">{{ _("My Invoices") }}</h1>
+			<p class="cc-portal__subtitle">{{ _("This page shows only the invoices explicitly published to you, with simplified and clear information.") }}</p>
 		</div>
 	</div>
 
 	<div class="cc-portal__cards">
 		<div class="cc-portal__card">
-			<div class="cc-portal__card-label">إجمالي الفواتير المنشورة</div>
+			<div class="cc-portal__card-label">{{ _("Published Invoices") }}</div>
 			<div class="cc-portal__card-value">{{ page_payload.invoices | length }}</div>
 		</div>
 		<div class="cc-portal__card">
-			<div class="cc-portal__card-label">فواتير مفتوحة</div>
+			<div class="cc-portal__card-label">{{ _("Open Invoices") }}</div>
 			<div class="cc-portal__card-value">{{ page_payload.invoices | selectattr("outstanding_amount") | list | length }}</div>
 		</div>
 	</div>
 
 	<div class="cc-portal__section">
 		<div class="cc-portal__section-head">
-			<h2>الفواتير المنشورة</h2>
-			<span>{{ page_payload.invoices | length }} فاتورة</span>
+			<h2>{{ _("Published Invoices") }}</h2>
+			<span>{{ page_payload.invoices | length }} {{ _("Invoices") }}</span>
 		</div>
 		{% if page_payload.invoices %}
 		<div class="cc-portal__table-wrap">
 			<table class="cc-portal__table">
 				<thead>
 					<tr>
-						<th>الرقم</th>
-						<th>الملف</th>
-						<th>التاريخ</th>
-						<th>الاستحقاق</th>
-						<th>الحالة</th>
-						<th>الإجمالي</th>
-						<th>المتبقي</th>
+						<th>{{ _("Number") }}</th>
+						<th>{{ _("Matter") }}</th>
+						<th>{{ _("Date") }}</th>
+						<th>{{ _("Due Date") }}</th>
+						<th>{{ _("Status") }}</th>
+						<th>{{ _("Total") }}</th>
+						<th>{{ _("Outstanding") }}</th>
 					</tr>
 				</thead>
 				<tbody>
 					{% for invoice in page_payload.invoices %}
 					<tr>
 						<td>{{ invoice.title }}</td>
-						<td>{{ invoice.matter or "غير مرتبط" }}</td>
-						<td>{{ frappe.format_value(invoice.invoice_date, {"fieldtype": "Date"}) if invoice.invoice_date else "غير محدد" }}</td>
-						<td>{{ frappe.format_value(invoice.due_date, {"fieldtype": "Date"}) if invoice.due_date else "غير محدد" }}</td>
-						<td>{{ invoice.invoice_status or "غير محددة" }}</td>
-						<td>{{ frappe.format_value(invoice.grand_total, {"fieldtype": "Currency", "options": invoice.currency}) if invoice.grand_total is not none else "غير محدد" }}</td>
-						<td>{{ frappe.format_value(invoice.outstanding_amount, {"fieldtype": "Currency", "options": invoice.currency}) if invoice.outstanding_amount is not none else "غير محدد" }}</td>
+						<td>{{ invoice.matter or _("Not Linked") }}</td>
+						<td>{{ frappe.format_value(invoice.invoice_date, {"fieldtype": "Date"}) if invoice.invoice_date else _("Not Set") }}</td>
+						<td>{{ frappe.format_value(invoice.due_date, {"fieldtype": "Date"}) if invoice.due_date else _("Not Set") }}</td>
+						<td>{{ _(invoice.invoice_status) if invoice.invoice_status else _("Not Set") }}</td>
+						<td>{{ frappe.format_value(invoice.grand_total, {"fieldtype": "Currency", "options": invoice.currency}) if invoice.grand_total is not none else _("Not Set") }}</td>
+						<td>{{ frappe.format_value(invoice.outstanding_amount, {"fieldtype": "Currency", "options": invoice.currency}) if invoice.outstanding_amount is not none else _("Not Set") }}</td>
 					</tr>
 					{% endfor %}
 				</tbody>
 			</table>
 		</div>
 		{% else %}
-		<div class="cc-portal__empty">لا توجد فواتير منشورة لك حاليًا.</div>
+		<div class="cc-portal__empty">{{ _("There are no published invoices for you right now.") }}</div>
 		{% endif %}
 	</div>
 </div>

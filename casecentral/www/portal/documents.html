@@ -1,7 +1,7 @@
 {% extends "templates/web.html" %}
 
 {% block page_content %}
-<div class="cc-portal" dir="rtl">
+<div class="cc-portal" dir="{{ 'rtl' if frappe.local.lang == 'ar' else 'ltr' }}">
 	<div class="cc-portal__nav">
 		{% for item in portal_nav %}
 		<a href="{{ item.route }}" class="{% if item.key == active_tab %}is-active{% endif %}">{{ item.label }}</a>
@@ -9,15 +9,15 @@
 	</div>
 	<div class="cc-portal__hero">
 		<div>
-			<h1 class="cc-portal__title">مستنداتي</h1>
-			<p class="cc-portal__subtitle">تظهر هنا المستندات واتفاقيات الأتعاب التي نشرها المكتب لك فقط.</p>
+			<h1 class="cc-portal__title">{{ _("My Documents") }}</h1>
+			<p class="cc-portal__subtitle">{{ _("This page shows documents and fee agreements published to you only.") }}</p>
 		</div>
 	</div>
 
 	<div class="cc-portal__section">
 		<div class="cc-portal__section-head">
-			<h2>المستندات القانونية</h2>
-			<span>{{ page_payload.documents | length }} مستند</span>
+			<h2>{{ _("Legal Documents") }}</h2>
+			<span>{{ page_payload.documents | length }} {{ _("Documents") }}</span>
 		</div>
 		{% if page_payload.documents %}
 		<div class="cc-portal__list">
@@ -25,53 +25,53 @@
 			<div class="cc-portal__list-item cc-portal__list-item--static">
 				<div class="cc-portal__list-main">
 					<strong>{{ doc.title }}</strong>
-					<p>{{ doc.summary or doc.document_status or "مستند قانوني منشور لك." }}</p>
+					<p>{{ doc.summary or _(doc.document_status) or _("A legal document has been published to you.") }}</p>
 				</div>
 				<div class="cc-portal__meta">
-					<span>الملف: {{ doc.matter or "غير مرتبط" }}</span>
-					<span>الفئة: {{ doc.document_category or "غير محددة" }}</span>
-					<span>التاريخ: {{ frappe.format_value(doc.document_date, {"fieldtype": "Date"}) if doc.document_date else "غير محدد" }}</span>
+					<span>{{ _("Matter") }}: {{ doc.matter or _("Not Linked") }}</span>
+					<span>{{ _("Category") }}: {{ doc.document_category or _("Not Set") }}</span>
+					<span>{{ _("Date") }}: {{ frappe.format_value(doc.document_date, {"fieldtype": "Date"}) if doc.document_date else _("Not Set") }}</span>
 					{% if doc.can_download and doc.file_url %}
-					<span><a href="{{ doc.file_url }}" target="_blank">تنزيل الملف</a></span>
+					<span><a href="{{ doc.file_url }}" target="_blank">{{ _("Download File") }}</a></span>
 					{% endif %}
 				</div>
 			</div>
 			{% endfor %}
 		</div>
 		{% else %}
-		<div class="cc-portal__empty">لا توجد مستندات منشورة لك حاليًا.</div>
+		<div class="cc-portal__empty">{{ _("There are no published documents for you right now.") }}</div>
 		{% endif %}
 	</div>
 
 	<div class="cc-portal__section">
 		<div class="cc-portal__section-head">
-			<h2>اتفاقيات الأتعاب المنشورة</h2>
-			<span>{{ page_payload.fee_agreements | length }} اتفاقية</span>
+			<h2>{{ _("Published Fee Agreements") }}</h2>
+			<span>{{ page_payload.fee_agreements | length }} {{ _("Agreements") }}</span>
 		</div>
 		{% if page_payload.fee_agreements %}
 		<div class="cc-portal__table-wrap">
 			<table class="cc-portal__table">
 				<thead>
 					<tr>
-						<th>العنوان</th>
-						<th>النموذج</th>
-						<th>الحالة</th>
-						<th>القيمة</th>
+						<th>{{ _("Title") }}</th>
+						<th>{{ _("Pricing Model") }}</th>
+						<th>{{ _("Status") }}</th>
+						<th>{{ _("Amount") }}</th>
 					</tr>
 				</thead>
 				<tbody>
 					{% for agreement in page_payload.fee_agreements %}
 					<tr>
 						<td>{{ agreement.title }}</td>
-						<td>{{ agreement.pricing_model or "غير محدد" }}</td>
-						<td>{{ agreement.agreement_status or "غير محددة" }}</td>
+						<td>{{ _(agreement.pricing_model) if agreement.pricing_model else _("Not Set") }}</td>
+						<td>{{ _(agreement.agreement_status) if agreement.agreement_status else _("Not Set") }}</td>
 						<td>
 							{% if agreement.fixed_fee_amount %}
 							{{ frappe.format_value(agreement.fixed_fee_amount, {"fieldtype": "Currency", "options": agreement.currency}) }}
 							{% elif agreement.periodic_amount %}
 							{{ frappe.format_value(agreement.periodic_amount, {"fieldtype": "Currency", "options": agreement.currency}) }}
 							{% else %}
-							غير محدد
+							{{ _("Not Set") }}
 							{% endif %}
 						</td>
 					</tr>
@@ -80,7 +80,7 @@
 			</table>
 		</div>
 		{% else %}
-		<div class="cc-portal__empty">لا توجد اتفاقيات أتعاب منشورة لك حاليًا.</div>
+		<div class="cc-portal__empty">{{ _("There are no published fee agreements for you right now.") }}</div>
 		{% endif %}
 	</div>
 </div>
