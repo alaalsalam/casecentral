@@ -37,10 +37,10 @@ class FeeAgreement(Document):
 			self.matter = frappe.db.get_value("Legal Track", self.legal_track, "matter")
 
 		if not self.agreement_status:
-			self.agreement_status = "مسودة"
+			self.agreement_status = "Draft"
 
 		if not self.pricing_model:
-			self.pricing_model = "بالساعة"
+			self.pricing_model = "Hourly"
 
 		if self.default_billable is None:
 			self.default_billable = 1
@@ -52,18 +52,18 @@ class FeeAgreement(Document):
 		if self.legal_track and self.matter:
 			track_matter = frappe.db.get_value("Legal Track", self.legal_track, "matter")
 			if track_matter and track_matter != self.matter:
-				frappe.throw(_("يجب أن ترتبط الاتفاقية بنفس الملف القانوني المرتبط بالمسار القانوني."))
+				frappe.throw(_("The agreement must be linked to the same matter as the related legal track."))
 
 	def sync_title(self):
 		if self.agreement_title:
 			return
 
-		context = self.customer_name or self.customer or self.matter or _("اتفاقية أتعاب")
-		self.agreement_title = _("{0} - {1}").format(self.pricing_model or _("أتعاب"), context)
+		context = self.customer_name or self.customer or self.matter or _("Fee Agreement")
+		self.agreement_title = _("{0} - {1}").format(self.pricing_model or _("Fees"), context)
 
 
 def get_active_fee_agreement(matter=None, legal_track=None):
-	filters = {"agreement_status": ["in", ["نشطة", "مسودة"]]}
+	filters = {"agreement_status": ["in", ["Active", "Draft"]]}
 	if legal_track:
 		filters["legal_track"] = legal_track
 		active_track = frappe.db.get_value("Fee Agreement", filters, "name")

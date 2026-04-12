@@ -59,7 +59,7 @@ function set_hearing_title(frm) {
 			return;
 		}
 
-		const hearingType = frm.doc.hearing_type || "نظر";
+		const hearingType = frm.doc.hearing_type || __("Review");
 		frm.set_value("hearing_title", `${hearingType} - ${message.matter_title}`);
 	});
 }

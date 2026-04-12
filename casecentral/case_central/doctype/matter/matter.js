@@ -13,9 +13,9 @@ frappe.ui.form.on('Matter', {
 			}
 
 			frappe.msgprint({
-				title: __('تنبيه'),
+				title: __('Alert'),
 				indicator: 'red',
-				message: __('اختر تصنيف الملف أولًا قبل اختيار نوع الخدمة القانونية.'),
+				message: __('Select the matter classification before choosing a legal service type.'),
 			});
 		});
 
@@ -29,9 +29,9 @@ frappe.ui.form.on('Matter', {
 			}
 
 			frappe.msgprint({
-				title: __('تنبيه'),
+				title: __('Alert'),
 				indicator: 'red',
-				message: __('اختر نوع الخدمة القانونية أولًا قبل اختيار الخدمة.'),
+				message: __('Select the legal service type before choosing the legal service.'),
 			});
 		});
 
@@ -108,9 +108,9 @@ function update_matter_dashboard(frm) {
 			);
 
 			frm.dashboard.stats_area_row.empty();
-			frm.dashboard.add_indicator(__('إجمالي الأتعاب: {0}', [totalBilling]), 'blue');
-			frm.dashboard.add_indicator(__('إجمالي المحصل: {0}', [totalCollected]), 'green');
-			frm.dashboard.add_indicator(__('غير المحصل: {0}', [totalUnpaid]), 'orange');
+			frm.dashboard.add_indicator(__('Total Fees: {0}', [totalBilling]), 'blue');
+			frm.dashboard.add_indicator(__('Total Collected: {0}', [totalCollected]), 'green');
+			frm.dashboard.add_indicator(__('Outstanding: {0}', [totalUnpaid]), 'orange');
 		},
 	});
 }

@@ -13,7 +13,7 @@ from casecentral.case_central.doctype.procedural_event.procedural_event import (
 from casecentral.notification_engine import process_document_event
 
 
-ACTIVE_HEARING_STATUSES = ("مجدولة", "مؤجلة", "بانتظار التأكيد")
+ACTIVE_HEARING_STATUSES = ("Scheduled", "Adjourned", "Pending Confirmation")
 
 
 class Hearing(Document):
@@ -25,12 +25,12 @@ class Hearing(Document):
 	def after_insert(self):
 		self.sync_procedural_event()
 		update_case_next_hearing(self.case)
-		process_document_event("Hearing", self.name, event_types=["جلسة قادمة", "جلسة قريبة والتحضير غير مكتمل"])
+		process_document_event("Hearing", self.name, event_types=["Upcoming Hearing", "Upcoming Hearing With Incomplete Preparation"])
 
 	def on_update(self):
 		self.sync_procedural_event()
 		update_case_next_hearing(self.case)
-		process_document_event("Hearing", self.name, event_types=["جلسة قادمة", "جلسة قريبة والتحضير غير مكتمل"])
+		process_document_event("Hearing", self.name, event_types=["Upcoming Hearing", "Upcoming Hearing With Incomplete Preparation"])
 
 	def on_trash(self):
 		procedural_event = self.procedural_event
@@ -60,16 +60,16 @@ class Hearing(Document):
 			self.matter = frappe.db.get_value("Legal Track", self.legal_track, "matter")
 
 		if not self.hearing_type:
-			self.hearing_type = "نظر"
+			self.hearing_type = "Review"
 
 		if not self.hearing_status:
-			self.hearing_status = "مجدولة"
+			self.hearing_status = "Scheduled"
 
 		if not self.hearing_date:
 			self.hearing_date = today()
 
-		if self.next_hearing_date and self.hearing_status == "مجدولة":
-			self.hearing_status = "مؤجلة"
+		if self.next_hearing_date and self.hearing_status == "Scheduled":
+			self.hearing_status = "Adjourned"
 
 	def validate_case_context(self):
 		if self.case and self.matter:
@@ -80,16 +80,16 @@ class Hearing(Document):
 				as_dict=True,
 			)
 			if case_details and case_details.matter and case_details.matter != self.matter:
-				frappe.throw(_("يجب أن ترتبط الجلسة بنفس الملف القانوني المرتبط بالقضية القضائية."))
+				frappe.throw(_("The hearing must be linked to the same matter as the related court case."))
 			if case_details and self.legal_track and case_details.legal_track and case_details.legal_track != self.legal_track:
-				frappe.throw(_("يجب أن ترتبط الجلسة بنفس المسار القانوني المرتبط بالقضية القضائية."))
+				frappe.throw(_("The hearing must be linked to the same legal track as the related court case."))
 
 	def sync_hearing_title(self):
 		if self.hearing_title:
 			return
 
-		context = self.case or self.matter or _("جلسة قانونية")
-		self.hearing_title = _("{0} - {1}").format(self.hearing_type or _("جلسة"), context)
+		context = self.case or self.matter or _("Legal Hearing")
+		self.hearing_title = _("{0} - {1}").format(self.hearing_type or _("Hearing"), context)
 
 	def sync_procedural_event(self):
 		event_name = create_or_update_linked_event(self)

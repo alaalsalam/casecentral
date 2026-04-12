@@ -557,6 +557,35 @@ Portal User,مستخدم البوابة
 Portal Share,سجل النشر
 Is Read,تمت القراءة
 Read On,وقت القراءة
+Offset value must be zero or a positive number.,قيمة الإزاحة يجب أن تكون صفرًا أو رقمًا موجبًا.
+Cooldown hours must be zero or a positive number.,فاصل التكرار يجب أن يكون صفرًا أو رقمًا موجبًا.
+Escalation hours must be zero or a positive number.,قيمة التصعيد يجب أن تكون صفرًا أو رقمًا موجبًا.
+The hearing must be linked to the same matter as the related court case.,يجب أن ترتبط الجلسة بنفس الملف القانوني المرتبط بالقضية القضائية.
+The hearing must be linked to the same legal track as the related court case.,يجب أن ترتبط الجلسة بنفس المسار القانوني المرتبط بالقضية القضائية.
+Legal Hearing,جلسة قانونية
+Hearing,جلسة
+The agreement must be linked to the same matter as the related legal track.,يجب أن ترتبط الاتفاقية بنفس الملف القانوني المرتبط بالمسار القانوني.
+Fees,أتعاب
+Fee Agreement Title,عنوان اتفاقية الأتعاب
+Agreement Status,حالة الاتفاقية
+Hourly,بالساعة
+Fixed Fee,مبلغ ثابت
+Periodic,دوري
+Stage-Based,مرحلي
+Success Fee,نجاح مشروط
+Default Billable,قابل للفوترة افتراضيًا
+Fixed Fee Amount,الأتعاب الثابتة
+Periodic Amount,القيمة الدورية
+Start Date,تاريخ البداية
+End Date,تاريخ النهاية
+Agreement Notes,ملاحظات الاتفاقية
+Service Rates,تسعير الخدمات
+Alert,تنبيه
+Select the matter classification before choosing a legal service type.,اختر تصنيف الملف أولًا قبل اختيار نوع الخدمة القانونية.
+Select the legal service type before choosing the legal service.,اختر نوع الخدمة القانونية أولًا قبل اختيار الخدمة.
+Total Fees: {0},إجمالي الأتعاب: {0}
+Total Collected: {0},إجمالي المحصل: {0}
+Outstanding: {0},غير المحصل: {0}
 Dashboard:legal-operations-dashboard,لوحات المتابعة
 Matter Summary,ملخص الملفات
 Matter Count,عدد الملفات

@@ -35,7 +35,7 @@
    "fieldname": "naming_series",
    "fieldtype": "Select",
    "hidden": 1,
-   "label": "سلسلة الترقيم",
+   "label": "Naming Series",
    "options": "FAGR-.YYYY.-.####"
   },
   {
@@ -43,7 +43,7 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "عنوان اتفاقية الأتعاب",
+   "label": "Fee Agreement Title",
    "reqd": 1
   },
   {
@@ -51,7 +51,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "الملف القانوني",
+   "label": "Matter",
    "options": "Matter",
    "reqd": 1
   },
@@ -59,20 +59,20 @@
    "fieldname": "legal_track",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "المسار القانوني",
+   "label": "Legal Track",
    "options": "Legal Track"
   },
   {
    "fieldname": "customer",
    "fieldtype": "Link",
-   "label": "العميل",
+   "label": "Client",
    "options": "Customer",
    "read_only": 1
   },
   {
    "fieldname": "customer_name",
    "fieldtype": "Read Only",
-   "label": "اسم العميل"
+   "label": "Client Name"
   },
   {
    "fieldname": "column_break_v0s",
@@ -81,78 +81,78 @@
   {
    "fieldname": "company",
    "fieldtype": "Link",
-   "label": "الشركة",
+   "label": "Company",
    "options": "Company"
   },
   {
    "fieldname": "currency",
    "fieldtype": "Link",
-   "label": "العملة",
+   "label": "Currency",
    "options": "Currency"
   },
   {
    "fieldname": "responsible_lawyer",
    "fieldtype": "Link",
-   "label": "المحامي المسؤول",
+   "label": "Responsible Lawyer",
    "options": "User"
   },
   {
-   "default": "مسودة",
+   "default": "Draft",
    "fieldname": "agreement_status",
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "حالة الاتفاقية",
-   "options": "مسودة\nنشطة\nمعلقة\nمنتهية\nمغلقة",
+   "label": "Agreement Status",
+   "options": "Draft\nActive\nOn Hold\nExpired\nClosed",
    "reqd": 1
   },
   {
-   "default": "بالساعة",
+   "default": "Hourly",
    "fieldname": "pricing_model",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "نموذج الأتعاب",
-   "options": "مبلغ ثابت\nبالساعة\nدوري\nمرحلي\nنجاح مشروط",
+   "label": "Pricing Model",
+   "options": "Fixed Fee\nHourly\nPeriodic\nStage-Based\nSuccess Fee",
    "reqd": 1
   },
   {
    "default": "1",
    "fieldname": "default_billable",
    "fieldtype": "Check",
-   "label": "قابل للفوترة افتراضيًا"
+   "label": "Default Billable"
   },
   {
    "fieldname": "fixed_fee_amount",
    "fieldtype": "Currency",
-   "label": "الأتعاب الثابتة",
+   "label": "Fixed Fee Amount",
    "options": "currency"
   },
   {
    "fieldname": "periodic_amount",
    "fieldtype": "Currency",
-   "label": "القيمة الدورية",
+   "label": "Periodic Amount",
    "options": "currency"
   },
   {
    "default": "now",
    "fieldname": "start_date",
    "fieldtype": "Date",
-   "label": "تاريخ البداية"
+   "label": "Start Date"
   },
   {
    "fieldname": "end_date",
    "fieldtype": "Date",
-   "label": "تاريخ النهاية"
+   "label": "End Date"
   },
   {
    "fieldname": "notes",
    "fieldtype": "Small Text",
-   "label": "ملاحظات الاتفاقية"
+   "label": "Agreement Notes"
   },
   {
    "fieldname": "service_rates",
    "fieldtype": "Table",
-   "label": "تسعير الخدمات",
+   "label": "Service Rates",
    "options": "Legal Service Rate"
   }
  ],
