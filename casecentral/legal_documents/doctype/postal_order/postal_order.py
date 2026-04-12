@@ -34,8 +34,8 @@ class PostalOrder(Document):
 		registry_name = sync_legal_document_registry(
 			source_doctype=self.doctype,
 			source_name=self.name,
-			document_title=f"أمر بريدي - {self.name}",
-			document_category="مراسلة بريدية",
+			document_title=f"Postal Order - {self.name}",
+			document_category="Postal Correspondence",
 			matter=matter,
 			case=case,
 			document_status=map_postal_status(self.status),
@@ -67,9 +67,9 @@ def create_postal_orders(doctype, docname):
 
 def map_postal_status(status):
 	if status in ("Delivered RPAD", "Delivered"):
-		return "مُرسل"
+		return "Sent"
 	if status == "Posted":
-		return "مُودع"
+		return "Filed"
 	if status == "Undelivered":
-		return "قيد المراجعة"
-	return "مسودة"
+		return "Under Review"
+	return "Draft"

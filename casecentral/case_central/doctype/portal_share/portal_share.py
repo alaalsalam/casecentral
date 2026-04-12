@@ -7,15 +7,16 @@ from frappe.model.document import Document
 from frappe.utils import now_datetime
 
 
-CLIENT_SHAREABLE = "قابل للمشاركة مع العميل"
-BLOCKED_CONFIDENTIALITY = {"غير قابل للمشاركة مطلقًا", "للشركاء فقط", "للمحاسبة فقط"}
+CLIENT_SHAREABLE_VALUES = {"Client Shareable", "قابل للمشاركة مع العميل"}
+BLOCKED_CONFIDENTIALITY = {"Strictly Internal", "Partners Only", "Finance Only", "غير قابل للمشاركة مطلقًا", "للشركاء فقط", "للمحاسبة فقط"}
+ACTIVE_PUBLICATION_STATUSES = {"Draft", "Published", "مسودة", "منشور"}
 ALLOWED_SHARE_DOCTYPES = {"Matter", "Legal Document", "Hearing", "Sales Invoice", "Fee Agreement"}
 SHARE_SCOPE_MAP = {
-	"Matter": "ملف",
-	"Legal Document": "مستند",
-	"Hearing": "جلسة",
-	"Sales Invoice": "فاتورة",
-	"Fee Agreement": "اتفاقية أتعاب",
+	"Matter": "Matter",
+	"Legal Document": "Document",
+	"Hearing": "Hearing",
+	"Sales Invoice": "Invoice",
+	"Fee Agreement": "Fee Agreement",
 }
 
 
@@ -42,12 +43,12 @@ class PortalShare(Document):
 
 	def validate_share_doctype(self):
 		if self.share_doctype not in ALLOWED_SHARE_DOCTYPES:
-			frappe.throw(_("نوع السجل المنشور غير مدعوم في هذه المرحلة."))
+			frappe.throw(_("The selected published DocType is not supported in this phase."))
 
 	def sync_reference_context(self):
 		context = get_portal_share_context(self.share_doctype, self.share_name)
 		if not context:
-			frappe.throw(_("لا يمكن تحميل سياق السجل المراد نشره."))
+			frappe.throw(_("Unable to load context for the selected published record."))
 
 		self.share_scope = SHARE_SCOPE_MAP.get(self.share_doctype)
 		self.matter = context.get("matter")
@@ -66,29 +67,29 @@ class PortalShare(Document):
 
 		user_type = frappe.db.get_value("User", self.portal_user, "user_type")
 		if user_type != "Website User":
-			frappe.throw(_("مستخدم البوابة يجب أن يكون من نوع Website User."))
+			frappe.throw(_("Portal user must be a Website User."))
 
 	def validate_customer_mapping(self):
 		context = get_portal_share_context(self.share_doctype, self.share_name)
 		reference_customer = context.get("customer")
 		if reference_customer and self.customer and self.customer != reference_customer:
-			frappe.throw(_("يجب أن يطابق العميل المحدد عميل السجل المرجعي."))
+			frappe.throw(_("Selected client must match the client of the reference record."))
 
 	def validate_publication_eligibility(self):
 		context = get_portal_share_context(self.share_doctype, self.share_name)
 		matter_confidentiality = context.get("matter_confidentiality")
 		if matter_confidentiality in BLOCKED_CONFIDENTIALITY:
-			frappe.throw(_("لا يمكن نشر عنصر مرتبط بملف ذي مستوى سرية يمنع النشر للعميل."))
+			frappe.throw(_("Cannot publish item because linked matter confidentiality blocks client publication."))
 
-		if self.share_doctype == "Matter" and matter_confidentiality != CLIENT_SHAREABLE:
-			frappe.throw(_("لا يمكن نشر الملف للعميل ما لم يكن مؤهلاً للمشاركة مع العميل ثم يُنشر صراحة."))
+		if self.share_doctype == "Matter" and matter_confidentiality not in CLIENT_SHAREABLE_VALUES:
+			frappe.throw(_("Matter must be client-shareable before explicit portal publication."))
 
 		if self.share_doctype == "Legal Document":
-			if context.get("document_confidentiality") != CLIENT_SHAREABLE:
-				frappe.throw(_("لا يمكن نشر المستند ما لم يكن مؤهلاً للمشاركة مع العميل."))
+			if context.get("document_confidentiality") not in CLIENT_SHAREABLE_VALUES:
+				frappe.throw(_("Document must be client-shareable before portal publication."))
 
 	def ensure_no_duplicate_active_share(self):
-		if self.publication_status not in {"مسودة", "منشور"}:
+		if self.publication_status not in ACTIVE_PUBLICATION_STATUSES:
 			return
 
 		filters = {
@@ -96,20 +97,20 @@ class PortalShare(Document):
 			"customer": self.customer,
 			"share_doctype": self.share_doctype,
 			"share_name": self.share_name,
-			"publication_status": ["in", ["مسودة", "منشور"]],
+			"publication_status": ["in", list(ACTIVE_PUBLICATION_STATUSES)],
 		}
 		if self.portal_user:
 			filters["portal_user"] = self.portal_user
 
 		if frappe.db.exists("Portal Share", filters):
-			frappe.throw(_("يوجد بالفعل سجل نشر نشط لهذا العميل على نفس العنصر المرجعي."))
+			frappe.throw(_("An active portal share already exists for this client and reference record."))
 
 	def set_publication_defaults(self):
-		if self.publication_status == "منشور" and not self.published_on:
+		if self.publication_status in {"Published", "منشور"} and not self.published_on:
 			self.published_on = now_datetime()
 			self.published_by = frappe.session.user
 
-		if self.publication_status != "منشور":
+		if self.publication_status not in {"Published", "منشور"}:
 			self.published_on = None
 			self.published_by = None
 
@@ -118,7 +119,7 @@ class PortalShare(Document):
 			return
 
 		title = self.client_visible_title or self.share_name
-		scope = self.share_scope or _("عنصر منشور")
+		scope = self.share_scope or _("Published Item")
 		self.share_title = _("{0} - {1}").format(scope, title)
 
 

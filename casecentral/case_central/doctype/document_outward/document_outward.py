@@ -19,12 +19,12 @@ class DocumentOutward(Document):
 		registry_name = sync_legal_document_registry(
 			source_doctype=self.doctype,
 			source_name=self.name,
-			document_title=f"تسليم مستند - {self.name}",
-			document_category="تسليم أو استلام مستند",
+			document_title=f"Document Handover - {self.name}",
+			document_category="Document Handover",
 			matter=self.matter,
 			legal_track=legal_track,
 			case=self.case,
-			document_status="مُرسل" if self.docstatus == 1 else "مسودة",
+			document_status="Sent" if self.docstatus == 1 else "Draft",
 			document_date=self.date,
 			external_reference=self.document_no,
 		)

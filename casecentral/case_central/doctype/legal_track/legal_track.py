@@ -6,8 +6,8 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import today
 
-DEFAULT_TRACK_TYPE = "نزاع قضائي"
-DEFAULT_TRACK_STATUS = "نشط"
+DEFAULT_TRACK_TYPE = "Litigation"
+DEFAULT_TRACK_STATUS = "Active"
 
 
 class LegalTrack(Document):
@@ -46,11 +46,11 @@ class LegalTrack(Document):
 					)
 
 		if not self.track_title:
-			self.track_title = build_default_track_title(self.matter or _("ملف قانوني"), self.track_type)
+			self.track_title = build_default_track_title(self.matter or _("Legal Matter"), self.track_type)
 
 	def validate_parent_track(self):
 		if self.parent_legal_track and self.parent_legal_track == self.name:
-			frappe.throw(_("لا يمكن ربط المسار القانوني بنفسه كمسار أب."))
+			frappe.throw(_("A legal track cannot reference itself as parent track."))
 
 
 def build_default_track_title(matter_title, track_type=None):

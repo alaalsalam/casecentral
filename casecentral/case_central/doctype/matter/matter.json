@@ -240,126 +240,126 @@
   {
    "fieldname": "expected_start_date",
    "fieldtype": "Date",
-   "label": "تاريخ البدء المتوقع",
-   "description": "تاريخ متوقع لبدء تنفيذ العمل على الملف عند الحاجة."
+   "label": "Expected Start Date",
+   "description": "Expected date for starting work on the matter, when needed."
   },
   {
    "fieldname": "expected_end_date",
    "fieldtype": "Date",
-   "label": "تاريخ الإقفال المتوقع",
-   "description": "تاريخ تقديري لإقفال الملف أو إنهاء مرحلته الحالية."
+   "label": "Expected Closing Date",
+   "description": "Estimated date for closing the matter or completing its current phase."
   },
   {
    "fieldname": "referred_by",
    "fieldtype": "Link",
-   "label": "جهة الإحالة",
+   "label": "Referral Source",
    "options": "Customer",
-   "description": "عميل أو جهة قامت بإحالة هذا الملف إلى المكتب."
+   "description": "Client or party that referred this matter to the firm."
   },
   {
    "fetch_from": "referred_by.mobile_no",
    "fieldname": "referral_mobile_no",
    "fieldtype": "Read Only",
-   "label": "جوال جهة الإحالة",
+   "label": "Referral Mobile",
    "options": "Phone",
-   "description": "رقم التواصل المرتبط بجهة الإحالة إن وجد."
+   "description": "Contact number for the referral source, when available."
   },
   {
    "allow_on_submit": 1,
    "fieldname": "linked_matters",
    "fieldtype": "Table MultiSelect",
    "ignore_xss_filter": 1,
-   "label": "ملفات مرتبطة",
+   "label": "Linked Matters",
    "options": "Linked Matter",
-   "description": "ملفات أخرى لها علاقة مباشرة أو غير مباشرة بهذا الملف."
+   "description": "Other matters related directly or indirectly to this matter."
   },
   {
    "fieldname": "matter_description_section",
    "fieldtype": "Section Break",
-   "label": "ملخص ووصف الملف"
+   "label": "Matter Summary & Description"
   },
   {
    "fieldname": "summary",
    "fieldtype": "Small Text",
-   "label": "ملخص الملف",
-   "description": "وصف مختصر واضح يشرح موضوع الملف والغرض منه."
+   "label": "Matter Summary",
+   "description": "Short clear summary explaining the matter subject and purpose."
   },
   {
    "fieldname": "description",
    "fieldtype": "Text Editor",
    "in_list_view": 1,
    "in_preview": 1,
-   "label": "تفاصيل الملف",
-   "description": "الوصف الداخلي الكامل للملف القانوني وخلفيته ووقائعه."
+   "label": "Matter Details",
+   "description": "Full internal description of legal background and case facts."
   },
   {
    "fieldname": "last_action",
    "fieldtype": "Data",
-   "label": "آخر إجراء",
+   "label": "Last Action",
    "read_only": 1,
-   "description": "آخر حدث تشغيلي مهم تم رصده على الملف."
+   "description": "Latest significant operational activity on this matter."
   },
   {
    "fieldname": "next_hearing_date",
    "fieldtype": "Date",
-   "label": "الجلسة القادمة",
+   "label": "Next Hearing",
    "read_only": 1,
-   "description": "أقرب تاريخ جلسة مرتبط بالقضايا التابعة لهذا الملف."
+   "description": "Nearest hearing date linked to this matter."
   },
   {
    "fieldname": "matter_research_tab",
    "fieldtype": "Tab Break",
-   "label": "ملاحظات الملف"
+   "label": "Matter Notes"
   },
   {
    "allow_on_submit": 1,
    "fieldname": "research_notes",
    "fieldtype": "Text Editor",
-   "label": "ملاحظات داخلية وبحث",
-   "description": "ملاحظات داخلية لا تظهر للعميل وتستخدم للتوثيق والبحث القانوني."
+   "label": "Internal Notes & Research",
+   "description": "Internal notes not visible to clients, used for documentation and legal research."
   },
   {
    "fieldname": "fee_details_tab",
    "fieldtype": "Tab Break",
-   "label": "البيانات المالية",
+   "label": "Financial Summary",
    "permlevel": 1
   },
   {
    "fieldname": "total_fees",
    "fieldtype": "Currency",
-   "label": "إجمالي الأتعاب",
+   "label": "Total Fees",
    "read_only": 1,
-   "description": "إجمالي الفواتير المرتبطة بالملف بحسب البيانات الحالية."
+   "description": "Total invoiced amount linked to this matter."
   },
   {
    "fieldname": "total_collected",
    "fieldtype": "Currency",
-   "label": "إجمالي المحصل",
+   "label": "Total Collected",
    "read_only": 1,
-   "description": "إجمالي المبالغ المحصلة على الملف بعد استبعاد غير المحصل."
+   "description": "Total collected amount after excluding outstanding balance."
   },
   {
    "allow_on_submit": 1,
    "fieldname": "legal_service_rates",
    "fieldtype": "Table",
-   "label": "أسعار الخدمات القانونية",
+   "label": "Legal Service Rates",
    "options": "Legal Service Rate",
    "permlevel": 1,
-   "description": "تعريف الأسعار المرجعية للخدمات المرتبطة بهذا الملف."
+   "description": "Reference service rates associated with this matter."
   },
   {
    "fieldname": "commissions_tab",
    "fieldtype": "Tab Break",
-   "label": "العمولات"
+   "label": "Commissions"
   },
   {
    "allow_on_submit": 1,
    "fieldname": "sales_partner",
    "fieldtype": "Link",
-   "label": "مسؤول العمولة",
+   "label": "Commission Owner",
    "options": "Sales Partner",
    "permlevel": 1,
-   "description": "يستخدم فقط عند وجود إحالة أو عمولة مرتبطة بالملف."
+   "description": "Used only when the matter has referral or commission terms."
   },
   {
    "fieldname": "column_break_dw8sb",
@@ -371,19 +371,19 @@
    "fetch_if_empty": 1,
    "fieldname": "commission_rate",
    "fieldtype": "Float",
-   "label": "نسبة العمولة (%)",
+   "label": "Commission Rate (%)",
    "permlevel": 1,
-   "description": "نسبة العمولة المتفق عليها عند تطبيق العمولة."
+   "description": "Agreed commission percentage when commission is applicable."
   },
   {
    "fieldname": "amended_from",
    "fieldtype": "Link",
-   "label": "مستند سابق",
+   "label": "Amended From",
    "no_copy": 1,
    "options": "Matter",
    "print_hide": 1,
    "read_only": 1,
-   "description": "مرجع داخلي عند إنشاء نسخة معدلة من الملف."
+   "description": "Internal reference when this matter is an amended copy."
   }
  ],
  "index_web_pages_for_search": 1,

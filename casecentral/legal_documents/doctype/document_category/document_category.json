@@ -21,37 +21,37 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "اسم فئة المستند",
+   "label": "Category Name",
    "reqd": 1,
    "unique": 1
   },
   {
-   "default": "عام",
+   "default": "General",
    "fieldname": "category_scope",
    "fieldtype": "Select",
    "in_standard_filter": 1,
-   "label": "نطاق الفئة",
-   "options": "عام\nقضائي\nتعاقدي\nإداري\nمراسلات",
+   "label": "Category Scope",
+   "options": "General\nLitigation\nContractual\nAdministrative\nCorrespondence",
    "reqd": 1
   },
   {
-   "default": "لفريق الملف فقط",
+   "default": "Matter Team Only",
    "fieldname": "default_confidentiality",
    "fieldtype": "Select",
-   "label": "السرية الافتراضية",
-   "options": "عام داخل المكتب\nلفريق الملف فقط\nللشركاء فقط\nقابل للمشاركة مع العميل\nغير قابل للمشاركة مطلقًا",
+   "label": "Default Confidentiality",
+   "options": "Internal Office\nMatter Team Only\nPartners Only\nClient Shareable\nStrictly Internal",
    "reqd": 1
   },
   {
    "fieldname": "description",
    "fieldtype": "Small Text",
-   "label": "وصف الفئة"
+   "label": "Category Description"
   },
   {
    "default": "1",
    "fieldname": "is_active",
    "fieldtype": "Check",
-   "label": "نشطة"
+   "label": "Is Active"
   }
  ],
  "index_web_pages_for_search": 1,

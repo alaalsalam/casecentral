@@ -30,7 +30,7 @@
  ],
  "fields": [
   {
-   "description": "عنوان مختصر يظهر للعميل في البوابة.",
+   "description": "Short title shown to the client in the portal.",
    "fieldname": "notification_title",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -38,7 +38,7 @@
    "reqd": 1
   },
   {
-   "description": "نوع الإشعار البوابي الحالي.",
+   "description": "Current portal notification type.",
    "fieldname": "notification_type",
    "fieldtype": "Select",
    "in_list_view": 1,
@@ -48,7 +48,7 @@
   },
   {
    "default": "Active",
-   "description": "الحالة الحالية للإشعار داخل البوابة.",
+   "description": "Current lifecycle status of this portal notification.",
    "fieldname": "status",
    "fieldtype": "Select",
    "in_list_view": 1,
@@ -57,7 +57,7 @@
    "reqd": 1
   },
   {
-   "description": "مستخدم البوابة المستهدف مباشرة عند وجوده.",
+   "description": "Target portal user when set explicitly.",
    "fieldname": "portal_user",
    "fieldtype": "Link",
    "in_standard_filter": 1,
@@ -65,7 +65,7 @@
    "options": "User"
   },
   {
-   "description": "العميل المرتبط بالإشعار البوابي.",
+   "description": "Client linked to this portal notification.",
    "fieldname": "customer",
    "fieldtype": "Link",
    "in_standard_filter": 1,
@@ -73,7 +73,7 @@
    "options": "Customer"
   },
   {
-   "description": "سجل النشر الذي نتج عنه هذا الإشعار.",
+   "description": "Portal share record that generated this notification.",
    "fieldname": "portal_share",
    "fieldtype": "Link",
    "label": "Portal Share",
@@ -81,7 +81,7 @@
    "reqd": 1
   },
   {
-   "description": "نوع العنصر المنشور للعميل.",
+   "description": "Reference DocType published to the client.",
    "fieldname": "reference_doctype",
    "fieldtype": "Link",
    "label": "Reference DocType",
@@ -89,7 +89,7 @@
    "reqd": 1
   },
   {
-   "description": "العنصر الفعلي المرتبط بالإشعار.",
+   "description": "Actual published record linked to this notification.",
    "fieldname": "reference_name",
    "fieldtype": "Dynamic Link",
    "label": "Reference Name",
@@ -97,66 +97,66 @@
    "reqd": 1
   },
   {
-   "description": "الملف القانوني المرتبط عند الحاجة لدعم التتبع والحوكمة.",
+   "description": "Linked matter for governance and tracking.",
    "fieldname": "matter",
    "fieldtype": "Link",
    "label": "Matter",
    "options": "Matter"
   },
   {
-   "description": "المسار القانوني المرتبط عند وجوده.",
+   "description": "Linked legal track when available.",
    "fieldname": "legal_track",
    "fieldtype": "Link",
    "label": "Legal Track",
    "options": "Legal Track"
   },
   {
-   "description": "القضية القضائية المرتبطة عند وجودها.",
+   "description": "Linked court case when available.",
    "fieldname": "case",
    "fieldtype": "Link",
    "label": "Court Case",
    "options": "Case"
   },
   {
-   "description": "وقت نشر العنصر الذي أنشأ الإشعار.",
+   "description": "Publication time of the source item.",
    "fieldname": "published_on",
    "fieldtype": "Datetime",
    "label": "Published On"
   },
   {
-   "description": "نهاية صلاحية ظهور هذا الإشعار إن كانت مرتبطة بمدة النشر.",
+   "description": "Optional expiry time for notification visibility.",
    "fieldname": "visible_until",
    "fieldtype": "Datetime",
    "label": "Visible Until"
   },
   {
    "default": "0",
-   "description": "هل تم الاطلاع على الإشعار داخل البوابة.",
+   "description": "Indicates whether the client has read this notification.",
    "fieldname": "is_read",
    "fieldtype": "Check",
    "label": "Is Read"
   },
   {
-   "description": "وقت الاطلاع على الإشعار داخل البوابة.",
+   "description": "Read timestamp in the portal.",
    "fieldname": "read_on",
    "fieldtype": "Datetime",
    "label": "Read On"
   },
   {
-   "description": "عنوان الرسالة كما تظهر للعميل.",
+   "description": "Notification subject shown to the client.",
    "fieldname": "subject",
    "fieldtype": "Data",
    "label": "Subject",
    "reqd": 1
   },
   {
-   "description": "نص مختصر يشرح ما تم نشره أو تحديثه للعميل.",
+   "description": "Short message describing what was published or updated.",
    "fieldname": "message",
    "fieldtype": "Small Text",
    "label": "Message"
   },
   {
-   "description": "مفتاح فريد لمنع تكرار الإشعار البوابي لنفس عملية النشر.",
+   "description": "Unique key to prevent duplicate portal notifications for the same publication event.",
    "fieldname": "unique_key",
    "fieldtype": "Data",
    "label": "Unique Key",

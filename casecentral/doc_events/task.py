@@ -5,7 +5,7 @@ def update_task_matter(self, method):
     if self.matter:
         frappe.get_cached_doc("Matter", self.matter).update_matter_status()
 
-    process_document_event("Task", self.name, event_types=["مهمة متأخرة"])
+    process_document_event("Task", self.name, event_types=["Overdue Task"])
 
 def after_insert(self, method):
     from frappe.desk.form import assign_to
@@ -19,4 +19,4 @@ def after_insert(self, method):
             }
         )
 
-    process_document_event("Task", self.name, event_types=["مهمة متأخرة"])
+    process_document_event("Task", self.name, event_types=["Overdue Task"])

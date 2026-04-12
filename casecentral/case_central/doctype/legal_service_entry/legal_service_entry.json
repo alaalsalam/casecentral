@@ -35,7 +35,7 @@
    "fieldname": "matter",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "الملف القانوني",
+   "label": "Matter",
    "options": "Matter",
    "read_only_depends_on": "eval: doc.invoiced",
    "reqd": 1
@@ -44,7 +44,7 @@
    "fieldname": "legal_track",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "المسار القانوني",
+   "label": "Legal Track",
    "options": "Legal Track",
    "read_only_depends_on": "eval: doc.invoiced"
   },
@@ -53,7 +53,7 @@
    "fieldname": "fee_agreement",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "اتفاقية الأتعاب",
+   "label": "Fee Agreement",
    "options": "Fee Agreement",
    "read_only_depends_on": "eval: doc.invoiced"
   },
@@ -63,7 +63,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "الخدمة القانونية",
+   "label": "Legal Service",
    "options": "Legal Service",
    "read_only_depends_on": "eval: doc.invoiced",
    "reqd": 1
@@ -71,22 +71,22 @@
   {
    "fieldname": "billing_model",
    "fieldtype": "Select",
-   "label": "نموذج الفوترة",
-   "options": "مبلغ ثابت\nبالساعة\nدوري\nمرحلي\nغير مفوتر",
+   "label": "Billing Model",
+   "options": "Fixed Fee\nHourly\nPeriodic\nStage-Based\nNon-Billable",
    "read_only_depends_on": "eval: doc.invoiced"
   },
   {
    "default": "1",
    "fieldname": "billable",
    "fieldtype": "Check",
-   "label": "قابلة للفوترة",
+   "label": "Billable",
    "read_only_depends_on": "eval: doc.invoiced"
   },
   {
    "fetch_from": "legal_service.description",
    "fieldname": "description",
    "fieldtype": "Read Only",
-   "label": "الوصف"
+   "label": "Description"
   },
   {
    "fieldname": "column_break_5",
@@ -97,7 +97,7 @@
    "fieldname": "posting_date",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "تاريخ الخدمة",
+   "label": "Service Date",
    "read_only_depends_on": "eval: doc.invoiced"
   },
   {
@@ -105,13 +105,13 @@
    "fieldname": "invoiced",
    "fieldtype": "Check",
    "in_standard_filter": 1,
-   "label": "تمت فوترتها",
+   "label": "Invoiced",
    "read_only": 1
   },
   {
    "fieldname": "amended_from",
    "fieldtype": "Link",
-   "label": "معدل من",
+   "label": "Amended From",
    "no_copy": 1,
    "options": "Legal Service Entry",
    "print_hide": 1,
@@ -123,7 +123,7 @@
    "fetch_from": "legal_service.uom",
    "fieldname": "uom",
    "fieldtype": "Read Only",
-   "label": "وحدة القياس"
+   "label": "UOM"
   },
   {
    "allow_in_quick_entry": 1,
@@ -131,50 +131,50 @@
    "default": "1.0",
    "fieldname": "qty",
    "fieldtype": "Float",
-   "label": "الكمية"
+   "label": "Qty"
   },
   {
    "fieldname": "rate",
    "fieldtype": "Currency",
-   "label": "السعر",
+   "label": "Rate",
    "read_only_depends_on": "eval: doc.invoiced"
   },
   {
    "fieldname": "amount",
    "fieldtype": "Currency",
-   "label": "القيمة",
+   "label": "Amount",
    "read_only": 1
   },
   {
    "fieldname": "item_code",
    "fieldtype": "Link",
-   "label": "الصنف المحاسبي",
+   "label": "Accounting Item",
    "options": "Item",
    "read_only": 1
   },
   {
    "fieldname": "case",
    "fieldtype": "Link",
-   "label": "القضية القضائية",
+   "label": "Court Case",
    "options": "Case"
   },
   {
    "fieldname": "linked_sales_invoice",
    "fieldtype": "Link",
-   "label": "الفاتورة المرتبطة",
+   "label": "Linked Sales Invoice",
    "options": "Sales Invoice",
    "read_only": 1
   },
   {
    "fieldname": "invoice_status",
    "fieldtype": "Data",
-   "label": "حالة الفاتورة",
+   "label": "Invoice Status",
    "read_only": 1
   },
   {
    "fieldname": "payment_status",
    "fieldtype": "Data",
-   "label": "حالة التحصيل",
+   "label": "Payment Status",
    "read_only": 1
   }
  ],

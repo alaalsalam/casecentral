@@ -7,15 +7,22 @@ from frappe.model.document import Document
 from frappe.utils import today
 
 
-DEFAULT_DOCUMENT_STATUS = "مسودة"
-DEFAULT_CONFIDENTIALITY = "لفريق الملف فقط"
+DEFAULT_DOCUMENT_STATUS = "Draft"
+DEFAULT_CONFIDENTIALITY = "Matter Team Only"
 DEFAULT_DOCUMENT_CATEGORIES = {
-	"إنذار قانوني": {"category_scope": "مراسلات", "default_confidentiality": "لفريق الملف فقط"},
-	"مراسلة بريدية": {"category_scope": "مراسلات", "default_confidentiality": "لفريق الملف فقط"},
-	"تسليم أو استلام مستند": {"category_scope": "إداري", "default_confidentiality": "لفريق الملف فقط"},
-	"مذكرة": {"category_scope": "قضائي", "default_confidentiality": "لفريق الملف فقط"},
-	"حكم": {"category_scope": "قضائي", "default_confidentiality": "لفريق الملف فقط"},
-	"عقد": {"category_scope": "تعاقدي", "default_confidentiality": "لفريق الملف فقط"},
+	"Legal Notice": {"category_scope": "Correspondence", "default_confidentiality": "Matter Team Only"},
+	"Postal Correspondence": {"category_scope": "Correspondence", "default_confidentiality": "Matter Team Only"},
+	"Document Handover": {"category_scope": "Administrative", "default_confidentiality": "Matter Team Only"},
+	"Memo": {"category_scope": "Litigation", "default_confidentiality": "Matter Team Only"},
+	"Judgment": {"category_scope": "Litigation", "default_confidentiality": "Matter Team Only"},
+	"Contract": {"category_scope": "Contractual", "default_confidentiality": "Matter Team Only"},
+	# Legacy Arabic category names kept for compatibility.
+	"إنذار قانوني": {"category_scope": "Correspondence", "default_confidentiality": "Matter Team Only"},
+	"مراسلة بريدية": {"category_scope": "Correspondence", "default_confidentiality": "Matter Team Only"},
+	"تسليم أو استلام مستند": {"category_scope": "Administrative", "default_confidentiality": "Matter Team Only"},
+	"مذكرة": {"category_scope": "Litigation", "default_confidentiality": "Matter Team Only"},
+	"حكم": {"category_scope": "Litigation", "default_confidentiality": "Matter Team Only"},
+	"عقد": {"category_scope": "Contractual", "default_confidentiality": "Matter Team Only"},
 }
 
 
@@ -91,19 +98,19 @@ class LegalDocument(Document):
 		if self.case and self.matter:
 			case_matter = frappe.db.get_value("Case", self.case, "matter")
 			if case_matter and case_matter != self.matter:
-				frappe.throw(_("يجب أن يرتبط المستند بنفس الملف القانوني المرتبط بالقضية القضائية."))
+				frappe.throw(_("Document matter must match the linked court case matter."))
 
 		if self.hearing and self.case:
 			hearing_case = frappe.db.get_value("Hearing", self.hearing, "case")
 			if hearing_case and hearing_case != self.case:
-				frappe.throw(_("يجب أن ترتبط الجلسة بنفس القضية القضائية المرتبطة بالمستند."))
+				frappe.throw(_("Hearing must match the linked court case on this document."))
 
 	def sync_document_title(self):
 		if self.document_title:
 			return
 
-		context = self.matter or self.case or _("مستند قانوني")
-		category = self.document_category or _("مستند")
+		context = self.matter or self.case or _("Legal Document")
+		category = self.document_category or _("Document")
 		self.document_title = _("{0} - {1}").format(category, context)
 
 
@@ -126,7 +133,7 @@ def ensure_document_category(category_name):
 
 	settings = DEFAULT_DOCUMENT_CATEGORIES.get(
 		category_name,
-		{"category_scope": "عام", "default_confidentiality": DEFAULT_CONFIDENTIALITY},
+		{"category_scope": "General", "default_confidentiality": DEFAULT_CONFIDENTIALITY},
 	)
 	doc = frappe.get_doc(
 		{

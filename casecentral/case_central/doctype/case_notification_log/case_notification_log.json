@@ -33,7 +33,7 @@
  ],
  "fields": [
   {
-   "description": "عنوان مختصر يوضح الإشعار في القوائم وسجل المتابعة.",
+   "description": "Short title shown in notification lists and logs.",
    "fieldname": "log_title",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -41,7 +41,7 @@
    "reqd": 1
   },
   {
-   "description": "القاعدة التي أنشأت هذا الإشعار أو هذا السجل.",
+   "description": "Reminder rule that generated this notification record.",
    "fieldname": "reminder_rule",
    "fieldtype": "Link",
    "in_standard_filter": 1,
@@ -49,7 +49,7 @@
    "options": "Reminder Rule"
   },
   {
-   "description": "نوع الحدث التشغيلي الذي نتج عنه الإشعار.",
+   "description": "Operational event type that triggered this notification.",
    "fieldname": "event_type",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -59,7 +59,7 @@
   },
   {
    "default": "Primary",
-   "description": "يوضح ما إذا كان هذا السجل إشعارًا أساسيًا أو تصعيدًا.",
+   "description": "Indicates whether this is a primary notification or an escalation.",
    "fieldname": "event_stage",
    "fieldtype": "Select",
    "label": "Event Stage",
@@ -67,7 +67,7 @@
    "reqd": 1
   },
   {
-   "description": "القناة التي جرى إنشاؤها لهذا الإشعار.",
+   "description": "Delivery channel used for this notification.",
    "fieldname": "channel",
    "fieldtype": "Select",
    "in_list_view": 1,
@@ -76,7 +76,7 @@
    "reqd": 1
   },
   {
-   "description": "حالة التنفيذ الحالية لهذه المحاولة.",
+   "description": "Current processing status for this notification attempt.",
    "fieldname": "status",
    "fieldtype": "Select",
    "in_list_view": 1,
@@ -85,7 +85,7 @@
    "reqd": 1
   },
   {
-   "description": "المستخدم الذي وُجه إليه هذا الإشعار.",
+   "description": "Target user of this notification.",
    "fieldname": "recipient_user",
    "fieldtype": "Link",
    "in_standard_filter": 1,
@@ -93,27 +93,27 @@
    "options": "User"
   },
   {
-   "description": "الدور الذي استُخدم في تحديد المستلم عند الحاجة.",
+   "description": "Role used during recipient resolution when applicable.",
    "fieldname": "recipient_role",
    "fieldtype": "Data",
    "label": "Recipient Role"
   },
   {
-   "description": "الوقت المنطقي الذي استحق فيه الإشعار.",
+   "description": "Logical due time for the notification trigger.",
    "fieldname": "scheduled_for",
    "fieldtype": "Datetime",
    "label": "Scheduled For"
   },
   {
    "default": "now",
-   "description": "وقت إنشاء سجل الإشعار فعليًا.",
+   "description": "Timestamp when the notification log record was created.",
    "fieldname": "triggered_on",
    "fieldtype": "Datetime",
    "label": "Triggered On",
    "reqd": 1
   },
   {
-   "description": "نوع المستند الذي نتج عنه الإشعار.",
+   "description": "Source document type for this notification.",
    "fieldname": "reference_doctype",
    "fieldtype": "Link",
    "label": "Reference DocType",
@@ -121,7 +121,7 @@
    "reqd": 1
   },
   {
-   "description": "المستند الفعلي المرتبط بهذا الإشعار.",
+   "description": "Actual source record linked to this notification.",
    "fieldname": "reference_name",
    "fieldtype": "Dynamic Link",
    "label": "Reference Name",
@@ -129,7 +129,7 @@
    "reqd": 1
   },
   {
-   "description": "الملف القانوني المرتبط بالإشعار عند وجوده لتسهيل التصفية والحوكمة.",
+   "description": "Linked matter when available for filtering and governance.",
    "fieldname": "matter",
    "fieldtype": "Link",
    "in_standard_filter": 1,
@@ -137,40 +137,40 @@
    "options": "Matter"
   },
   {
-   "description": "المسار القانوني المرتبط بالإشعار عند وجوده.",
+   "description": "Linked legal track when available.",
    "fieldname": "legal_track",
    "fieldtype": "Link",
    "label": "Legal Track",
    "options": "Legal Track"
   },
   {
-   "description": "القضية القضائية المرتبطة بالإشعار عند وجودها.",
+   "description": "Linked court case when available.",
    "fieldname": "case",
    "fieldtype": "Link",
    "label": "Court Case",
    "options": "Case"
   },
   {
-   "description": "نسخة من مستوى السرية وقت إنشاء الإشعار لدعم الحوكمة اللاحقة.",
+   "description": "Snapshot of confidentiality level at notification creation time.",
    "fieldname": "confidentiality_level",
    "fieldtype": "Data",
    "label": "Confidentiality Level"
   },
   {
-   "description": "عنوان الرسالة المرسل للمستخدم أو المسجل في القناة.",
+   "description": "Subject sent to the user or recorded in the channel.",
    "fieldname": "subject",
    "fieldtype": "Data",
    "label": "Subject",
    "reqd": 1
   },
   {
-   "description": "المحتوى المختصر الذي يصف الإجراء المطلوب أو سبب التنبيه.",
+   "description": "Short message describing required action or notification reason.",
    "fieldname": "message",
    "fieldtype": "Small Text",
    "label": "Message"
   },
   {
-   "description": "مفتاح فريد يمنع التكرار غير المقصود لنفس الإشعار.",
+   "description": "Unique key used to prevent accidental duplicate notifications.",
    "fieldname": "unique_key",
    "fieldtype": "Data",
    "label": "Unique Key",
@@ -178,7 +178,7 @@
    "unique": 1
   },
   {
-   "description": "مرجع إشعار Frappe الداخلي عند إنشاء إشعار داخل النظام.",
+   "description": "Reference to internal Frappe Notification Log for In App events.",
    "fieldname": "desk_notification_log",
    "fieldtype": "Link",
    "label": "Desk Notification",
@@ -186,7 +186,7 @@
    "read_only": 1
   },
   {
-   "description": "سبب التخطي أو الفشل عند تعذر إنشاء الإشعار.",
+   "description": "Reason for skipped or failed notification creation.",
    "fieldname": "error_message",
    "fieldtype": "Small Text",
    "label": "Skip / Failure Reason",

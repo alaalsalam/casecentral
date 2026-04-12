@@ -15,7 +15,7 @@ def manage_invoice_submit_cancel(doc, method):
 					sync_legal_service_entry_invoice_state(item.reference_name)
 
 	if method == "on_submit":
-		process_document_event("Sales Invoice", doc.name, event_types=["فاتورة متأخرة"])
+		process_document_event("Sales Invoice", doc.name, event_types=["Overdue Invoice"])
 
 def set_invoiced(item, method, ref_invoice=None):
     invoiced = False

@@ -80,7 +80,7 @@ class LegalServiceEntry(Document):
 			self.billable = 1
 
 		if not self.billing_model:
-			self.billing_model = "بالساعة"
+			self.billing_model = "Hourly"
 
 		if not self.qty:
 			self.qty = 1
@@ -99,8 +99,8 @@ class LegalServiceEntry(Document):
 		if not invoice_details:
 			self.invoiced = 0
 			self.linked_sales_invoice = None
-			self.invoice_status = "غير مفوتر"
-			self.payment_status = "غير محصل"
+			self.invoice_status = "Not Invoiced"
+			self.payment_status = "Not Collected"
 			return
 
 		self.linked_sales_invoice = invoice_details.parent
@@ -152,20 +152,20 @@ def get_linked_invoice_details(entry_name):
 
 def map_invoice_status(status, docstatus):
 	if docstatus == 2 or status == "Cancelled":
-		return "ملغاة"
+		return "Cancelled"
 	if docstatus == 1:
-		return "مصدرة"
-	return "مسودة"
+		return "Issued"
+	return "Draft"
 
 
 def map_payment_status(status, outstanding_amount, grand_total):
 	if status == "Paid" or flt(outstanding_amount) <= 0:
-		return "محصل بالكامل"
+		return "Collected in Full"
 	if flt(outstanding_amount) < flt(grand_total):
-		return "محصل جزئيًا"
+		return "Partially Collected"
 	if status == "Overdue":
-		return "مستحق التحصيل"
-	return "غير محصل"
+		return "Collection Due"
+	return "Not Collected"
 
 
 def sync_legal_service_entry_invoice_state(entry_name):

@@ -15,7 +15,7 @@
    "fieldname": "legal_service",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "الخدمة القانونية",
+   "label": "Legal Service",
    "options": "Legal Service"
   },
   {
@@ -24,14 +24,14 @@
    "fieldname": "rate",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "السعر"
+   "label": "Rate"
   },
   {
    "fetch_from": "legal_service.description",
    "fieldname": "description",
    "fieldtype": "Read Only",
    "in_list_view": 1,
-   "label": "الوصف"
+   "label": "Description"
   }
  ],
  "index_web_pages_for_search": 1,

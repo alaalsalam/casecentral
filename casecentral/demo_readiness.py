@@ -32,8 +32,8 @@ def seed_demo_data():
 		file_type=refs["file_type"],
 		responsible_lawyer=users["lawyer"],
 		status="Open",
-		priority="مهم",
-		confidentiality_level="قابل للمشاركة مع العميل",
+		priority="Important",
+		confidentiality_level="Client Shareable",
 		summary="ملف قضائي تجاري خاص بمطالبة مالية ناشئة عن إخلال في عقد توريد.",
 		description="يتعلق الملف بمطالبة شركة الأفق التجارية بقيمة توريدات لم يتم سدادها في المدة المتفق عليها.",
 		last_action="تم إعداد مذكرة الرد الأولى واستلام صورة من محضر الجلسة السابقة.",
@@ -45,8 +45,8 @@ def seed_demo_data():
 		file_type=refs["file_type"],
 		responsible_lawyer=users["lawyer"],
 		status="Working",
-		priority="عادي",
-		confidentiality_level="لفريق الملف فقط",
+		priority="Normal",
+		confidentiality_level="Matter Team Only",
 		summary="ملف داخلي غير منشور للعميل لاختبار حدود السرية.",
 		description="مراجعة مبدئية لعقود داخلية، لا ينبغي أن تظهر في البوابة.",
 		last_action="المراجعة الداخلية مستمرة.",
@@ -93,7 +93,7 @@ def seed_demo_data():
 		"sales_invoice": invoice.name,
 		"portal_shares": {key: value.name for key, value in shares.items()},
 	}
-	results["notes"].append("البيانات التجريبية قابلة لإعادة التشغيل، وتُحدَّث إذا كانت موجودة مسبقًا.")
+	results["notes"].append("Demo seed is re-runnable and updates existing records safely.")
 	return results
 
 
@@ -125,39 +125,39 @@ def run_final_smoke_test():
 
 	add_result(
 		"matter",
-		"فتح وعرض Matter",
+		"Matter open and visibility",
 		bool(shareable_matter.name and shareable_matter.customer == DEMO_CUSTOMER),
-		f"الملف الأساسي {shareable_matter.name} مرتبط بالعميل {shareable_matter.customer}، والملف الداخلي {internal_matter.name} موجود لاختبار السرية.",
+		f"Primary matter {shareable_matter.name} is linked to {shareable_matter.customer}, while {internal_matter.name} remains internal for confidentiality checks.",
 	)
 	add_result(
 		"structure",
 		"Legal Track / Case structure",
 		legal_track.matter == shareable_matter.name and court_case.matter == shareable_matter.name,
-		f"المسار {legal_track.name} والقضية {court_case.name} مرتبطان بالملف المركزي.",
+		f"Legal track {legal_track.name} and court case {court_case.name} are both linked to the central matter.",
 	)
 	add_result(
 		"hearing_procedural",
 		"Hearing / Procedural Event flow",
 		hearing.matter == shareable_matter.name and procedural_event.case == court_case.name,
-		f"الجلسة {hearing.name} والإجراء {procedural_event.name} مرتبطان بالملف والمسار والقضية.",
+		f"Hearing {hearing.name} and procedural event {procedural_event.name} are linked to matter, legal track, and case.",
 	)
 	add_result(
 		"documents",
 		"Legal Document registry",
-		document.matter == shareable_matter.name and document.document_status in {"معتمد", "مُشارك"},
-		f"المستند {document.name} مصنف ضمن {document.document_category} ومربوط بالجلسة والإجراء القانوني.",
+		document.matter == shareable_matter.name and document.document_status in {"Approved", "Shared", "معتمد", "مُشارك"},
+		f"Document {document.name} is categorized under {document.document_category} and linked to hearing and procedural event.",
 	)
 	add_result(
 		"finance_core",
 		"Fee Agreement + Legal Service Entry",
 		fee_agreement.matter == shareable_matter.name and service_entry.fee_agreement == fee_agreement.name,
-		f"اتفاقية الأتعاب {fee_agreement.name} وسجل الخدمة {service_entry.name} مرتبطان بالملف نفسه.",
+		f"Fee agreement {fee_agreement.name} and service entry {service_entry.name} are linked to the same matter.",
 	)
 	add_result(
 		"invoice_linkage",
 		"Invoice linkage",
 		frappe.db.get_value("Sales Invoice", invoice.name, "matter") == shareable_matter.name,
-		f"الفاتورة {invoice.name} مرتبطة بالملف {shareable_matter.name}.",
+		f"Invoice {invoice.name} is linked to matter {shareable_matter.name}.",
 	)
 
 	portal_query_guard = frappe.get_attr("casecentral.permissions.get_permission_query_conditions_for_matter")(user=DEMO_CLIENT_EMAIL)
@@ -167,7 +167,7 @@ def run_final_smoke_test():
 		"permissions",
 		"Permissions / confidentiality baseline",
 		portal_query_guard == "1=0" and len(published_for_portal) >= 5 and all(row["share_name"] != internal_matter.name for row in published_for_portal),
-		f"مستخدم البوابة لا يملك وصولًا داخليًا مباشرًا، ويرى {len(published_for_portal)} عناصر منشورة فقط.",
+		f"Portal user has no direct internal access and can only see {len(published_for_portal)} explicitly published items.",
 	)
 
 	notification_count = frappe.db.count("Case Notification Log", {"reference_name": ["in", [hearing.name, invoice.name, created['task']]]})
@@ -175,7 +175,7 @@ def run_final_smoke_test():
 		"notification_engine",
 		"Notification Engine baseline",
 		notification_count >= 3,
-		f"تم إنشاء {notification_count} سجلًا في Case Notification Log لعناصر السيناريو الأساسية.",
+		f"{notification_count} notification log records were created for the core demo scenario.",
 		follow_up=notification_count < 3,
 	)
 
@@ -188,21 +188,21 @@ def run_final_smoke_test():
 		"dashboards",
 		"Role-based dashboards",
 		set(dashboard_checks.values()) == {"lawyer", "secretary", "finance"},
-		f"نتائج أدوار اللوحات: {dashboard_checks}.",
+		f"Dashboard role resolution: {dashboard_checks}.",
 	)
 
 	add_result(
 		"portal_share",
 		"Portal Share model",
-		frappe.db.count("Portal Share", {"customer": DEMO_CUSTOMER, "publication_status": "منشور"}) >= 5,
-		f"تم إنشاء Portal Shares فعلية للملف والجلسة والمستند والاتفاقية والفاتورة.",
+		frappe.db.count("Portal Share", {"customer": DEMO_CUSTOMER, "publication_status": ["in", ["Published", "منشور"]]}) >= 5,
+		"Portal shares exist for matter, hearing, document, fee agreement, and invoice.",
 	)
 
 	add_result(
 		"portal_phase1",
 		"Client Portal Phase 1",
 		len(portal_payload["matters"]) == 1 and len(portal_payload["documents"]) >= 1 and len(portal_payload["invoices"]) >= 1,
-		f"البوابة تعرض {len(portal_payload['matters'])} ملفًا منشورًا و{len(portal_payload['documents'])} مستندًا و{len(portal_payload['invoices'])} فاتورة.",
+		f"Portal currently shows {len(portal_payload['matters'])} matter(s), {len(portal_payload['documents'])} document(s), and {len(portal_payload['invoices'])} invoice(s).",
 	)
 
 	portal_notifications = portal_payload.get("notifications", [])
@@ -210,7 +210,7 @@ def run_final_smoke_test():
 		"portal_notifications",
 		"Portal notifications baseline",
 		len(portal_notifications) >= 5,
-		f"يوجد {len(portal_notifications)} إشعارًا بوابيًا ناتجًا عن عمليات النشر.",
+		f"{len(portal_notifications)} portal notifications were generated from publication actions.",
 	)
 
 	return {"seed": seed, "results": results, "generated_at": now_datetime()}
@@ -218,7 +218,7 @@ def run_final_smoke_test():
 
 def ensure_company():
 	if not frappe.db.exists("Company", COMPANY):
-		frappe.throw(f"Company {COMPANY} غير موجودة على الموقع.")
+		frappe.throw(f"Company {COMPANY} does not exist on the site.")
 
 
 def ensure_reference_data():
@@ -374,7 +374,7 @@ def ensure_legal_service(item_code):
 			{
 				"doctype": "Legal Service",
 				"legal_service": "التمثيل القضائي التجاري",
-				"billing_model": "مبلغ ثابت",
+				"billing_model": "Fixed Fee",
 				"default_billable": 1,
 				"item": item_code,
 				"item_code": item_code,
@@ -406,7 +406,7 @@ def ensure_document_category():
 			"doctype": "Document Category",
 			"category_name": "مذكرة قانونية",
 			"category_scope": "عام",
-			"default_confidentiality": "قابل للمشاركة مع العميل",
+			"default_confidentiality": "Client Shareable",
 		}
 	)
 	doc.insert(ignore_permissions=True)
@@ -434,7 +434,7 @@ def ensure_matter(**kwargs):
 			"summary": kwargs["summary"],
 			"description": kwargs["description"],
 			"last_action": kwargs["last_action"],
-			"next_hearing_date": add_days(nowdate(), 1) if kwargs["confidentiality_level"] == "قابل للمشاركة مع العميل" else None,
+			"next_hearing_date": add_days(nowdate(), 1) if kwargs["confidentiality_level"] == "Client Shareable" else None,
 		}
 	)
 	save_doc(doc)
@@ -496,14 +496,14 @@ def ensure_procedural_event(matter_name, legal_track_name, case_name):
 	doc.update(
 		{
 			"event_title": "إيداع مذكرة الرد الأولى",
-			"event_type": "مذكرة",
-			"event_status": "منجز",
+			"event_type": "Memo",
+			"event_status": "Completed",
 			"matter": matter_name,
 			"legal_track": legal_track_name,
 			"case": case_name,
 			"event_date": add_days(nowdate(), -2),
 			"summary": "تم إيداع مذكرة الرد الأولى مع حافظة مستندات مختصرة.",
-			"source_type": "إدخال يدوي",
+			"source_type": "Manual Entry",
 		}
 	)
 	save_doc(doc)
@@ -527,11 +527,11 @@ def ensure_hearing(matter_name, legal_track_name, case_name, secretary_user):
 			"court_name": "المحكمة التجارية الابتدائية - صنعاء",
 			"chamber": "الدائرة الثانية",
 			"judge_bench": "القاضي/ خالد المقطري",
-			"hearing_type": "نظر",
+			"hearing_type": "Hearing",
 			"hearing_purpose": "سماع طلبات الخصوم وتأكيد المرفقات الأساسية.",
-			"preparation_status": "قيد التحضير",
+			"preparation_status": "In Preparation",
 			"follow_up_responsible": secretary_user,
-			"hearing_status": "مجدولة",
+			"hearing_status": "Scheduled",
 		}
 	)
 	save_doc(doc)
@@ -548,8 +548,8 @@ def ensure_legal_document(matter_name, legal_track_name, case_name, hearing_name
 		{
 			"document_title": "مذكرة رد أولى",
 			"document_category": category_name,
-			"document_status": "معتمد",
-			"confidentiality_level": "قابل للمشاركة مع العميل",
+			"document_status": "Approved",
+			"confidentiality_level": "Client Shareable",
 			"document_date": add_days(nowdate(), -1),
 			"matter": matter_name,
 			"legal_track": legal_track_name,
@@ -578,8 +578,8 @@ def ensure_fee_agreement(matter_name, legal_track_name, customer_name, lawyer_us
 			"company": COMPANY,
 			"currency": "YER",
 			"responsible_lawyer": lawyer_user,
-			"agreement_status": "نشطة",
-			"pricing_model": "مبلغ ثابت",
+			"agreement_status": "Active",
+			"pricing_model": "Fixed Fee",
 			"default_billable": 1,
 			"fixed_fee_amount": 250000,
 			"start_date": nowdate(),
@@ -603,7 +603,7 @@ def ensure_legal_service_entry(matter_name, legal_track_name, case_name, agreeme
 			"case": case_name,
 			"fee_agreement": agreement_name,
 			"legal_service": legal_service_name,
-			"billing_model": "مبلغ ثابت",
+			"billing_model": "Fixed Fee",
 			"billable": 1,
 			"posting_date": nowdate(),
 			"qty": 1,
@@ -693,7 +693,7 @@ def ensure_portal_share(doctype, reference_name, customer_name, portal_user_emai
 			"portal_user": portal_user_email,
 			"client_visible_title": title,
 			"client_summary": summary,
-			"publication_status": "منشور",
+			"publication_status": "Published",
 			"allow_download": 0,
 			"allow_client_reply": 0,
 		}
@@ -714,30 +714,30 @@ def process_notification_baseline(hearing_name, invoice_name, task_name):
 def ensure_demo_internal_notifications(hearing_name, invoice_name, task_name, users):
 	plans = [
 		{
-			"event_type": "جلسة قادمة",
+			"event_type": "Upcoming Hearing",
 			"reference_doctype": "Hearing",
 			"reference_name": hearing_name,
 			"recipient_user": users["lawyer"],
-			"recipient_role": "المحامي المسؤول",
-			"subject": "تنبيه عرض: جلسة قادمة",
+			"recipient_role": "Responsible Lawyer",
+			"subject": "Demo Alert: Upcoming Hearing",
 			"message": "الجلسة القادمة باتت ضمن نافذة المتابعة في العرض التجريبي.",
 		},
 		{
-			"event_type": "مهمة متأخرة",
+			"event_type": "Overdue Task",
 			"reference_doctype": "Task",
 			"reference_name": task_name,
 			"recipient_user": users["lawyer"],
-			"recipient_role": "مالك السجل",
-			"subject": "تنبيه عرض: مهمة متأخرة",
+			"recipient_role": "Record Owner",
+			"subject": "Demo Alert: Overdue Task",
 			"message": "هذه المهمة متأخرة وتُستخدم لعرض تنبيهات المتابعة الداخلية.",
 		},
 		{
-			"event_type": "فاتورة متأخرة",
+			"event_type": "Overdue Invoice",
 			"reference_doctype": "Sales Invoice",
 			"reference_name": invoice_name,
 			"recipient_user": users["billing"],
-			"recipient_role": "مسؤول الفوترة",
-			"subject": "تنبيه عرض: فاتورة متأخرة",
+			"recipient_role": "Billing Officer / Accountant",
+			"subject": "Demo Alert: Overdue Invoice",
 			"message": "الفاتورة التجريبية متأخرة لإظهار سيناريو التنبيه المالي الداخلي.",
 		},
 	]
@@ -775,10 +775,10 @@ def ensure_demo_internal_notifications(hearing_name, invoice_name, task_name, us
 			context=context,
 			recipient_user=plan["recipient_user"],
 			recipient_role=plan["recipient_role"],
-			channel="داخل النظام",
-			status="تم الإنشاء",
+			channel="In App",
+			status="Created",
 			scheduled_for=now_datetime(),
-			event_stage="أساسي",
+			event_stage="Primary",
 			subject=plan["subject"],
 			message=plan["message"],
 			desk_notification_log=desk_log,

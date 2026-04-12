@@ -218,6 +218,134 @@ Witness No.,رقم الشاهد
 List of Exhibits for Plaintiff,قائمة مرفقات المدعي
 List of Exhibits for Defendant,قائمة مرفقات المدعى عليه
 List of Witnesses Examined for the Plaintiff,قائمة الشهود للمدعي
+Expected Start Date,تاريخ البدء المتوقع
+Expected Closing Date,تاريخ الإقفال المتوقع
+Referral Source,جهة الإحالة
+Referral Mobile,جوال جهة الإحالة
+Linked Matters,ملفات مرتبطة
+Matter Summary & Description,ملخص ووصف الملف
+Matter Summary,ملخص الملف
+Matter Details,تفاصيل الملف
+Last Action,آخر إجراء
+Next Hearing,الجلسة القادمة
+Matter Notes,ملاحظات الملف
+Internal Notes & Research,ملاحظات داخلية وبحث
+Financial Summary,البيانات المالية
+Total Fees,إجمالي الأتعاب
+Total Collected,إجمالي المحصل
+Legal Service Rates,أسعار الخدمات القانونية
+Commissions,العمولات
+Commission Owner,مسؤول العمولة
+Commission Rate (%),نسبة العمولة (%)
+Amended From,مستند سابق
+New Legal Matter,ملف قانوني جديد
+Latest Task: {0},آخر مهمة: {0}
+Case {0} - Next Hearing {1},القضية {0} - الجلسة القادمة {1}
+Latest update on case {0},آخر تحديث على القضية {0}
+Event Title,عنوان الإجراء
+Event Type,نوع الإجراء
+Event Status,حالة الإجراء
+Event Date,تاريخ الإجراء
+Event Time,وقت الإجراء
+Responsible User,مسؤول المتابعة
+Source Type,مصدر الإجراء
+Source DocType,نوع المرجع المصدر
+Source Reference,المرجع المصدر
+Summary,ملخص الإجراء
+Due Date,الموعد النهائي
+Manual Entry,إدخال يدوي
+Synced From Hearing,مزامنة من الجلسة
+Migrated From Legacy History,ترحيل من السجل القديم
+Hearing,جلسة
+Memo,مذكرة
+Request,طلب
+Service Notice,تبليغ
+Decision,قرار
+Judgment,حكم
+Objection,اعتراض
+Appeal,استئناف
+Enforcement Action,إجراء تنفيذ
+Other,أخرى
+Scheduled,مجدول
+Completed,منجز
+Adjourned,مؤجل
+Awaiting Next Action,بانتظار الإجراء التالي
+Legal event matter must match the linked court case matter.,يجب أن يرتبط الإجراء بنفس الملف القانوني المرتبط بالقضية القضائية.
+Procedural event legal track must match the linked court case legal track.,يجب أن يرتبط الإجراء بنفس المسار القانوني المرتبط بالقضية القضائية.
+Legal Event,إجراء قانوني
+Event,إجراء
+Default Billing Model,نموذج الفوترة الافتراضي
+Fixed Fee,مبلغ ثابت
+Hourly,بالساعة
+Periodic,دوري
+Stage-Based,مرحلي
+Non-Billable,غير مفوتر
+Default Billable,قابلة للفوترة افتراضيًا
+Item Details,بيانات الصنف
+Accounting Item,الصنف المحاسبي
+Default Rate,السعر الافتراضي
+Service Description,وصف الخدمة
+Billing Model,نموذج الفوترة
+Billable,قابلة للفوترة
+Service Date,تاريخ الخدمة
+Invoiced,تمت فوترتها
+Qty,الكمية
+Rate,السعر
+Amount,القيمة
+Linked Sales Invoice,الفاتورة المرتبطة
+Invoice Status,حالة الفاتورة
+Payment Status,حالة التحصيل
+Not Invoiced,غير مفوتر
+Not Collected,غير محصل
+Issued,مصدرة
+Draft,مسودة
+Collected in Full,محصل بالكامل
+Partially Collected,محصل جزئيًا
+Collection Due,مستحق التحصيل
+Category Name,اسم فئة المستند
+Category Scope,نطاق الفئة
+General,عام
+Litigation,قضائي
+Contractual,تعاقدي
+Administrative,إداري
+Correspondence,مراسلات
+Default Confidentiality,السرية الافتراضية
+Category Description,وصف الفئة
+Is Active,نشطة
+Client Shareable,قابل للمشاركة مع العميل
+Internal Office,عام داخل المكتب
+Matter Team Only,لفريق الملف فقط
+Partners Only,للشركاء فقط
+Finance Only,للمحاسبة فقط
+Strictly Internal,غير قابل للمشاركة مطلقًا
+Legal Operations,التشغيل القانوني
+Follow-up & Execution,المتابعة والتنفيذ
+Documents & Billing,المستندات والأتعاب
+Operations Dashboards,لوحات المتابعة
+Court Case,القضية القضائية
+Procedural Event,الإجراء
+Notification Log,سجل الإشعارات
+Portal Share,مشاركة البوابة
+The selected published DocType is not supported in this phase.,نوع السجل المنشور غير مدعوم في هذه المرحلة.
+Unable to load context for the selected published record.,لا يمكن تحميل سياق السجل المراد نشره.
+Portal user must be a Website User.,مستخدم البوابة يجب أن يكون من نوع Website User.
+Selected client must match the client of the reference record.,يجب أن يطابق العميل المحدد عميل السجل المرجعي.
+Cannot publish item because linked matter confidentiality blocks client publication.,لا يمكن نشر عنصر مرتبط بملف ذي مستوى سرية يمنع النشر للعميل.
+Matter must be client-shareable before explicit portal publication.,لا يمكن نشر الملف للعميل ما لم يكن مؤهلاً للمشاركة مع العميل ثم يُنشر صراحة.
+Document must be client-shareable before portal publication.,لا يمكن نشر المستند ما لم يكن مؤهلاً للمشاركة مع العميل.
+An active portal share already exists for this client and reference record.,يوجد بالفعل سجل نشر نشط لهذا العميل على نفس العنصر المرجعي.
+Published Item,عنصر منشور
+Litigation,نزاع قضائي
+Legal Matter,ملف قانوني
+A legal track cannot reference itself as parent track.,لا يمكن ربط المسار القانوني بنفسه كمسار أب.
+Document matter must match the linked court case matter.,يجب أن يرتبط المستند بنفس الملف القانوني المرتبط بالقضية القضائية.
+Hearing must match the linked court case on this document.,يجب أن ترتبط الجلسة بنفس القضية القضائية المرتبطة بالمستند.
+Legal Notice,إنذار قانوني
+Postal Correspondence,مراسلة بريدية
+Document Handover,تسليم أو استلام مستند
+Under Review,قيد المراجعة
+Sent,مُرسل
+Filed,مُودع
 List of Witnesses Examined for the Defendant,قائمة الشهود للمدعى عليه
 Form 1,النموذج 1
 Form 2,النموذج 2

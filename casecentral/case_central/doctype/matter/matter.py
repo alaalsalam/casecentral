@@ -88,10 +88,10 @@ class Matter(Document):
 			self.responsible_lawyer = self.owner or frappe.session.user
 
 		if not self.priority:
-			self.priority = "عادي"
+			self.priority = "Normal"
 
 		if not self.confidentiality_level:
-			self.confidentiality_level = "لفريق الملف فقط"
+			self.confidentiality_level = "Matter Team Only"
 
 		if not self.posting_date:
 			self.posting_date = today()
@@ -109,7 +109,7 @@ class Matter(Document):
 		if parts:
 			return " - ".join(parts)
 
-		return _("ملف قانوني جديد")
+		return _("New Legal Matter")
 
 	def set_matter_rollups(self):
 		billing_info = self.get_billing_info() if self.customer else {}
@@ -155,7 +155,7 @@ class Matter(Document):
 			candidates.append(
 				(
 					get_datetime(task_row.modified),
-					_("آخر مهمة: {0}").format(task_row.subject or task_row.name),
+					_("Latest Task: {0}").format(task_row.subject or task_row.name),
 				)
 			)
 
@@ -167,11 +167,11 @@ class Matter(Document):
 
 	def build_case_action_summary(self, case_row):
 		if case_row.get("next_hearing_date"):
-			return _("القضية {0} - الجلسة القادمة {1}").format(
+			return _("Case {0} - Next Hearing {1}").format(
 				case_row.name, formatdate(case_row.next_hearing_date)
 			)
 
-		return _("آخر تحديث على القضية {0}").format(case_row.name)
+		return _("Latest update on case {0}").format(case_row.name)
 
 	def copy_from_template(self):
 		"""	

@@ -21,7 +21,7 @@ class LegalNotice(Document):
 			source_doctype=self.doctype,
 			source_name=self.name,
 			document_title=self.get_registry_title(),
-			document_category="إنذار قانوني",
+			document_category="Legal Notice",
 			matter=self.matter,
 			document_status=get_registry_status(self.docstatus),
 			document_date=self.date,
@@ -32,8 +32,8 @@ class LegalNotice(Document):
 	def get_registry_title(self):
 		preview = strip_html(self.legal_notice or "").strip()
 		preview = preview[:40] if preview else self.name
-		return f"إنذار قانوني - {preview}"
+		return f"Legal Notice - {preview}"
 
 
 def get_registry_status(docstatus):
-	return "معتمد" if docstatus == 1 else "مسودة"
+	return "Approved" if docstatus == 1 else "Draft"

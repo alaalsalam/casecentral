@@ -33,63 +33,63 @@
    "fieldname": "naming_series",
    "fieldtype": "Select",
    "hidden": 1,
-   "label": "سلسلة الترقيم",
+   "label": "Naming Series",
    "options": "PEVT-.YYYY.-.####"
   },
   {
-   "description": "عنوان مختصر يصف الإجراء القانوني.",
+   "description": "Short title describing this procedural event.",
    "fieldname": "event_title",
    "fieldtype": "Data",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "عنوان الإجراء",
+   "label": "Event Title",
    "reqd": 1
   },
   {
-   "default": "جلسة",
-   "description": "تصنيف الإجراء داخل المسار القضائي أو القانوني.",
+   "default": "Hearing",
+   "description": "Classification of this event within the legal track or court case flow.",
    "fieldname": "event_type",
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "نوع الإجراء",
-   "options": "جلسة\nمذكرة\nطلب\nتبليغ\nقرار\nحكم\nاعتراض\nاستئناف\nإجراء تنفيذ\nأخرى",
+   "label": "Event Type",
+   "options": "Hearing\nMemo\nRequest\nService Notice\nDecision\nJudgment\nObjection\nAppeal\nEnforcement Action\nOther",
    "reqd": 1
   },
   {
-   "default": "مجدول",
-   "description": "حالة الإجراء الحالية.",
+   "default": "Scheduled",
+   "description": "Current status of this procedural event.",
    "fieldname": "event_status",
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "حالة الإجراء",
-   "options": "مجدول\nمنجز\nمؤجل\nملغى\nبانتظار الإجراء التالي",
+   "label": "Event Status",
+   "options": "Scheduled\nCompleted\nAdjourned\nCancelled\nAwaiting Next Action",
    "reqd": 1
   },
   {
-   "description": "الملف القانوني المرتبط بهذا الإجراء.",
+   "description": "Matter linked to this procedural event.",
    "fieldname": "matter",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "الملف القانوني",
+   "label": "Matter",
    "options": "Matter",
    "reqd": 1
   },
   {
-   "description": "المسار القانوني المرتبط بهذا الإجراء.",
+   "description": "Legal track linked to this procedural event.",
    "fieldname": "legal_track",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "المسار القانوني",
+   "label": "Legal Track",
    "options": "Legal Track"
   },
   {
-   "description": "القضية القضائية المرتبطة بهذا الإجراء إن وجدت.",
+   "description": "Court case linked to this event, when applicable.",
    "fieldname": "case",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "القضية القضائية",
+   "label": "Court Case",
    "options": "Case"
   },
   {
@@ -101,65 +101,65 @@
   },
   {
    "default": "now",
-   "description": "تاريخ وقوع الإجراء أو موعده الأساسي.",
+   "description": "Primary event date.",
    "fieldname": "event_date",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "تاريخ الإجراء",
+   "label": "Event Date",
    "reqd": 1
   },
   {
-   "description": "وقت الإجراء عند الحاجة.",
+   "description": "Event time, when relevant.",
    "fieldname": "event_time",
    "fieldtype": "Time",
-   "label": "وقت الإجراء"
+   "label": "Event Time"
   },
   {
-   "description": "المستخدم أو المحامي المسؤول عن متابعة الإجراء.",
+   "description": "User responsible for following up this event.",
    "fieldname": "responsible_user",
    "fieldtype": "Link",
-   "label": "مسؤول المتابعة",
+   "label": "Responsible User",
    "options": "User"
   },
   {
-   "description": "مصدر الإنشاء أو الربط الانتقالي لهذا الإجراء.",
+   "description": "Source of creation for this event.",
    "fieldname": "source_type",
    "fieldtype": "Select",
-   "label": "مصدر الإجراء",
-   "options": "\nإدخال يدوي\nمزامنة من الجلسة\nترحيل من السجل القديم"
+   "label": "Source Type",
+   "options": "\nManual Entry\nSynced From Hearing\nMigrated From Legacy History"
   },
   {
-   "description": "نوع المستند المصدر عند استخدام مرجع ديناميكي.",
+   "description": "Source DocType when this event is linked dynamically.",
    "fieldname": "source_doctype",
    "fieldtype": "Link",
-   "label": "نوع المرجع المصدر",
+   "label": "Source DocType",
    "options": "DocType",
    "read_only": 1
   },
   {
-   "description": "مرجع السجل الأصلي إذا كان الإجراء ناتجًا عن Hearing أو backfill.",
+   "description": "Source record reference for sync/backfill scenarios.",
    "fieldname": "source_reference",
    "fieldtype": "Dynamic Link",
-   "label": "المرجع المصدر",
+   "label": "Source Reference",
    "options": "source_doctype"
   },
   {
-   "description": "ملخص قصير للإجراء.",
+   "description": "Short summary of the event.",
    "fieldname": "summary",
    "fieldtype": "Small Text",
-   "label": "ملخص الإجراء"
+   "label": "Summary"
   },
   {
-   "description": "تفاصيل ما تم أو ما يلزم تنفيذه لاحقًا.",
+   "description": "Detailed notes and next actions.",
    "fieldname": "details",
    "fieldtype": "Text",
-   "label": "تفاصيل الإجراء"
+   "label": "Details"
   },
   {
-   "description": "موعد نهائي لاحق مرتبط بهذا الإجراء إن وجد.",
+   "description": "Optional follow-up due date.",
    "fieldname": "due_date",
    "fieldtype": "Date",
-   "label": "الموعد النهائي"
+   "label": "Due Date"
   }
  ],
  "index_web_pages_for_search": 1,

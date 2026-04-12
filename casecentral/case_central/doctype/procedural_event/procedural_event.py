@@ -8,11 +8,16 @@ from frappe.utils import today
 
 
 HEARING_TO_EVENT_STATUS = {
-	"مجدولة": "مجدول",
-	"مؤجلة": "مؤجل",
-	"منعقدة": "منجز",
-	"ملغاة": "ملغى",
-	"بانتظار التأكيد": "بانتظار الإجراء التالي",
+	"Scheduled": "Scheduled",
+	"Adjourned": "Adjourned",
+	"Held": "Completed",
+	"Cancelled": "Cancelled",
+	"Pending Confirmation": "Awaiting Next Action",
+	"مجدولة": "Scheduled",
+	"مؤجلة": "Adjourned",
+	"منعقدة": "Completed",
+	"ملغاة": "Cancelled",
+	"بانتظار التأكيد": "Awaiting Next Action",
 }
 
 
@@ -43,10 +48,10 @@ class ProceduralEvent(Document):
 			self.matter = frappe.db.get_value("Legal Track", self.legal_track, "matter")
 
 		if not self.event_type:
-			self.event_type = "جلسة"
+			self.event_type = "Hearing"
 
 		if not self.event_status:
-			self.event_status = "مجدول"
+			self.event_status = "Scheduled"
 
 		if not self.event_date:
 			self.event_date = today()
@@ -55,19 +60,19 @@ class ProceduralEvent(Document):
 		if self.case and self.matter:
 			case_matter = frappe.db.get_value("Case", self.case, "matter")
 			if case_matter and case_matter != self.matter:
-				frappe.throw(_("يجب أن يرتبط الإجراء بنفس الملف القانوني المرتبط بالقضية القضائية."))
+				frappe.throw(_("Procedural event matter must match the linked court case matter."))
 
 		if self.case and self.legal_track:
 			case_track = frappe.db.get_value("Case", self.case, "legal_track")
 			if case_track and case_track != self.legal_track:
-				frappe.throw(_("يجب أن يرتبط الإجراء بنفس المسار القانوني المرتبط بالقضية القضائية."))
+				frappe.throw(_("Procedural event legal track must match the linked court case legal track."))
 
 	def sync_title(self):
 		if self.event_title:
 			return
 
-		context = self.case or self.matter or _("إجراء قانوني")
-		self.event_title = _("{0} - {1}").format(self.event_type or _("إجراء"), context)
+		context = self.case or self.matter or _("Legal Event")
+		self.event_title = _("{0} - {1}").format(self.event_type or _("Event"), context)
 
 
 def create_or_update_linked_event(hearing_doc):
@@ -79,17 +84,17 @@ def create_or_update_linked_event(hearing_doc):
 		"legal_track": hearing_doc.legal_track,
 		"case": hearing_doc.case,
 		"court_case": hearing_doc.case,
-		"event_type": "جلسة",
+		"event_type": "Hearing",
 		"event_title": hearing_doc.hearing_title,
 		"event_date": hearing_doc.hearing_date,
 		"event_time": hearing_doc.hearing_time,
-		"event_status": HEARING_TO_EVENT_STATUS.get(hearing_doc.hearing_status, "مجدول"),
+		"event_status": HEARING_TO_EVENT_STATUS.get(hearing_doc.hearing_status, "Scheduled"),
 		"summary": hearing_doc.hearing_purpose,
 		"details": hearing_doc.outcome_details or hearing_doc.hearing_notes,
 		"responsible_user": hearing_doc.follow_up_responsible,
 		"source_doctype": "Hearing",
 		"source_reference": hearing_doc.name,
-		"source_type": "مزامنة من الجلسة",
+		"source_type": "Synced From Hearing",
 	}
 
 	if hearing_doc.procedural_event:
