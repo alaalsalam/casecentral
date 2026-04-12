@@ -7,6 +7,8 @@ PARTNER_ROLES = {"System Manager", "Full Firm Access", "الشريك الإدا�
 FINANCE_ROLES = {"Finance Scoped Access", "Accounts Manager", "Accounts User", "مسؤول الفوترة", "المحاسب"}
 SECRETARY_ROLES = {"السكرتير القضائي"}
 LAWYER_ROLES = {"Projects Manager", "Projects User", "Team Scoped Access", "Matter Scoped Access", "المحامي", "المحامي المتدرب", "مدير الجودة"}
+ACTIVE_HEARING_STATUSES = ["Scheduled", "Adjourned", "Pending Confirmation"]
+CRITICAL_PRIORITIES = ["Urgent", "Critical"]
 
 
 @frappe.whitelist()
@@ -45,19 +47,19 @@ def build_lawyer_dashboard(user):
 	}
 	return {
 		"dashboard_key": "lawyer",
-		"title": "لوحة المحامي",
-		"subtitle": "متابعة ملفاتي وجلساتي والمهام العاجلة بشكل مباشر.",
+		"title": _("Lawyer Dashboard"),
+		"subtitle": _("Direct visibility into my matters, hearings, and urgent tasks."),
 		"cards": [
-			card("ملفاتي المفتوحة", count_docs("Matter", open_matter_filters), "الملفات القانونية المفتوحة للمحامي المسؤول.", list_route("Matter", open_matter_filters)),
-			card("جلسات هذا الأسبوع", count_docs("Hearing", {"hearing_date": ["between", [today(), add_days(today(), 6)]], "hearing_status": ["in", ["مجدولة", "مؤجلة", "بانتظار التأكيد"]]}), "كل الجلسات القادمة خلال الأيام السبعة المقبلة.", list_route("Hearing", {"hearing_date": ["between", [today(), add_days(today(), 6)]], "hearing_status": ["in", ["مجدولة", "مؤجلة", "بانتظار التأكيد"]]})),
-			card("مهامي المتأخرة", count_docs("Task", {"owner": user, "status": ["not in", ["Completed", "Cancelled"]], "exp_end_date": ["<", today()]}), "المهام التي تجاوزت تاريخها المتوقع وتحتاج متابعة.", list_route("Task", {"owner": user, "status": ["not in", ["Completed", "Cancelled"]], "exp_end_date": ["<", today()]})),
-			card("خدمات غير مفوترة", count_docs("Legal Service Entry", {"billable": 1, "invoiced": 0}), "الخدمات القانونية القابلة للفوترة ولم تُربط بعد بفواتير.", list_route("Legal Service Entry", {"billable": 1, "invoiced": 0})),
-			card("إشعاراتي الحديثة", count_recent_notifications(user), "إشعارات العمل الحديثة التي خُصصت لك.", list_route("Case Notification Log", {"recipient_user": user})),
+			card(_("Open Matters"), count_docs("Matter", open_matter_filters), _("Open legal matters assigned to the responsible lawyer."), list_route("Matter", open_matter_filters)),
+			card(_("Hearings This Week"), count_docs("Hearing", {"hearing_date": ["between", [today(), add_days(today(), 6)]], "hearing_status": ["in", ACTIVE_HEARING_STATUSES]}), _("All upcoming hearings within the next seven days."), list_route("Hearing", {"hearing_date": ["between", [today(), add_days(today(), 6)]], "hearing_status": ["in", ACTIVE_HEARING_STATUSES]})),
+			card(_("Overdue Tasks"), count_docs("Task", {"owner": user, "status": ["not in", ["Completed", "Cancelled"]], "exp_end_date": ["<", today()]}), _("Tasks that have passed their expected date and need follow-up."), list_route("Task", {"owner": user, "status": ["not in", ["Completed", "Cancelled"]], "exp_end_date": ["<", today()]})),
+			card(_("Unbilled Services"), count_docs("Legal Service Entry", {"billable": 1, "invoiced": 0}), _("Billable legal services that are not linked to invoices yet."), list_route("Legal Service Entry", {"billable": 1, "invoiced": 0})),
+			card(_("Recent Notifications"), count_recent_notifications(user), _("Recent work notifications assigned to you."), list_route("Case Notification Log", {"recipient_user": user})),
 		],
 		"tables": [
-			table("الجلسات القادمة", ["التاريخ", "الحالة", "القضية"], get_upcoming_hearings(limit=5)),
-			table("المهام المتأخرة", ["الاستحقاق", "الحالة"], get_overdue_tasks(user=user, limit=5)),
-			table("آخر الإشعارات", ["المرحلة", "الوقت"], get_recent_notification_rows(user=user, limit=5)),
+			table(_("Upcoming Hearings"), [_("Date"), _("Status"), _("Case")], get_upcoming_hearings(limit=5)),
+			table(_("Overdue Tasks"), [_("Due Date"), _("Status")], get_overdue_tasks(user=user, limit=5)),
+			table(_("Recent Notifications"), [_("Stage"), _("Time")], get_recent_notification_rows(user=user, limit=5)),
 		],
 		"actions": lawyer_actions(),
 		"fallbacks": [],
@@ -67,33 +69,33 @@ def build_lawyer_dashboard(user):
 def build_partner_dashboard(user):
 	fallbacks = []
 	cards = [
-		card("الملفات المفتوحة", count_docs("Matter", {"status": ["not in", ["Completed", "Cancelled"]]}), "إجمالي الملفات القانونية المفتوحة ضمن نطاق صلاحياتك.", list_route("Matter", {"status": ["not in", ["Completed", "Cancelled"]]})),
-		card("الملفات الحرجة", count_docs("Matter", {"status": ["not in", ["Completed", "Cancelled"]], "priority": ["in", ["عاجل", "حرج"]]}), "الملفات التي تتطلب متابعة إدارية أو قرارًا مهنيًا قريبًا.", list_route("Matter", {"status": ["not in", ["Completed", "Cancelled"]], "priority": ["in", ["عاجل", "حرج"]]})),
-		card("جلسات هذا الأسبوع", count_docs("Hearing", {"hearing_date": ["between", [today(), add_days(today(), 6)]], "hearing_status": ["in", ["مجدولة", "مؤجلة", "بانتظار التأكيد"]]}), "الجلسات القادمة هذا الأسبوع ضمن الملفات المرئية لك.", list_route("Hearing", {"hearing_date": ["between", [today(), add_days(today(), 6)]], "hearing_status": ["in", ["مجدولة", "مؤجلة", "بانتظار التأكيد"]]})),
-		card("تنبيهات حرجة", count_docs("Case Notification Log", {"event_stage": "تصعيد"}), "التصعيدات التشغيلية التي تستحق قرارًا إداريًا أو مهنيًا.", list_route("Case Notification Log", {"event_stage": "تصعيد"})),
+		card(_("Open Matters"), count_docs("Matter", {"status": ["not in", ["Completed", "Cancelled"]]}), _("Total open legal matters within your visibility scope."), list_route("Matter", {"status": ["not in", ["Completed", "Cancelled"]]})),
+		card(_("Critical Matters"), count_docs("Matter", {"status": ["not in", ["Completed", "Cancelled"]], "priority": ["in", CRITICAL_PRIORITIES]}), _("Matters that need management follow-up or a near-term legal decision."), list_route("Matter", {"status": ["not in", ["Completed", "Cancelled"]], "priority": ["in", CRITICAL_PRIORITIES]})),
+		card(_("Hearings This Week"), count_docs("Hearing", {"hearing_date": ["between", [today(), add_days(today(), 6)]], "hearing_status": ["in", ACTIVE_HEARING_STATUSES]}), _("Upcoming hearings this week within your permitted scope."), list_route("Hearing", {"hearing_date": ["between", [today(), add_days(today(), 6)]], "hearing_status": ["in", ACTIVE_HEARING_STATUSES]})),
+		card(_("Critical Alerts"), count_docs("Case Notification Log", {"event_stage": "Escalation"}), _("Operational escalations that warrant a management or partner decision."), list_route("Case Notification Log", {"event_stage": "Escalation"})),
 	]
 
 	if frappe.has_permission("Sales Invoice", "read"):
 		cards.append(
 			card(
-				"الفواتير المتأخرة",
+				_("Overdue Invoices"),
 				count_docs("Sales Invoice", overdue_invoice_filters()),
-				"عدد الفواتير المتأخرة غير المسددة ضمن نطاق صلاحياتك المالية.",
+				_("Number of unpaid overdue invoices within your finance scope."),
 				list_route("Sales Invoice", overdue_invoice_filters()),
 			)
 		)
 	else:
-		fallbacks.append("بطاقة الفواتير المتأخرة غير معروضة لأن صلاحية قراءة الفواتير غير متاحة لهذا الدور في النظام الحالي.")
+		fallbacks.append(_("The overdue invoices card is hidden because Sales Invoice read access is not available for this role in the current setup."))
 
 	return {
 		"dashboard_key": "partner",
-		"title": "لوحة الشريك ومدير المكتب",
-		"subtitle": "رؤية مختصرة للملفات الحرجة والتصعيدات والإشارات التشغيلية.",
+		"title": _("Partner & Office Manager Dashboard"),
+		"subtitle": _("A concise view of critical matters, escalations, and operational signals."),
 		"cards": cards,
 		"tables": [
-			table("ملفات تحتاج قرار", ["الحالة", "الأولوية", "الجلسة القادمة"], get_critical_matters(limit=5)),
-			table("أداء المحامين", ["ملفات مفتوحة"], get_lawyer_load(limit=5)),
-			table("آخر التصعيدات", ["المستلم", "الوقت"], get_escalation_rows(limit=5)),
+			table(_("Matters Requiring Decision"), [_("Status"), _("Priority"), _("Next Hearing")], get_critical_matters(limit=5)),
+			table(_("Lawyer Workload"), [_("Open Matters")], get_lawyer_load(limit=5)),
+			table(_("Recent Escalations"), [_("Recipient"), _("Time")], get_escalation_rows(limit=5)),
 		],
 		"actions": partner_actions(),
 		"fallbacks": fallbacks,
@@ -103,55 +105,55 @@ def build_partner_dashboard(user):
 def build_secretary_dashboard(user):
 	prep_filters = {
 		"hearing_date": ["between", [today(), add_days(today(), 6)]],
-		"hearing_status": ["in", ["مجدولة", "مؤجلة", "بانتظار التأكيد"]],
-		"preparation_status": ["!=", "مكتمل"],
+		"hearing_status": ["in", ACTIVE_HEARING_STATUSES],
+		"preparation_status": ["!=", "Complete"],
 	}
 	return {
 		"dashboard_key": "secretary",
-		"title": "لوحة السكرتير القضائي",
-		"subtitle": "تركيز على الجلسات القريبة والتحضير والتنبيهات اليومية.",
+		"title": _("Court Secretary Dashboard"),
+		"subtitle": _("Focused on near-term hearings, preparation, and daily alerts."),
 		"cards": [
-			card("جلسات اليوم", count_docs("Hearing", {"hearing_date": today(), "hearing_status": ["in", ["مجدولة", "مؤجلة", "بانتظار التأكيد"]]}), "عدد الجلسات المجدولة لليوم.", list_route("Hearing", {"hearing_date": today(), "hearing_status": ["in", ["مجدولة", "مؤجلة", "بانتظار التأكيد"]]})),
-			card("جلسات تحتاج تحضير", count_docs("Hearing", prep_filters), "الجلسات القريبة التي لم يكتمل تحضيرها بعد.", list_route("Hearing", prep_filters)),
-			card("جلسات هذا الأسبوع", count_docs("Hearing", {"hearing_date": ["between", [today(), add_days(today(), 6)]], "hearing_status": ["in", ["مجدولة", "مؤجلة", "بانتظار التأكيد"]]}), "الرزنامة التشغيلية الأساسية لهذا الأسبوع.", list_route("Hearing", {"hearing_date": ["between", [today(), add_days(today(), 6)]], "hearing_status": ["in", ["مجدولة", "مؤجلة", "بانتظار التأكيد"]]})),
-			card("إشعاراتي الحديثة", count_recent_notifications(user), "الإشعارات الحديثة المرتبطة بالجلسات والمتابعة.", list_route("Case Notification Log", {"recipient_user": user})),
+			card(_("Today's Hearings"), count_docs("Hearing", {"hearing_date": today(), "hearing_status": ["in", ACTIVE_HEARING_STATUSES]}), _("Number of hearings scheduled for today."), list_route("Hearing", {"hearing_date": today(), "hearing_status": ["in", ACTIVE_HEARING_STATUSES]})),
+			card(_("Hearings Needing Preparation"), count_docs("Hearing", prep_filters), _("Upcoming hearings whose preparation is not complete yet."), list_route("Hearing", prep_filters)),
+			card(_("Hearings This Week"), count_docs("Hearing", {"hearing_date": ["between", [today(), add_days(today(), 6)]], "hearing_status": ["in", ACTIVE_HEARING_STATUSES]}), _("The core operational hearing calendar for this week."), list_route("Hearing", {"hearing_date": ["between", [today(), add_days(today(), 6)]], "hearing_status": ["in", ACTIVE_HEARING_STATUSES]})),
+			card(_("Recent Notifications"), count_recent_notifications(user), _("Recent notifications related to hearings and follow-up."), list_route("Case Notification Log", {"recipient_user": user})),
 		],
 		"tables": [
-			table("رزنامة الجلسات", ["التاريخ", "الحالة", "القضية"], get_upcoming_hearings(limit=6)),
-			table("جلسات تحتاج تحضير", ["التاريخ", "حالة التحضير"], get_preparation_hearings(limit=5)),
-			table("آخر الإشعارات", ["المرحلة", "الوقت"], get_recent_notification_rows(user=user, limit=5)),
+			table(_("Hearing Calendar"), [_("Date"), _("Status"), _("Case")], get_upcoming_hearings(limit=6)),
+			table(_("Hearings Needing Preparation"), [_("Date"), _("Preparation Status")], get_preparation_hearings(limit=5)),
+			table(_("Recent Notifications"), [_("Stage"), _("Time")], get_recent_notification_rows(user=user, limit=5)),
 		],
 		"actions": secretary_actions(),
-		"fallbacks": ["بطاقة الملفات الناقصة مستندات مؤجلة حتى تتوفر قواعد اكتمال المستندات بشكل صريح."],
+		"fallbacks": [_("The missing documents card is deferred until explicit document-completeness rules are introduced.")],
 	}
 
 
 def build_finance_dashboard(user):
 	fallbacks = []
 	cards = [
-		card("فواتير مستحقة", count_docs("Sales Invoice", due_invoice_filters()), "الفواتير غير المسددة التي حل أجلها أو يقترب هذا الأسبوع.", list_route("Sales Invoice", due_invoice_filters())),
-		card("فواتير متأخرة", count_docs("Sales Invoice", overdue_invoice_filters()), "الفواتير التي تجاوزت تاريخ الاستحقاق وما زالت غير مسددة.", list_route("Sales Invoice", overdue_invoice_filters())),
-		card("إجمالي غير محصل", format_currency(sum_field("Sales Invoice", overdue_or_open_invoice_filters(), "outstanding_amount")), "إجمالي الرصيد القائم في الفواتير غير المحصلة.", list_route("Sales Invoice", overdue_or_open_invoice_filters()), numeric=False),
+		card(_("Due Invoices"), count_docs("Sales Invoice", due_invoice_filters()), _("Unpaid invoices that are due now or later this week."), list_route("Sales Invoice", due_invoice_filters())),
+		card(_("Overdue Invoices"), count_docs("Sales Invoice", overdue_invoice_filters()), _("Invoices that passed the due date and remain unpaid."), list_route("Sales Invoice", overdue_invoice_filters())),
+		card(_("Outstanding Balance"), format_currency(sum_field("Sales Invoice", overdue_or_open_invoice_filters(), "outstanding_amount")), _("Total outstanding balance across unpaid invoices."), list_route("Sales Invoice", overdue_or_open_invoice_filters()), numeric=False),
 	]
 
 	if frappe.has_permission("Legal Service Entry", "read"):
 		cards.append(
-			card("خدمات غير مفوترة", count_docs("Legal Service Entry", {"billable": 1, "invoiced": 0}), "خدمات قانونية جاهزة للفوترة ولم تُربط بعد بمبيعات.", list_route("Legal Service Entry", {"billable": 1, "invoiced": 0}))
+			card(_("Unbilled Services"), count_docs("Legal Service Entry", {"billable": 1, "invoiced": 0}), _("Legal services ready for billing and not linked to sales yet."), list_route("Legal Service Entry", {"billable": 1, "invoiced": 0}))
 		)
 	else:
-		fallbacks.append("بطاقة الخدمات غير المفوترة غير معروضة لعدم توفر صلاحية قراءة Legal Service Entry.")
+		fallbacks.append(_("The unbilled services card is hidden because Legal Service Entry read access is not available."))
 
-	cards.append(card("تنبيهات مالية", count_recent_notifications(user, event_type="فاتورة متأخرة"), "تنبيهات حديثة مرتبطة بالفواتير والتحصيل.", list_route("Case Notification Log", {"recipient_user": user, "event_type": "فاتورة متأخرة"})))
+	cards.append(card(_("Finance Alerts"), count_recent_notifications(user, event_type="Overdue Invoice"), _("Recent alerts related to invoicing and collection."), list_route("Case Notification Log", {"recipient_user": user, "event_type": "Overdue Invoice"})))
 
 	return {
 		"dashboard_key": "finance",
-		"title": "لوحة المحاسب ومسؤول الفوترة",
-		"subtitle": "متابعة الاستحقاقات والتحصيل والخدمات الجاهزة للفوترة.",
+		"title": _("Accountant & Billing Dashboard"),
+		"subtitle": _("Track due amounts, collections, and services ready for billing."),
 		"cards": cards,
 		"tables": [
-			table("أقدم الفواتير المتأخرة", ["العميل", "الاستحقاق", "المتبقي"], get_overdue_invoice_rows(limit=5)),
-			table("الخدمات غير المفوترة", ["الملف", "التاريخ", "القيمة"], get_uninvoiced_service_rows(limit=5)),
-			table("آخر التنبيهات المالية", ["المرحلة", "الوقت"], get_recent_notification_rows(user=user, limit=5, event_type="فاتورة متأخرة")),
+			table(_("Oldest Overdue Invoices"), [_("Customer"), _("Due Date"), _("Outstanding")], get_overdue_invoice_rows(limit=5)),
+			table(_("Unbilled Services"), [_("Matter"), _("Date"), _("Amount")], get_uninvoiced_service_rows(limit=5)),
+			table(_("Recent Finance Alerts"), [_("Stage"), _("Time")], get_recent_notification_rows(user=user, limit=5, event_type="Overdue Invoice")),
 		],
 		"actions": finance_actions(),
 		"fallbacks": fallbacks,
@@ -168,7 +170,7 @@ def count_recent_notifications(user, event_type=None):
 def get_upcoming_hearings(limit=5, extra_filters=None):
 	filters = {
 		"hearing_date": ["between", [today(), add_days(today(), 7)]],
-		"hearing_status": ["in", ["مجدولة", "مؤجلة", "بانتظار التأكيد"]],
+		"hearing_status": ["in", ACTIVE_HEARING_STATUSES],
 	}
 	if extra_filters:
 		filters.update(extra_filters)
@@ -192,8 +194,8 @@ def get_preparation_hearings(limit=5):
 		fields=["name", "hearing_title", "hearing_date", "preparation_status"],
 		filters={
 			"hearing_date": ["between", [today(), add_days(today(), 7)]],
-			"hearing_status": ["in", ["مجدولة", "مؤجلة", "بانتظار التأكيد"]],
-			"preparation_status": ["!=", "مكتمل"],
+			"hearing_status": ["in", ACTIVE_HEARING_STATUSES],
+			"preparation_status": ["!=", "Complete"],
 		},
 		order_by="hearing_date asc",
 		limit=limit,
@@ -232,7 +234,7 @@ def get_critical_matters(limit=5):
 	rows = get_list(
 		"Matter",
 		fields=["name", "matter_title", "status", "priority", "next_hearing_date"],
-		filters={"status": ["not in", ["Completed", "Cancelled"]], "priority": ["in", ["عاجل", "حرج"]]},
+		filters={"status": ["not in", ["Completed", "Cancelled"]], "priority": ["in", CRITICAL_PRIORITIES]},
 		order_by="modified desc",
 		limit=limit,
 	)
@@ -257,7 +259,7 @@ def get_escalation_rows(limit=5):
 	rows = get_list(
 		"Case Notification Log",
 		fields=["name", "subject", "recipient_user", "triggered_on"],
-		filters={"event_stage": "تصعيد"},
+		filters={"event_stage": "Escalation"},
 		order_by="triggered_on desc",
 		limit=limit,
 	)
@@ -384,34 +386,34 @@ def format_currency(value):
 
 def lawyer_actions():
 	return [
-		action("فتح ملف جديد", ["Form", "Matter", "new-matter-1"]),
-		action("إضافة جلسة", ["Form", "Hearing", "new-hearing-1"]),
-		action("إضافة خدمة قانونية", ["Form", "Legal Service Entry", "new-legal-service-entry-1"]),
-		action("رفع مستند", ["Form", "Legal Document", "new-legal-document-1"]),
+		action(_("Create Matter"), ["Form", "Matter", "new-matter-1"]),
+		action(_("Add Hearing"), ["Form", "Hearing", "new-hearing-1"]),
+		action(_("Add Legal Service Entry"), ["Form", "Legal Service Entry", "new-legal-service-entry-1"]),
+		action(_("Upload Legal Document"), ["Form", "Legal Document", "new-legal-document-1"]),
 	]
 
 
 def partner_actions():
 	return [
-		action("عرض الملفات الحرجة", ["List", "Matter", "List"], {"priority": ["in", ["عاجل", "حرج"]]}),
-		action("عرض التصعيدات", ["List", "Case Notification Log", "List"], {"event_stage": "تصعيد"}),
-		action("عرض الجلسات", ["List", "Hearing", "List"]),
+		action(_("View Critical Matters"), ["List", "Matter", "List"], {"priority": ["in", CRITICAL_PRIORITIES]}),
+		action(_("View Escalations"), ["List", "Case Notification Log", "List"], {"event_stage": "Escalation"}),
+		action(_("View Hearings"), ["List", "Hearing", "List"]),
 	]
 
 
 def secretary_actions():
 	return [
-		action("إضافة جلسة", ["Form", "Hearing", "new-hearing-1"]),
-		action("عرض الجلسات", ["List", "Hearing", "List"]),
-		action("عرض الإشعارات", ["List", "Case Notification Log", "List"]),
+		action(_("Add Hearing"), ["Form", "Hearing", "new-hearing-1"]),
+		action(_("View Hearings"), ["List", "Hearing", "List"]),
+		action(_("View Notifications"), ["List", "Case Notification Log", "List"]),
 	]
 
 
 def finance_actions():
 	return [
-		action("عرض الفواتير", ["List", "Sales Invoice", "List"]),
-		action("تسجيل دفعة", ["Form", "Payment Entry", "new-payment-entry-1"]),
-		action("عرض الخدمات", ["List", "Legal Service Entry", "List"]),
+		action(_("View Invoices"), ["List", "Sales Invoice", "List"]),
+		action(_("Record Payment"), ["Form", "Payment Entry", "new-payment-entry-1"]),
+		action(_("View Services"), ["List", "Legal Service Entry", "List"]),
 	]
 
 

@@ -36,7 +36,7 @@ def get_website_user_home_page(user):
 @frappe.whitelist()
 def publish_reference(reference_doctype, reference_name, customer=None, portal_user=None, client_visible_title=None, client_summary=None):
 	if frappe.db.get_value("User", frappe.session.user, "user_type") == "Website User":
-		frappe.throw(_("لا يمكن تنفيذ النشر من حساب بوابة."), frappe.PermissionError)
+		frappe.throw(_("Publishing is not allowed from a portal account."), frappe.PermissionError)
 
 	doc = frappe.get_doc(
 		{
@@ -47,7 +47,7 @@ def publish_reference(reference_doctype, reference_name, customer=None, portal_u
 			"portal_user": portal_user,
 			"client_visible_title": client_visible_title,
 			"client_summary": client_summary,
-			"publication_status": "منشور",
+			"publication_status": "Published",
 		}
 	)
 	doc.insert()
@@ -57,10 +57,10 @@ def publish_reference(reference_doctype, reference_name, customer=None, portal_u
 @frappe.whitelist()
 def revoke_publication(portal_share_name):
 	if frappe.db.get_value("User", frappe.session.user, "user_type") == "Website User":
-		frappe.throw(_("لا يمكن إلغاء النشر من حساب بوابة."), frappe.PermissionError)
+		frappe.throw(_("Revoking publication is not allowed from a portal account."), frappe.PermissionError)
 
 	doc = frappe.get_doc("Portal Share", portal_share_name)
-	doc.publication_status = "ملغى"
+	doc.publication_status = "Revoked"
 	doc.save()
 	return {"name": doc.name, "publication_status": doc.publication_status}
 
@@ -69,7 +69,7 @@ def get_published_shares_for_user(user, share_doctype=None):
 	validate_portal_user(user)
 	customer_names = get_portal_customer_names(user)
 	filters = {
-		"publication_status": "منشور",
+		"publication_status": "Published",
 		"share_doctype": ["in", list(SUPPORTED_PORTAL_DOCTYPES)],
 	}
 	if share_doctype:
@@ -199,7 +199,7 @@ def get_portal_customer_names(user):
 def validate_portal_user(user):
 	user_type = frappe.db.get_value("User", user, "user_type")
 	if user_type != "Website User":
-		frappe.throw(_("هذه الواجهة مخصصة لمستخدمي البوابة فقط."), frappe.PermissionError)
+		frappe.throw(_("This interface is available to portal users only."), frappe.PermissionError)
 
 
 def serialize_share(share):
@@ -247,9 +247,9 @@ def get_accessible_portal_share(user, portal_share_name, expected_doctype=None):
 		if share.name != portal_share_name:
 			continue
 		if expected_doctype and share.share_doctype != expected_doctype:
-			frappe.throw(_("العنصر المطلوب لا يطابق نوع الصفحة."), frappe.PermissionError)
+			frappe.throw(_("The requested item does not match this page type."), frappe.PermissionError)
 		return build_portal_item_payload(share)
-	frappe.throw(_("لا تملك صلاحية الوصول إلى هذا العنصر المنشور."), frappe.PermissionError)
+	frappe.throw(_("You do not have permission to access this published item."), frappe.PermissionError)
 
 
 def get_matter_portal_payload(matter_name):

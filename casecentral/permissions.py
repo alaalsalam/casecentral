@@ -1,11 +1,11 @@
 import frappe
 
 
-PARTNER_ONLY = "للشركاء فقط"
-FINANCE_ONLY = "للمحاسبة فقط"
-TEAM_ONLY_LEVELS = {"لفريق الملف فقط", "غير قابل للمشاركة مطلقًا", "", None}
-LEGAL_INTERNAL_LEVELS = ("عام داخل المكتب", "قابل للمشاركة مع العميل")
-FINANCE_VISIBLE_LEVELS = ("عام داخل المكتب", "قابل للمشاركة مع العميل", "للمحاسبة فقط")
+PARTNER_ONLY = "Partners Only"
+FINANCE_ONLY = "Finance Only"
+TEAM_ONLY_LEVELS = {"Matter Team Only", "Strictly Internal", "", None}
+LEGAL_INTERNAL_LEVELS = ("Internal Office", "Client Shareable")
+FINANCE_VISIBLE_LEVELS = ("Internal Office", "Client Shareable", "Finance Only")
 READ_TYPES = {"read", "select", "print", "report", None}
 LEGAL_DOCTYPES = {
 	"Matter",

@@ -4,17 +4,17 @@ from frappe.utils import now_datetime
 
 
 def handle_portal_share_change(doc, method=None):
-	if doc.publication_status == "منشور":
+	if doc.publication_status == "Published":
 		create_publication_notification(doc)
 	else:
-		close_notifications_for_share(doc, "منتهي" if doc.publication_status == "منتهي" else "ملغي")
+		close_notifications_for_share(doc, "Expired" if doc.publication_status == "Expired" else "Revoked")
 
 
 def create_publication_notification(portal_share):
 	existing_name = frappe.db.get_value("Portal Notification Log", {"unique_key": build_notification_key(portal_share)}, "name")
 	if existing_name:
 		log = frappe.get_doc("Portal Notification Log", existing_name)
-		log.status = "نشط"
+		log.status = "Active"
 		log.portal_user = portal_share.portal_user
 		log.customer = portal_share.customer
 		log.published_on = portal_share.published_on
@@ -31,8 +31,8 @@ def create_publication_notification(portal_share):
 		{
 			"doctype": "Portal Notification Log",
 			"notification_title": build_notification_title(portal_share),
-			"notification_type": "نشر عنصر للعميل",
-			"status": "نشط",
+			"notification_type": "Item Published to Client",
+			"status": "Active",
 			"portal_user": portal_share.portal_user,
 			"customer": portal_share.customer,
 			"portal_share": portal_share.name,
@@ -57,7 +57,7 @@ def close_notifications_for_share(portal_share, status):
 
 	for row in frappe.get_all(
 		"Portal Notification Log",
-		filters={"portal_share": portal_share.name, "status": ["in", ["نشط", "مقروء"]]},
+		filters={"portal_share": portal_share.name, "status": ["in", ["Active", "Read"]]},
 		fields=["name"],
 	):
 		log = frappe.get_doc("Portal Notification Log", row.name)
@@ -72,12 +72,12 @@ def process_expired_portal_shares():
 	now = now_datetime()
 	for row in frappe.get_all(
 		"Portal Share",
-		filters={"publication_status": "منشور", "visible_until": ["<", now]},
+		filters={"publication_status": "Published", "visible_until": ["<", now]},
 		fields=["name"],
 	):
 		doc = frappe.get_doc("Portal Share", row.name)
-		doc.db_set("publication_status", "منتهي", update_modified=False)
-		close_notifications_for_share(doc, "منتهي")
+		doc.db_set("publication_status", "Expired", update_modified=False)
+		close_notifications_for_share(doc, "Expired")
 
 
 def get_portal_notifications_for_user(user, limit=5):
@@ -85,7 +85,7 @@ def get_portal_notifications_for_user(user, limit=5):
 	customer_names = get_portal_customer_names(user)
 	rows = frappe.get_all(
 		"Portal Notification Log",
-		filters={"status": ["in", ["نشط", "مقروء"]]},
+		filters={"status": ["in", ["Active", "Read"]]},
 		fields=[
 			"name",
 			"notification_title",
@@ -118,8 +118,8 @@ def mark_portal_notification_as_read(notification_name):
 	user = frappe.session.user
 	validate_portal_user(user)
 	log = get_accessible_portal_notification(user, notification_name)
-	if log.status == "نشط":
-		log.status = "مقروء"
+	if log.status == "Active":
+		log.status = "Read"
 		log.is_read = 1
 		log.read_on = now_datetime()
 		log.save(ignore_permissions=True)
@@ -130,7 +130,7 @@ def get_accessible_portal_notification(user, notification_name):
 	customer_names = get_portal_customer_names(user)
 	row = frappe.get_doc("Portal Notification Log", notification_name)
 	if not portal_notification_matches_user(row, user, customer_names) or not portal_notification_is_current(row):
-		frappe.throw(_("لا تملك صلاحية الوصول إلى هذا الإشعار البوابي."), frappe.PermissionError)
+		frappe.throw(_("You do not have permission to access this portal notification."), frappe.PermissionError)
 	return row
 
 
@@ -141,7 +141,7 @@ def portal_notification_matches_user(row, user, customer_names):
 
 
 def portal_notification_is_current(row):
-	return row.status in {"نشط", "مقروء"} and (not row.visible_until or row.visible_until >= now_datetime())
+	return row.status in {"Active", "Read"} and (not row.visible_until or row.visible_until >= now_datetime())
 
 
 def serialize_portal_notification(row):
@@ -163,23 +163,23 @@ def build_notification_key(portal_share):
 
 
 def build_notification_title(portal_share):
-	scope = portal_share.share_scope or _("عنصر منشور")
+	scope = _(portal_share.share_scope) if portal_share.share_scope else _("Published Item")
 	title = portal_share.client_visible_title or portal_share.share_name
-	return _("{0} جديد متاح لك").format(scope) if not title else _("{0}: {1}").format(scope, title)
+	return _("{0} is now available to you").format(scope) if not title else _("{0}: {1}").format(scope, title)
 
 
 def build_notification_message(portal_share):
-	scope = portal_share.share_scope or _("العنصر")
+	scope = _(portal_share.share_scope) if portal_share.share_scope else _("Item")
 	title = portal_share.client_visible_title or portal_share.share_name
 	if portal_share.client_summary:
 		return portal_share.client_summary
-	return _("{0} \"{1}\" أصبح متاحًا لك داخل البوابة.").format(scope, title)
+	return _("{0} \"{1}\" is now available to you in the portal.").format(scope, title)
 
 
 def validate_portal_user(user):
 	user_type = frappe.db.get_value("User", user, "user_type")
 	if user_type != "Website User":
-		frappe.throw(_("هذه الواجهة مخصصة لمستخدمي البوابة فقط."), frappe.PermissionError)
+		frappe.throw(_("This interface is available to portal users only."), frappe.PermissionError)
 
 
 def get_portal_customer_names(user):

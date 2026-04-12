@@ -1,12 +1,14 @@
 import frappe
+from frappe import _
 from frappe.utils import add_to_date, get_datetime, getdate, now_datetime, today
 
 
-HEARING_ACTIVE_STATUSES = ("مجدولة", "مؤجلة", "بانتظار التأكيد")
+HEARING_ACTIVE_STATUSES = ("Scheduled", "Adjourned", "Pending Confirmation")
 TASK_OPEN_STATUSES = ("Open", "Working", "Pending Review", "Overdue")
 INVOICE_OPEN_STATUSES = ("Unpaid", "Overdue", "Partly Paid", "Partially Paid", "Submitted")
 FINANCE_ROLES = ("مسؤول الفوترة", "المحاسب", "Accounts Manager", "Accounts User")
 SECRETARY_ROLES = ("السكرتير القضائي",)
+HEARING_EVENT_TYPES = {"Upcoming Hearing", "Upcoming Hearing With Incomplete Preparation"}
 
 
 def process_scheduled_rules():
@@ -36,11 +38,11 @@ def process_document_event(reference_doctype, reference_name, event_types=None):
 
 
 def process_rule(rule, reference_name=None):
-	if rule.event_type in {"جلسة قادمة", "جلسة قريبة والتحضير غير مكتمل"}:
+	if rule.event_type in HEARING_EVENT_TYPES:
 		process_hearing_rule(rule, reference_name=reference_name)
-	elif rule.event_type == "مهمة متأخرة":
+	elif rule.event_type == "Overdue Task":
 		process_task_rule(rule, reference_name=reference_name)
-	elif rule.event_type == "فاتورة متأخرة":
+	elif rule.event_type == "Overdue Invoice":
 		process_invoice_rule(rule, reference_name=reference_name)
 
 
@@ -74,7 +76,7 @@ def process_hearing_rule(rule, reference_name=None):
 			continue
 		if hearing_dt < add_to_date(now, hours=-2):
 			continue
-		if rule.event_type == "جلسة قريبة والتحضير غير مكتمل" and hearing_row.preparation_status == "مكتمل":
+		if rule.event_type == "Upcoming Hearing With Incomplete Preparation" and hearing_row.preparation_status == "Complete":
 			continue
 
 		recipients = resolve_recipients(rule, hearing_row, escalation=False)
@@ -83,7 +85,7 @@ def process_hearing_rule(rule, reference_name=None):
 			doc=hearing_row,
 			recipients=recipients,
 			scheduled_for=scheduled_for,
-			event_stage="أساسي",
+			event_stage="Primary",
 			subject=build_subject(rule.event_type, hearing_row),
 			message=build_hearing_message(rule.event_type, hearing_row),
 		)
@@ -94,7 +96,7 @@ def process_hearing_rule(rule, reference_name=None):
 				doc=hearing_row,
 				recipients=resolve_recipients(rule, hearing_row, escalation=True),
 				scheduled_for=scheduled_for,
-				event_stage="تصعيد",
+				event_stage="Escalation",
 				subject=build_subject(rule.event_type, hearing_row, escalated=True),
 				message=build_hearing_message(rule.event_type, hearing_row, escalated=True),
 			)
@@ -127,7 +129,7 @@ def process_task_rule(rule, reference_name=None):
 			doc=task_row,
 			recipients=resolve_recipients(rule, task_row, escalation=False),
 			scheduled_for=scheduled_for,
-			event_stage="أساسي",
+			event_stage="Primary",
 			subject=build_subject(rule.event_type, task_row),
 			message=build_task_message(task_row),
 		)
@@ -165,7 +167,7 @@ def process_invoice_rule(rule, reference_name=None):
 			doc=invoice_row,
 			recipients=resolve_recipients(rule, invoice_row, escalation=False),
 			scheduled_for=scheduled_for,
-			event_stage="أساسي",
+			event_stage="Primary",
 			subject=build_subject(rule.event_type, invoice_row),
 			message=build_invoice_message(invoice_row),
 		)
@@ -176,7 +178,7 @@ def process_invoice_rule(rule, reference_name=None):
 				doc=invoice_row,
 				recipients=resolve_recipients(rule, invoice_row, escalation=True),
 				scheduled_for=scheduled_for,
-				event_stage="تصعيد",
+				event_stage="Escalation",
 				subject=build_subject(rule.event_type, invoice_row, escalated=True),
 				message=build_invoice_message(invoice_row, escalated=True),
 			)
@@ -220,7 +222,7 @@ def create_notification_records(
 	message,
 ):
 	if rule.send_in_app:
-		if not should_skip_duplicate(rule, context, recipient_user, "داخل النظام", event_stage):
+		if not should_skip_duplicate(rule, context, recipient_user, "In App", event_stage):
 			desk_log = create_desk_notification(
 				recipient_user=recipient_user,
 				reference_doctype=context["reference_doctype"],
@@ -233,8 +235,8 @@ def create_notification_records(
 				context=context,
 				recipient_user=recipient_user,
 				recipient_role=recipient_role,
-				channel="داخل النظام",
-				status="تم الإنشاء",
+				channel="In App",
+				status="Created",
 				scheduled_for=scheduled_for,
 				event_stage=event_stage,
 				subject=subject,
@@ -243,14 +245,14 @@ def create_notification_records(
 			)
 
 	if rule.email_ready:
-		if not should_skip_duplicate(rule, context, recipient_user, "بريد إلكتروني", event_stage):
+		if not should_skip_duplicate(rule, context, recipient_user, "Email", event_stage):
 			create_case_notification_log(
 				rule=rule,
 				context=context,
 				recipient_user=recipient_user,
 				recipient_role=recipient_role,
-				channel="بريد إلكتروني",
-				status="جاهز للإرسال",
+				channel="Email",
+				status="Ready to Send",
 				scheduled_for=scheduled_for,
 				event_stage=event_stage,
 				subject=subject,
@@ -323,23 +325,23 @@ def resolve_recipients(rule, doc, escalation=False):
 	if escalation and rule.escalate_to_role:
 		return get_users_for_roles((rule.escalate_to_role,))
 
-	if rule.recipient_policy == "المحامي المسؤول":
+	if rule.recipient_policy == "Responsible Lawyer":
 		user = get_responsible_lawyer(doc)
-		return [{"user": user, "role": "المحامي المسؤول"}] if user else []
+		return [{"user": user, "role": "Responsible Lawyer"}] if user else []
 
-	if rule.recipient_policy == "المحامي المسؤول + السكرتير القضائي":
+	if rule.recipient_policy == "Responsible Lawyer + Court Secretary":
 		recipients = []
 		lawyer = get_responsible_lawyer(doc)
 		if lawyer:
-			recipients.append({"user": lawyer, "role": "المحامي المسؤول"})
+			recipients.append({"user": lawyer, "role": "Responsible Lawyer"})
 		recipients.extend(get_users_for_roles(SECRETARY_ROLES))
 		return unique_recipients(recipients)
 
-	if rule.recipient_policy == "مالك السجل":
+	if rule.recipient_policy == "Record Owner":
 		owner = getattr(doc, "owner", None) or frappe.db.get_value(doc.doctype, doc.name, "owner")
-		return [{"user": owner, "role": "مالك السجل"}] if owner else []
+		return [{"user": owner, "role": "Record Owner"}] if owner else []
 
-	if rule.recipient_policy == "مسؤول الفوترة / المحاسب":
+	if rule.recipient_policy == "Billing Officer / Accountant":
 		return get_users_for_roles(FINANCE_ROLES)
 
 	return []
@@ -460,36 +462,50 @@ def should_trigger_escalation(rule, scheduled_for, current_time):
 
 
 def build_subject(event_type, doc, escalated=False):
-	prefix = "تصعيد" if escalated else "تنبيه"
-	return f"{prefix}: {event_type} - {doc.name}"
+	prefix = _("Escalation") if escalated else _("Alert")
+	return _("{0}: {1} - {2}").format(prefix, _(event_type), doc.name)
 
 
 def build_hearing_message(event_type, hearing_row, escalated=False):
-	if event_type == "جلسة قريبة والتحضير غير مكتمل":
+	if event_type == "Upcoming Hearing With Incomplete Preparation":
 		return (
-			f"الجلسة {hearing_row.hearing_title or hearing_row.name} بتاريخ {hearing_row.hearing_date} "
-			f"ما زالت بحالة تحضير {hearing_row.preparation_status or 'غير محدد'}."
+			_("The hearing {0} on {1} is still marked as {2}.").format(
+				hearing_row.hearing_title or hearing_row.name,
+				hearing_row.hearing_date,
+				_(hearing_row.preparation_status or "Not Set"),
+			)
 		)
 
-	lead = "يتطلب متابعة عاجلة." if escalated else "يرجى مراجعة التحضير والمهام المرتبطة."
-	return f"هناك جلسة قادمة بعنوان {hearing_row.hearing_title or hearing_row.name} بتاريخ {hearing_row.hearing_date}. {lead}"
+	lead = _("Urgent follow-up is required.") if escalated else _("Please review preparation and related tasks.")
+	return _("There is an upcoming hearing titled {0} on {1}. {2}").format(
+		hearing_row.hearing_title or hearing_row.name,
+		hearing_row.hearing_date,
+		lead,
+	)
 
 
 def build_task_message(task_row):
-	return f"المهمة {task_row.subject or task_row.name} متأخرة منذ {task_row.exp_end_date}. يرجى المعالجة أو تحديث الحالة."
+	return _("The task {0} has been overdue since {1}. Please resolve it or update its status.").format(
+		task_row.subject or task_row.name,
+		task_row.exp_end_date,
+	)
 
 
 def build_invoice_message(invoice_row, escalated=False):
-	lead = "تتطلب متابعة إدارية." if escalated else "يرجى متابعة التحصيل."
+	lead = _("Management follow-up is required.") if escalated else _("Please follow up on collection.")
 	return (
-		f"الفاتورة {invoice_row.name} للعميل {invoice_row.customer_name or 'غير محدد'} "
-		f"متأخرة وقيمتها غير المسددة {invoice_row.outstanding_amount}. {lead}"
+		_("Invoice {0} for customer {1} is overdue with outstanding amount {2}. {3}").format(
+			invoice_row.name,
+			invoice_row.customer_name or _("Not Set"),
+			invoice_row.outstanding_amount,
+			lead,
+		)
 	)
 
 
 def get_rule_offset_hours(rule):
 	value = int(rule.offset_value or 0)
-	if rule.offset_unit == "يوم":
+	if rule.offset_unit == "Day":
 		return value * 24
 	return value
 
