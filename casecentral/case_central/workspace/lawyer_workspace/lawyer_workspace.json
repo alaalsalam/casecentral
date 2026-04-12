@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"header-lawyer\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">المحامي</span>\",\"col\":12}},{\"id\":\"shortcut-1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"الملف\",\"col\":3}},{\"id\":\"shortcut-2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"الجلسة\",\"col\":3}},{\"id\":\"shortcut-3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"المهمة\",\"col\":3}},{\"id\":\"shortcut-4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"المستند القانوني\",\"col\":3}},{\"id\":\"shortcut-5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"لوحات المتابعة\",\"col\":3}},{\"id\":\"spacer\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"card-1\",\"type\":\"card\",\"data\":{\"card_name\":\"عملي اليومي\",\"col\":4}},{\"id\":\"card-2\",\"type\":\"card\",\"data\":{\"card_name\":\"المتابعة والمخرجات\",\"col\":4}}]",
+ "content": "[{\"id\":\"header-lawyer\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Lawyer Workspace</span>\",\"col\":12}},{\"id\":\"shortcut-1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Matter\",\"col\":3}},{\"id\":\"shortcut-2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Hearing\",\"col\":3}},{\"id\":\"shortcut-3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Task\",\"col\":3}},{\"id\":\"shortcut-4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Legal Document\",\"col\":3}},{\"id\":\"shortcut-5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Operations Dashboards\",\"col\":3}},{\"id\":\"spacer\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"card-1\",\"type\":\"card\",\"data\":{\"card_name\":\"Daily Work\",\"col\":4}},{\"id\":\"card-2\",\"type\":\"card\",\"data\":{\"card_name\":\"Follow-up & Output\",\"col\":4}}]",
  "creation": "2026-04-11 00:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -10,12 +10,12 @@
  "icon": "user",
  "idx": 0,
  "is_hidden": 0,
- "label": "المحامي",
+ "label": "Lawyer Workspace",
  "links": [
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "عملي اليومي",
+   "label": "Daily Work",
    "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
@@ -23,7 +23,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "الملف",
+   "label": "Matter",
    "link_to": "Matter",
    "link_type": "DocType",
    "onboard": 0,
@@ -32,7 +32,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "المسار القانوني",
+   "label": "Legal Track",
    "link_to": "Legal Track",
    "link_type": "DocType",
    "onboard": 0,
@@ -41,7 +41,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "القضية القضائية",
+   "label": "Court Case",
    "link_to": "Case",
    "link_type": "DocType",
    "onboard": 0,
@@ -50,7 +50,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "الجلسة",
+   "label": "Hearing",
    "link_to": "Hearing",
    "link_type": "DocType",
    "onboard": 0,
@@ -59,7 +59,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "المتابعة والمخرجات",
+   "label": "Follow-up & Output",
    "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
@@ -67,7 +67,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "الإجراء",
+   "label": "Procedural Event",
    "link_to": "Procedural Event",
    "link_type": "DocType",
    "onboard": 0,
@@ -76,7 +76,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "المهمة",
+   "label": "Task",
    "link_to": "Task",
    "link_type": "DocType",
    "onboard": 0,
@@ -85,7 +85,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "المستند القانوني",
+   "label": "Legal Document",
    "link_to": "Legal Document",
    "link_type": "DocType",
    "onboard": 0,
@@ -94,7 +94,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "قيد خدمة قانونية",
+   "label": "Legal Service Entry",
    "link_to": "Legal Service Entry",
    "link_type": "DocType",
    "onboard": 0,
@@ -104,7 +104,7 @@
  "modified": "2026-04-11 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Case Central",
- "name": "المحامي",
+ "name": "Lawyer Workspace",
  "number_cards": [],
  "owner": "Administrator",
  "parent_page": "",
@@ -129,7 +129,7 @@
   {
    "color": "Green",
    "doc_view": "List",
-   "label": "الملف",
+   "label": "Matter",
    "link_to": "Matter",
    "stats_filter": "[]",
    "type": "DocType"
@@ -137,7 +137,7 @@
   {
    "color": "Orange",
    "doc_view": "List",
-   "label": "الجلسة",
+   "label": "Hearing",
    "link_to": "Hearing",
    "stats_filter": "[]",
    "type": "DocType"
@@ -145,7 +145,7 @@
   {
    "color": "Blue",
    "doc_view": "List",
-   "label": "المهمة",
+   "label": "Task",
    "link_to": "Task",
    "stats_filter": "[]",
    "type": "DocType"
@@ -153,17 +153,17 @@
   {
    "color": "Purple",
    "doc_view": "List",
-   "label": "المستند القانوني",
+   "label": "Legal Document",
    "link_to": "Legal Document",
    "stats_filter": "[]",
    "type": "DocType"
   },
   {
    "color": "Dark Grey",
-   "label": "لوحات المتابعة",
+   "label": "Operations Dashboards",
    "link_to": "legal-operations-dashboard",
    "type": "Page"
   }
  ],
- "title": "المحامي"
+ "title": "Lawyer Workspace"
 }

@@ -1,9 +1,9 @@
 from . import __version__ as app_version
 
 app_name = "casecentral"
-app_title = "العمليات القانونية"
+app_title = "Legal Operations"
 app_publisher = "4C Solutions"
-app_description = "نظام عربي احترافي لإدارة أعمال المحاماة"
+app_description = "Professional legal practice management for Arabic-first firms"
 app_email = "info@4csolutions.in"
 app_license = "MIT"
 

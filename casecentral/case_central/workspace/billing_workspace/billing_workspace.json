@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"header-billing\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">الفوترة والمحاسبة</span>\",\"col\":12}},{\"id\":\"shortcut-1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"فاتورة المبيعات\",\"col\":3}},{\"id\":\"shortcut-2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"سند الدفع\",\"col\":3}},{\"id\":\"shortcut-3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"اتفاقية الأتعاب\",\"col\":3}},{\"id\":\"shortcut-4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"قيد خدمة قانونية\",\"col\":3}},{\"id\":\"spacer\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"card-1\",\"type\":\"card\",\"data\":{\"card_name\":\"الفوترة والتحصيل\",\"col\":4}},{\"id\":\"card-2\",\"type\":\"card\",\"data\":{\"card_name\":\"الخدمات والاتفاقيات\",\"col\":4}}]",
+ "content": "[{\"id\":\"header-billing\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Billing Workspace</span>\",\"col\":12}},{\"id\":\"shortcut-1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":3}},{\"id\":\"shortcut-2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payment Entry\",\"col\":3}},{\"id\":\"shortcut-3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Fee Agreement\",\"col\":3}},{\"id\":\"shortcut-4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Legal Service Entry\",\"col\":3}},{\"id\":\"spacer\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"card-1\",\"type\":\"card\",\"data\":{\"card_name\":\"Billing & Collection\",\"col\":4}},{\"id\":\"card-2\",\"type\":\"card\",\"data\":{\"card_name\":\"Services & Agreements\",\"col\":4}}]",
  "creation": "2026-04-11 00:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -10,12 +10,12 @@
  "icon": "money-coins",
  "idx": 0,
  "is_hidden": 0,
- "label": "الفوترة والمحاسبة",
+ "label": "Billing Workspace",
  "links": [
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "الفوترة والتحصيل",
+   "label": "Billing & Collection",
    "link_count": 3,
    "onboard": 0,
    "type": "Card Break"
@@ -23,7 +23,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "فاتورة المبيعات",
+   "label": "Sales Invoice",
    "link_to": "Sales Invoice",
    "link_type": "DocType",
    "onboard": 0,
@@ -32,7 +32,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "سند الدفع",
+   "label": "Payment Entry",
    "link_to": "Payment Entry",
    "link_type": "DocType",
    "onboard": 0,
@@ -41,7 +41,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "سجل الإشعارات",
+   "label": "Notification Log",
    "link_to": "Case Notification Log",
    "link_type": "DocType",
    "onboard": 0,
@@ -50,7 +50,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "الخدمات والاتفاقيات",
+   "label": "Services & Agreements",
    "link_count": 3,
    "onboard": 0,
    "type": "Card Break"
@@ -58,7 +58,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "اتفاقية الأتعاب",
+   "label": "Fee Agreement",
    "link_to": "Fee Agreement",
    "link_type": "DocType",
    "onboard": 0,
@@ -67,7 +67,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "قيد خدمة قانونية",
+   "label": "Legal Service Entry",
    "link_to": "Legal Service Entry",
    "link_type": "DocType",
    "onboard": 0,
@@ -76,7 +76,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "الملف",
+   "label": "Matter",
    "link_to": "Matter",
    "link_type": "DocType",
    "onboard": 0,
@@ -86,7 +86,7 @@
  "modified": "2026-04-11 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Case Central",
- "name": "الفوترة والمحاسبة",
+ "name": "Billing Workspace",
  "number_cards": [],
  "owner": "Administrator",
  "parent_page": "",
@@ -114,7 +114,7 @@
   {
    "color": "Red",
    "doc_view": "List",
-   "label": "فاتورة المبيعات",
+   "label": "Sales Invoice",
    "link_to": "Sales Invoice",
    "stats_filter": "[]",
    "type": "DocType"
@@ -122,7 +122,7 @@
   {
    "color": "Green",
    "doc_view": "List",
-   "label": "سند الدفع",
+   "label": "Payment Entry",
    "link_to": "Payment Entry",
    "stats_filter": "[]",
    "type": "DocType"
@@ -130,7 +130,7 @@
   {
    "color": "Blue",
    "doc_view": "List",
-   "label": "اتفاقية الأتعاب",
+   "label": "Fee Agreement",
    "link_to": "Fee Agreement",
    "stats_filter": "[]",
    "type": "DocType"
@@ -138,11 +138,11 @@
   {
    "color": "Orange",
    "doc_view": "List",
-   "label": "قيد خدمة قانونية",
+   "label": "Legal Service Entry",
    "link_to": "Legal Service Entry",
    "stats_filter": "[]",
    "type": "DocType"
   }
  ],
- "title": "الفوترة والمحاسبة"
+ "title": "Billing Workspace"
 }

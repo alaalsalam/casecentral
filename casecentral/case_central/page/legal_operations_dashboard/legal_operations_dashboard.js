@@ -9,7 +9,7 @@ casecentral.LegalOperationsDashboard = class LegalOperationsDashboard {
 		this.wrapper = wrapper;
 		this.page = frappe.ui.make_app_page({
 			parent: wrapper,
-			title: "لوحات المتابعة",
+			title: __("Operations Dashboards"),
 			single_column: true,
 		});
 		this.page.main.addClass("casecentral-dashboard-page");
@@ -18,13 +18,13 @@ casecentral.LegalOperationsDashboard = class LegalOperationsDashboard {
 	}
 
 	render_shell() {
-		this.page.set_primary_action("تحديث", () => this.load());
+		this.page.set_primary_action(__("Refresh"), () => this.load());
 		this.page.body.html(`
-			<div class="casecentral-dashboard" dir="rtl">
+			<div class="casecentral-dashboard">
 				<div class="casecentral-dashboard__hero">
 					<div>
-						<div class="casecentral-dashboard__eyebrow">تشغيل يومي حسب الدور</div>
-						<h2 class="casecentral-dashboard__title">جارٍ التحميل...</h2>
+						<div class="casecentral-dashboard__eyebrow">${__("Role-based daily operations")}</div>
+						<h2 class="casecentral-dashboard__title">${__("Loading...")}</h2>
 						<p class="casecentral-dashboard__subtitle"></p>
 					</div>
 					<div class="casecentral-dashboard__actions"></div>
@@ -55,7 +55,7 @@ casecentral.LegalOperationsDashboard = class LegalOperationsDashboard {
 			.casecentral-dashboard__panel { background:#fff; border:1px solid #e6dfd4; border-radius:16px; overflow:hidden; }
 			.casecentral-dashboard__panel-header { padding:16px 18px; border-bottom:1px solid #eee5d9; font-weight:700; color:#2f261d; background:#fbf8f4; }
 			.casecentral-dashboard__table { width:100%; border-collapse:collapse; }
-			.casecentral-dashboard__table th, .casecentral-dashboard__table td { padding:12px 14px; border-bottom:1px solid #f0e8dc; text-align:right; font-size:13px; vertical-align:top; }
+			.casecentral-dashboard__table th, .casecentral-dashboard__table td { padding:12px 14px; border-bottom:1px solid #f0e8dc; text-align:start; font-size:13px; vertical-align:top; }
 			.casecentral-dashboard__table th { color:#7b6751; font-weight:600; background:#fffdf9; }
 			.casecentral-dashboard__empty { padding:18px; color:#8b7966; font-size:13px; }
 			.casecentral-dashboard__notice { padding:12px 14px; border:1px solid #ead9bf; border-radius:12px; background:#fff7e7; color:#7a603d; font-size:13px; }
@@ -70,20 +70,20 @@ casecentral.LegalOperationsDashboard = class LegalOperationsDashboard {
 	}
 
 	async load() {
-		this.page.set_indicator("جارٍ التحميل", "orange");
+		this.page.set_indicator(__("Loading"), "orange");
 		const response = await frappe.call({
 			method: "casecentral.dashboard_api.get_dashboard_payload",
 			freeze: true,
-			freeze_message: "جارٍ تجهيز لوحة المتابعة...",
+			freeze_message: __("Preparing operations dashboard..."),
 		});
 		this.payload = response.message || {};
 		this.render();
-		this.page.set_indicator("جاهزة", "green");
+		this.page.set_indicator(__("Ready"), "green");
 	}
 
 	render() {
-		this.page.set_title(this.payload.title || "لوحات المتابعة");
-		this.wrapper.find(".casecentral-dashboard__title").text(this.payload.title || "لوحات المتابعة");
+		this.page.set_title(this.payload.title || __("Operations Dashboards"));
+		this.wrapper.find(".casecentral-dashboard__title").text(this.payload.title || __("Operations Dashboards"));
 		this.wrapper.find(".casecentral-dashboard__subtitle").text(this.payload.subtitle || "");
 		this.render_actions();
 		this.render_fallbacks();
@@ -118,7 +118,7 @@ casecentral.LegalOperationsDashboard = class LegalOperationsDashboard {
 					<div class="casecentral-dashboard__card-title">${frappe.utils.escape_html(item.title)}</div>
 					<div class="casecentral-dashboard__card-value">${frappe.utils.escape_html(String(value))}</div>
 					<div class="casecentral-dashboard__card-desc">${frappe.utils.escape_html(item.description || "")}</div>
-					<div><a class="casecentral-dashboard__link">عرض التفاصيل</a></div>
+					<div><a class="casecentral-dashboard__link">${__("View Details")}</a></div>
 				</div>
 			`);
 			card.find(".casecentral-dashboard__link").on("click", () => this.open_route(item.route?.route, item.route?.route_options));
@@ -131,14 +131,14 @@ casecentral.LegalOperationsDashboard = class LegalOperationsDashboard {
 		(this.payload.tables || []).forEach((panel) => {
 			const wrapper = $(`<div class="casecentral-dashboard__panel"><div class="casecentral-dashboard__panel-header">${frappe.utils.escape_html(panel.title)}</div></div>`);
 			if (!panel.rows || !panel.rows.length) {
-				wrapper.append(`<div class="casecentral-dashboard__empty">لا توجد بيانات كافية لهذا القسم حاليًا.</div>`);
+				wrapper.append(`<div class="casecentral-dashboard__empty">${__("There is not enough data for this section yet.")}</div>`);
 				container.append(wrapper);
 				return;
 			}
 
 			const table = $('<table class="casecentral-dashboard__table"></table>');
 			const head = $("<thead><tr></tr></thead>");
-			head.find("tr").append("<th>العنصر</th>");
+			head.find("tr").append(`<th>${__("Item")}</th>`);
 			(panel.columns || []).forEach((label) => head.find("tr").append(`<th>${frappe.utils.escape_html(label)}</th>`));
 			table.append(head);
 

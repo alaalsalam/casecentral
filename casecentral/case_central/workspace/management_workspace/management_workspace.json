@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"header-management\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">الإدارة والشركاء</span>\",\"col\":12}},{\"id\":\"shortcut-1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"لوحات المتابعة\",\"col\":3}},{\"id\":\"shortcut-2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"الملف\",\"col\":3}},{\"id\":\"shortcut-3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"الجلسة\",\"col\":3}},{\"id\":\"shortcut-4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"فاتورة المبيعات\",\"col\":3}},{\"id\":\"spacer\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"card-1\",\"type\":\"card\",\"data\":{\"card_name\":\"المراقبة التنفيذية\",\"col\":4}},{\"id\":\"card-2\",\"type\":\"card\",\"data\":{\"card_name\":\"المالية والرقابة\",\"col\":4}}]",
+ "content": "[{\"id\":\"header-management\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Management & Partners</span>\",\"col\":12}},{\"id\":\"shortcut-1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Operations Dashboards\",\"col\":3}},{\"id\":\"shortcut-2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Matter\",\"col\":3}},{\"id\":\"shortcut-3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Hearing\",\"col\":3}},{\"id\":\"shortcut-4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":3}},{\"id\":\"spacer\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"card-1\",\"type\":\"card\",\"data\":{\"card_name\":\"Executive Oversight\",\"col\":4}},{\"id\":\"card-2\",\"type\":\"card\",\"data\":{\"card_name\":\"Finance & Controls\",\"col\":4}}]",
  "creation": "2026-04-11 00:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -10,12 +10,12 @@
  "icon": "organization",
  "idx": 0,
  "is_hidden": 0,
- "label": "الإدارة والشركاء",
+ "label": "Management & Partners",
  "links": [
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "المراقبة التنفيذية",
+   "label": "Executive Oversight",
    "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
@@ -23,7 +23,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "الملف",
+   "label": "Matter",
    "link_to": "Matter",
    "link_type": "DocType",
    "onboard": 0,
@@ -32,7 +32,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "الجلسة",
+   "label": "Hearing",
    "link_to": "Hearing",
    "link_type": "DocType",
    "onboard": 0,
@@ -41,7 +41,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "سجل الإشعارات",
+   "label": "Notification Log",
    "link_to": "Case Notification Log",
    "link_type": "DocType",
    "onboard": 0,
@@ -50,7 +50,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "لوحات المتابعة",
+   "label": "Operations Dashboards",
    "link_to": "legal-operations-dashboard",
    "link_type": "Page",
    "onboard": 0,
@@ -59,7 +59,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "المالية والرقابة",
+   "label": "Finance & Controls",
    "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
@@ -67,7 +67,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "اتفاقية الأتعاب",
+   "label": "Fee Agreement",
    "link_to": "Fee Agreement",
    "link_type": "DocType",
    "onboard": 0,
@@ -76,7 +76,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "قيد خدمة قانونية",
+   "label": "Legal Service Entry",
    "link_to": "Legal Service Entry",
    "link_type": "DocType",
    "onboard": 0,
@@ -85,7 +85,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "فاتورة المبيعات",
+   "label": "Sales Invoice",
    "link_to": "Sales Invoice",
    "link_type": "DocType",
    "onboard": 0,
@@ -94,7 +94,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "سند الدفع",
+   "label": "Payment Entry",
    "link_to": "Payment Entry",
    "link_type": "DocType",
    "onboard": 0,
@@ -104,7 +104,7 @@
  "modified": "2026-04-11 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Case Central",
- "name": "الإدارة والشركاء",
+ "name": "Management Workspace",
  "number_cards": [],
  "owner": "Administrator",
  "parent_page": "",
@@ -128,14 +128,14 @@
  "shortcuts": [
   {
    "color": "Dark Grey",
-   "label": "لوحات المتابعة",
+   "label": "Operations Dashboards",
    "link_to": "legal-operations-dashboard",
    "type": "Page"
   },
   {
    "color": "Green",
    "doc_view": "List",
-   "label": "الملف",
+   "label": "Matter",
    "link_to": "Matter",
    "stats_filter": "[]",
    "type": "DocType"
@@ -143,7 +143,7 @@
   {
    "color": "Orange",
    "doc_view": "List",
-   "label": "الجلسة",
+   "label": "Hearing",
    "link_to": "Hearing",
    "stats_filter": "[]",
    "type": "DocType"
@@ -151,11 +151,11 @@
   {
    "color": "Red",
    "doc_view": "List",
-   "label": "فاتورة المبيعات",
+   "label": "Sales Invoice",
    "link_to": "Sales Invoice",
    "stats_filter": "[]",
    "type": "DocType"
   }
  ],
- "title": "الإدارة والشركاء"
+ "title": "Management & Partners"
 }
