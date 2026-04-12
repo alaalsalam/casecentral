@@ -266,6 +266,392 @@ A court case cannot be linked to itself as a parent case.,لا يمكن ربط �
 The court case and parent case must belong to the same matter.,يجب أن ترتبط القضية القضائية والقضية الأصل بنفس الملف القانوني.
 The court case must be under the same legal track as the parent case.,يجب أن تكون القضية القضائية ضمن نفس المسار القانوني للقضية الأصل.
 Notification,إشعار
+A concise view of critical matters, escalations, and operational signals.,عرض موجز للملفات الحرجة والتصعيدات وإشارات التشغيل
+Actual publication time once the status becomes Published.,وقت النشر الفعلي عند تحويل الحالة إلى منشور
+Actual published record linked to this notification.,السجل المنشور الفعلي المرتبط بهذا الإشعار
+Actual record selected for publication.,السجل الفعلي المحدد للنشر
+Actual source record linked to this notification.,سجل المصدر الفعلي المرتبط بهذا الإشعار
+Agreed commission percentage when commission is applicable.,نسبة العمولة المتفق عليها عند تطبيق العمولة
+Base recipient resolution policy for this rule.,سياسة تحديد المستلم الأساسية لهذه القاعدة
+Billing and Payments,الفوترة والمدفوعات
+Branch or office responsible for the matter when applicable.,الفرع أو المكتب المسؤول عن الملف عند الاقتضاء
+"Chamber, division, or room when needed.",الدائرة أو الشعبة أو القاعة عند الحاجة
+Classification of this event within the legal track or court case flow.,تصنيف هذا الإجراء ضمن المسار القانوني أو مسار القضية القضائية
+Clear rule title explaining when this rule is used.,عنوان واضح للقاعدة يوضح متى تُستخدم
+Client linked to this portal notification.,العميل المرتبط بإشعار البوابة هذا
+Client or party that referred this matter to the firm.,العميل أو الجهة التي أحالت هذا الملف إلى المكتب
+Client who will receive this item through the portal.,العميل الذي سيستلم هذا العنصر عبر البوابة
+Contact number for the referral source, when available.,رقم التواصل لجهة الإحالة عند توفره
+Court case linked to the published record when available.,القضية القضائية المرتبطة بالسجل المنشور عند توفرها
+Court case linked to this event, when applicable.,القضية القضائية المرتبطة بهذا الإجراء عند الاقتضاء
+Court case linked to this hearing when applicable.,القضية القضائية المرتبطة بهذه الجلسة عند الاقتضاء
+Court or judicial authority before which the hearing will be held.,المحكمة أو الجهة القضائية التي ستنعقد أمامها الجلسة
+Current lifecycle status of this portal notification.,الحالة الحالية لدورة حياة إشعار البوابة
+Current portal notification type.,نوع إشعار البوابة الحالي
+Current processing status for this notification attempt.,الحالة الحالية لمعالجة محاولة الإشعار هذه
+Current status of the hearing.,الحالة الحالية للجلسة
+Current status of this procedural event.,الحالة الحالية لهذا الإجراء
+Date the hearing will take place.,تاريخ انعقاد الجلسة
+Date this matter was opened in the firm.,تاريخ فتح هذا الملف في المكتب
+Date this track started within the matter.,تاريخ بدء هذا المسار داخل الملف
+Decision or practical outcome of the hearing.,القرار أو النتيجة العملية للجلسة
+Deferred switch to allow a client reply on this item.,مؤشر مؤجل للسماح برد العميل على هذا العنصر
+Delivery channel used for this notification.,قناة الإرسال المستخدمة لهذا الإشعار
+Detailed notes and next actions.,ملاحظات تفصيلية والإجراءات التالية
+Direct visibility into my matters, hearings, and urgent tasks.,عرض مباشر لملفاتي وجلساتي والمهام العاجلة
+Disabling the rule stops notifications from being created without deleting the rule.,تعطيل القاعدة يوقف إنشاء الإشعارات دون حذف القاعدة
+Display name of the primary client.,اسم العرض للعميل الأساسي
+Document type explicitly published to the client.,نوع المستند المنشور صراحةً للعميل
+Early switch to allow document download once supported in the portal.,مؤشر مبكر للسماح بتنزيل المستند عند دعم ذلك في البوابة
+Estimated closure date for this track when applicable.,تاريخ الإغلاق المتوقع لهذا المسار عند الاقتضاء
+Estimated date for closing the matter or completing its current phase.,التاريخ المتوقع لإغلاق الملف أو إتمام مرحلته الحالية
+Event time, when relevant.,وقت الإجراء عند اللزوم
+Event type monitored by this rule.,نوع الحدث الذي تراقبه هذه القاعدة
+Expected date for starting work on the matter, when needed.,التاريخ المتوقع لبدء العمل على الملف عند الحاجة
+Full internal description of legal background and case facts.,وصف داخلي كامل للخلفية القانونية ووقائع القضية
+General file classification such as litigation, advisory, or enforcement.,تصنيف عام للملف مثل التقاضي أو الاستشارات أو التنفيذ
+Immediate purpose of the hearing.,الغرض المباشر من الجلسة
+Indicates that the rule is part of the default baseline and should be changed carefully.,يشير إلى أن القاعدة جزء من خط الأساس الافتراضي ويجب تعديلها بحذر
+Indicates whether the client has read this notification.,يشير إلى ما إذا كان العميل قد قرأ هذا الإشعار
+Indicates whether this is a primary notification or an escalation.,يشير إلى ما إذا كان هذا إشعارًا أساسيًا أو تصعيدًا
+Internal classification describing the item inside the portal.,تصنيف داخلي يصف العنصر داخل البوابة
+Internal notes about why the item was published or how it should be handled.,ملاحظات داخلية تشرح سبب نشر العنصر أو طريقة التعامل معه
+Internal notes not visible to clients, used for documentation and legal research.,ملاحظات داخلية غير مرئية للعميل تُستخدم للتوثيق والبحث القانوني
+Internal publication title as shown in the share log.,عنوان النشر الداخلي كما يظهر في سجل المشاركة
+Internal reference when this matter is an amended copy.,مرجع داخلي عندما يكون هذا الملف نسخة معدلة
+Internal user who performed the publication.,المستخدم الداخلي الذي نفّذ النشر
+Judge name or judicial bench.,اسم القاضي أو هيئة المحكمة
+Keeps the rule email-ready without performing actual sending yet.,يبقي القاعدة جاهزة للبريد الإلكتروني دون إرسال فعلي حتى الآن
+Latest significant operational activity on this matter.,آخر نشاط تشغيلي مهم على هذا الملف
+Legacy Case History row reference used during migration.,مرجع صف سجل القضية القديم المستخدم أثناء الترحيل
+Legal Services Entry,قيود الخدمات القانونية
+Legal track linked to the published record when available.,المسار القانوني المرتبط بالسجل المنشور عند توفره
+Legal track linked to this hearing.,المسار القانوني المرتبط بهذه الجلسة
+Legal track linked to this procedural event.,المسار القانوني المرتبط بهذا الإجراء
+Legal entity or company owning the matter inside ERPNext.,الكيان القانوني أو الشركة المالكة للملف داخل ERPNext
+Linked court case when available.,القضية القضائية المرتبطة عند توفرها
+Linked legal track when available.,المسار القانوني المرتبط عند توفره
+Linked matter for governance and tracking.,الملف المرتبط لأغراض الحوكمة والتتبع
+Linked matter when available for filtering and governance.,الملف المرتبط عند توفره لأغراض التصفية والحوكمة
+Logical due time for the notification trigger.,وقت الاستحقاق المنطقي لتفعيل الإشعار
+Matter linked to the published record when available. Used for governance and safe queries.,الملف المرتبط بالسجل المنشور عند توفره ويُستخدم للحوكمة والاستعلامات الآمنة
+Matter linked to this hearing.,الملف المرتبط بهذه الجلسة
+Matter linked to this procedural event.,الملف المرتبط بهذا الإجراء
+Matter this legal track belongs to.,الملف الذي ينتمي إليه هذا المسار القانوني
+Minimum time between two notifications for the same recipient on the same record to reduce noise.,الحد الأدنى للوقت بين إشعارين للمستلم نفسه على السجل نفسه لتقليل الإزعاج
+Nature of the hearing.,طبيعة الجلسة
+Nearest hearing date linked to this matter.,أقرب تاريخ جلسة مرتبط بهذا الملف
+Next hearing date if it was set during this hearing.,تاريخ الجلسة التالية إذا تم تحديده أثناء هذه الجلسة
+Notification subject shown to the client.,موضوع الإشعار الظاهر للعميل
+Number of hours after the primary notification before an escalation is created.,عدد الساعات بعد الإشعار الأساسي قبل إنشاء تصعيد
+Number of hours or days before or after the event.,عدد الساعات أو الأيام قبل الحدث أو بعده
+Operational classification of the track inside the matter, such as litigation, enforcement, or advisory.,تصنيف تشغيلي للمسار داخل الملف مثل التقاضي أو التنفيذ أو الاستشارات
+Operational event type that triggered this notification.,نوع الحدث التشغيلي الذي أدى إلى هذا الإشعار
+Optional expiry time for notification visibility.,وقت انتهاء اختياري لظهور الإشعار
+Optional follow-up due date.,تاريخ استحقاق اختياري للمتابعة
+Optional visibility end time after which the item stops appearing in the portal.,وقت انتهاء ظهور اختياري يتوقف بعده ظهور العنصر في البوابة
+Other matters related directly or indirectly to this matter.,ملفات أخرى مرتبطة بهذا الملف بشكل مباشر أو غير مباشر
+Portal share record that generated this notification.,سجل مشاركة البوابة الذي أنشأ هذا الإشعار
+Preparation status before the hearing takes place.,حالة التحضير قبل انعقاد الجلسة
+Primary email address for the client when available.,البريد الإلكتروني الأساسي للعميل عند توفره
+Primary event date.,تاريخ الحدث الأساسي
+Procedural Events,الإجراءات
+Professional summary that explains the scope and purpose of this track.,ملخص مهني يوضح نطاق هذا المسار وغرضه
+Publication time of the source item.,وقت نشر العنصر المصدر
+Read timestamp in the portal.,الوقت المسجل لقراءة الإشعار في البوابة
+Reason for skipped or failed notification creation.,سبب تجاوز إنشاء الإشعار أو فشله
+Reference DocType published to the client.,نوع المستند المرجعي المنشور للعميل
+Reference service rates associated with this matter.,أسعار الخدمات المرجعية المرتبطة بهذا الملف
+Reference to internal Frappe Notification Log for In App events.,مرجع إلى سجل إشعارات Frappe الداخلي لإشعارات داخل النظام
+Reminder rule that generated this notification record.,قاعدة التذكير التي أنشأت سجل الإشعار هذا
+Role that receives escalations when escalation logic is enabled for this rule.,الدور الذي يستقبل التصعيد عند تفعيل منطق التصعيد لهذه القاعدة
+Role used during recipient resolution when applicable.,الدور المستخدم أثناء تحديد المستلم عند الاقتضاء
+Short clear summary explaining the matter subject and purpose.,ملخص قصير واضح يشرح موضوع الملف وغرضه
+Short explanation of the operational purpose of the rule and what it sends.,وصف مختصر للغرض التشغيلي للقاعدة وما الذي ترسله
+Short hearing title shown in lists and calendars.,عنوان قصير للجلسة يظهر في القوائم والتقويم
+Short message describing required action or notification reason.,رسالة قصيرة توضح الإجراء المطلوب أو سبب الإشعار
+Short message describing what was published or updated.,رسالة قصيرة توضح ما تم نشره أو تحديثه
+Short safe summary that can be shown in the portal.,ملخص قصير آمن يمكن عرضه في البوابة
+Short summary of the event.,ملخص قصير للإجراء
+Short title describing this procedural event.,عنوان قصير يصف هذا الإجراء
+Short title shown in notification lists and logs.,عنوان قصير يظهر في قوائم وسجلات الإشعارات
+Short title shown to the client in the portal.,عنوان قصير يظهر للعميل في البوابة
+Snapshot of confidentiality level at notification creation time.,لقطة من مستوى السرية وقت إنشاء الإشعار
+Source DocType when this event is linked dynamically.,نوع المستند المصدر عندما يكون هذا الإجراء مرتبطًا ديناميكيًا
+Source document this rule applies to. Set automatically based on the event type.,المستند المصدر الذي تطبق عليه هذه القاعدة ويُحدد تلقائيًا حسب نوع الحدث
+Source document type for this notification.,نوع مستند المصدر لهذا الإشعار
+Source of creation for this event.,مصدر إنشاء هذا الإجراء
+Source record reference for sync/backfill scenarios.,مرجع سجل المصدر لحالات المزامنة أو الاستكمال
+Specific portal user when needed; otherwise access relies on the linked client.,مستخدم بوابة محدد عند الحاجة وإلا يعتمد الوصول على العميل المرتبط
+Subject sent to the user or recorded in the channel.,الموضوع الذي يُرسل للمستخدم أو يُسجل في القناة
+Summary of what happened during the hearing.,ملخص ما حدث أثناء الجلسة
+Target portal user when set explicitly.,مستخدم البوابة المستهدف عند تعيينه صراحةً
+Target user of this notification.,المستخدم المستهدف لهذا الإشعار
+The item is visible to the client only when the status is Published.,يظهر العنصر للعميل فقط عندما تكون الحالة منشور
+Timestamp when the notification log record was created.,الوقت الذي تم فيه إنشاء سجل الإشعار
+Title shown to the client instead of the internal title when needed.,العنوان الظاهر للعميل بدلًا من العنوان الداخلي عند الحاجة
+Total collected amount after excluding outstanding balance.,إجمالي المبالغ المحصلة بعد استبعاد الرصيد المستحق
+Total invoiced amount linked to this matter.,إجمالي المبالغ المفوترة المرتبطة بهذا الملف
+Unique key to prevent duplicate portal notifications for the same publication event.,مفتاح فريد لمنع تكرار إشعارات البوابة لنفس حدث النشر
+Unique key used to prevent accidental duplicate notifications.,مفتاح فريد يُستخدم لمنع تكرار الإشعارات بشكل غير مقصود
+Unit used for the timing offset.,الوحدة المستخدمة لإزاحة التوقيت
+Used only when the matter has referral or commission terms.,يُستخدم فقط عندما يحتوي الملف على شروط إحالة أو عمولة
+Used when this case is an appeal, enforcement, or extension of another court case.,يُستخدم عندما تكون هذه القضية استئنافًا أو تنفيذًا أو امتدادًا لقضية أخرى
+Used when this is a child or dependent legal track under another track in the same matter.,يُستخدم عندما يكون هذا المسار فرعيًا أو تابعًا لمسار آخر داخل نفس الملف
+User responsible for follow-up after the hearing.,المستخدم المسؤول عن المتابعة بعد الجلسة
+User responsible for following up this event.,المستخدم المسؤول عن متابعة هذا الإجراء
+User responsible for the day-to-day handling of the matter.,المستخدم المسؤول عن إدارة الملف يوميًا
+When enabled, an in-app notification is created and recorded in the log.,عند التفعيل يتم إنشاء إشعار داخل النظام وتسجيله في السجل
+When the rule is evaluated relative to the event date or due date.,عند تقييم القاعدة نسبةً إلى تاريخ الحدث أو تاريخ الاستحقاق
+"{0} vs {1}",{0} ضد {1}
+Billing Workspace,مساحة عمل الفوترة
+Management & Partners,الإدارة والشركاء
+Legal Template,قالب قانوني
+Legal Services,الخدمات القانونية
+Portal,البوابة
+Support,الدعم
+Quality,الجودة
+Services,الخدمات
+Invoice,الفاتورة
+Posts,المنشورات
+Published On,تاريخ النشر
+Adhaar No,رقم آدهار
+Advocate,المحامي
+Age,العمر
+Applied Date,تاريخ التقديم
+Appointment,موعد
+Appointment Datetime,تاريخ ووقت الموعد
+Appointment Details,تفاصيل الموعد
+Author,المؤلف
+Bank Passbook,دفتر البنك
+Barcode,باركود
+Birth Certificate,شهادة الميلاد
+Book-.###,BOOK-.###
+By Hand,يدويًا
+By R.P.A.D,بريد مسجل مع إشعار استلام
+C/o,بعناية
+CASE-.YYYY.-,CASE-.YYYY.-
+CC-APP-.YYYY.-,CC-APP-.YYYY.-
+CNR,مرجع CNR
+CVT-.YYYY.-,CVT-.YYYY.-
+Case Party,طرف القضية
+Caveat Details,تفاصيل الإنذار القضائي
+Caveat No,رقم الإنذار القضائي
+Caveat Service Abbr,اختصار خدمة الإنذار القضائي
+Caveat Status,حالة الإنذار القضائي
+Caveat Title,عنوان الإنذار القضائي
+Caveat Year,سنة الإنذار القضائي
+Change in Item,تغيير في الصنف
+Collected by Self,استلام شخصي
+Connections,الارتباطات
+Contact number for the referral source, when available.,رقم التواصل لجهة الإحالة عند توفره
+Court Form,نموذج المحكمة
+Court case linked to this event, when applicable.,القضية القضائية المرتبطة بهذا الإجراء عند الاقتضاء
+D/o,ابنة
+DOC-OUT-.###,DOC-OUT-.###
+Date of Exhibit,تاريخ المرفق
+Decree Holder,صاحب الحكم
+Delivered RPAD,تم التسليم بالبريد المسجل
+Description of Exhibit,وصف المرفق
+DocType,نوع المستند
+Document,مستند
+Driving License,رخصة قيادة
+Event time, when relevant.,وقت الإجراء عند اللزوم
+"Ex: 1, 1 to 4",مثال: 1 أو 1 إلى 4
+Exhibit No.,رقم المرفق
+Expected Close Date,تاريخ الإغلاق المتوقع
+Expected date for starting work on the matter, when needed.,التاريخ المتوقع لبدء العمل على الملف عند الحاجة
+Expiry Date,تاريخ الانتهاء
+FAGR-.YYYY.-.####,FAGR-.YYYY.-.####
+Family,عائلة
+Fee Agreements,اتفاقيات الأتعاب
+File type,نوع الملف
+Friday,الجمعة
+Friend,صديق
+Gender,الجنس
+H/o,زوج
+HEAR-.YYYY.-.####,HEAR-.YYYY.-.####
+Hearing Status,حالة الجلسة
+Hearing time when known.,وقت الجلسة عند توفره
+IA No.,رقم الطلب العارض
+ID No,رقم الهوية
+ID Proof Type,نوع إثبات الهوية
+ISBN,ISBN
+IVR No,رقم IVR
+Internal notes not visible to clients, used for documentation and legal research.,ملاحظات داخلية غير مرئية للعميل وتستخدم للتوثيق والبحث القانوني
+Judgement Debtor,المدين بالحكم
+LB-.YY.-.##,LB-.YY.-.##
+LDOC-.YYYY.-.####,LDOC-.YYYY.-.####
+LN-.YY.-.##,LN-.YY.-.##
+LTR-.YYYY.-.####,LTR-.YYYY.-.####
+Lawyer Schedule Time Slot,فترة جدول المحامي
+Legal Notice Content,محتوى الإشعار القانوني
+Legal Notice Details,تفاصيل الإشعار القانوني
+Lending,إعارة
+M/G,M/G
+MAT-.YYYY.-.####,MAT-.YYYY.-.####
+MID-.YY.-.###,MID-.YY.-.###
+Monday,الإثنين
+Organization,منظمة
+Others,أخرى
+PAN,رقم PAN
+PEVT-.YYYY.-.####,PEVT-.YYYY.-.####
+PO-.YY.-.##,PO-.YY.-.##
+POA Details,تفاصيل الوكالة
+POA Organization,جهة الوكالة
+POA Represented By,الوكيل الممثل
+POA Type,نوع الوكالة
+Party Applying,الطرف مقدم الطلب
+Passport,جواز السفر
+Persons Name,اسم الشخص
+Place,المكان
+Project Template,قالب المشروع
+Publisher,الناشر
+RK No,رقم RK
+Rank of Party,ترتيب الطرف
+Relationship,صلة القرابة
+Relatives Name,اسم القريب
+Represented By,مُمثل بواسطة
+Represented by POA,ممثل بوكالة
+Return Date,تاريخ الإرجاع
+S/o,ابن
+Sales Partner,شريك المبيعات
+Salutation,اللقب
+Saturday,السبت
+Signature,التوقيع
+Sunday,الأحد
+TAN,رقم TAN
+TT-.###,TT-.###
+Thursday,الخميس
+Time Slots,فترات زمنية
+Timesheet,ورقة الوقت
+Tuesday,الثلاثاء
+UOM,وحدة القياس
+Voter ID,بطاقة ناخب
+W/o,زوجة
+Warehouse,مستودع
+Wednesday,الأربعاء
+Contact number for the referral source, when available.,رقم التواصل لجهة الإحالة عند توفره
+Court case linked to this event, when applicable.,القضية القضائية المرتبطة بهذا الإجراء عند الاقتضاء
+Event time, when relevant.,وقت الإجراء عند اللزوم
+Expected date for starting work on the matter, when needed.,التاريخ المتوقع لبدء العمل على الملف عند الحاجة
+General file classification such as litigation, advisory, or enforcement.,تصنيف عام للملف مثل التقاضي أو الاستشارات أو التنفيذ
+Internal notes not visible to clients, used for documentation and legal research.,ملاحظات داخلية غير مرئية للعميل وتستخدم للتوثيق والبحث القانوني
+Operational classification of the track inside the matter, such as litigation, enforcement, or advisory.,تصنيف تشغيلي للمسار داخل الملف مثل التقاضي أو التنفيذ أو الاستشارات
+Used when this case is an appeal, enforcement, or extension of another court case.,يُستخدم عندما تكون هذه القضية استئنافًا أو تنفيذًا أو امتدادًا لقضية أخرى
+When enabled, an in-app notification is created and recorded in the log.,عند التفعيل يتم إنشاء إشعار داخل النظام وتسجيله في السجل
+Year of Incorporation,سنة التأسيس
+abbr,الاختصار
+currency,العملة
+eCase Type,نوع القضية الإلكتروني
+eCourt,المحكمة الإلكترونية
+legal_document_type,نوع المستند القانوني
+reference_doctype,نوع المرجع
+share_doctype,نوع المشاركة
+source_doctype,نوع المصدر
+"Contact number for the referral source, when available.",رقم التواصل لجهة الإحالة عند توفره
+"Court case linked to this event, when applicable.",القضية القضائية المرتبطة بهذا الإجراء عند الاقتضاء
+"Event time, when relevant.",وقت الإجراء عند اللزوم
+"Expected date for starting work on the matter, when needed.",التاريخ المتوقع لبدء العمل على الملف عند الحاجة
+"General file classification such as litigation, advisory, or enforcement.",تصنيف عام للملف مثل التقاضي أو الاستشارات أو التنفيذ
+"Internal notes not visible to clients, used for documentation and legal research.",ملاحظات داخلية غير مرئية للعميل وتستخدم للتوثيق والبحث القانوني
+"Operational classification of the track inside the matter, such as litigation, enforcement, or advisory.",تصنيف تشغيلي للمسار داخل الملف مثل التقاضي أو التنفيذ أو الاستشارات
+"Used when this case is an appeal, enforcement, or extension of another court case.",يُستخدم عندما تكون هذه القضية استئنافًا أو تنفيذًا أو امتدادًا لقضية أخرى
+"When enabled, an in-app notification is created and recorded in the log.",عند التفعيل يتم إنشاء إشعار داخل النظام وتسجيله في السجل
+A concise view of critical matters, escalations, and operational signals.,عرض موجز للملفات الحرجة والتصعيدات وإشارات التشغيل
+Add,إضافة
+Add Time Slots,إضافة فترات زمنية
+Add Timeslots,إضافة فترات زمنية
+Appointment Duration (mins),مدة الموعد (دقائق)
+Appointment date and Employee are Mandatory,تاريخ الموعد والموظف حقول إلزامية
+Are you sure you want to cancel this appointment?,هل أنت متأكد من إلغاء هذا الموعد؟
+Assign To,تعيين إلى
+Available slots,الفترات المتاحة
+Cancel,إلغاء
+Change Item Code,تغيير رمز الصنف
+Change Template Code,تغيير رمز القالب
+Chart,مخطط
+Check Availability,التحقق من التوفر
+Completed Tasks,المهام المكتملة
+Could not add conferencing to this Appointment, please contact System Manager,تعذر إضافة اجتماع مرئي لهذا الموعد يرجى التواصل مع مدير النظام
+"Could not add conferencing to this Appointment, please contact System Manager",تعذر إضافة اجتماع مرئي لهذا الموعد يرجى التواصل مع مدير النظام
+"A concise view of critical matters, escalations, and operational signals.",رؤية مختصرة للملفات الحرجة والتصعيدات والإشارات التشغيلية
+"Direct visibility into my matters, hearings, and urgent tasks.",متابعة ملفاتي وجلساتي والمهام العاجلة بشكل مباشر
+"Focused on near-term hearings, preparation, and daily alerts.",تركيز على الجلسات القريبة والتحضير والتنبيهات اليومية
+"Track due amounts, collections, and services ready for billing.",متابعة الاستحقاقات والتحصيل والخدمات الجاهزة للفوترة
+Create New Doctype,إنشاء نوع مستند جديد
+Create Postal Orders,إنشاء أوامر بريدية
+Direct visibility into my matters, hearings, and urgent tasks.,عرض مباشر لملفاتي وجلساتي والمهام العاجلة
+Do not add Video Conferencing,عدم إضافة اجتماع مرئي
+Each slot indicates the capacity currently available for booking,كل فترة توضح السعة المتاحة حاليًا للحجز
+Employee Schedule:,جدول الموظف:
+Employee not available on {0},الموظف غير متاح في {0}
+Employee {0} does not have a Lawyer Schedule assigned.,الموظف {0} لا يملك جدول محامٍ مرتبطًا
+End Year,سنة النهاية
+End Year cannot be before Start Year,لا يمكن أن تكون سنة النهاية قبل سنة البداية
+Export as CSV,تصدير كملف CSV
+Failed to generate new doctype,فشل إنشاء نوع مستند جديد
+Fetching Schedule...,جاري جلب الجدول...
+Filter Based On,تصفية بناءً على
+Focused on near-term hearings, preparation, and daily alerts.,تركيز على الجلسات القريبة والتحضير والتنبيهات اليومية
+From Date,من تاريخ
+From Date and To Date are mandatory,حقلا من تاريخ إلى تاريخ إلزاميان
+Full,كامل
+Generate,إنشاء
+Generate Document,إنشاء مستند
+Get Items From,جلب العناصر من
+Get Items from Legal Services,جلب العناصر من الخدمات القانونية
+Half-Yearly,نصف سنوي
+Invalid Number of Meeting Rooms,عدد غرف الاجتماع غير صالح
+Lawyer Schedule Not Found,لم يتم العثور على جدول المحامي
+Mandatory,إلزامي
+Maximum Capacity:,السعة القصوى:
+Meeting Room Name and Company are mandatory to create Meeting Rooms,اسم غرفة الاجتماع والشركة حقول إلزامية لإنشاء غرف الاجتماعات
+Meeting Room Not Found,لم يتم العثور على غرفة الاجتماع
+Meeting Room:,غرفة الاجتماع:
+Missing Required Fields,حقول إلزامية مفقودة
+Monthly,شهري
+New,جديد
+No Addressees found.,لم يتم العثور على جهات مرسل إليها
+Not Allowed,غير مسموح
+"Not allowed, cannot overlap appointment {}",غير مسموح لا يمكن تداخل الموعد {}
+"Not allowed, {} cannot exceed maximum capacity {}",غير مسموح لا يمكن أن تتجاوز {} السعة القصوى {}
+Not permitted. Please disable the Legal Service,غير مسموح يرجى تعطيل الخدمة القانونية
+Number of Meeting Rooms to be created should at least be 1,يجب أن يكون عدد غرف الاجتماع المراد إنشاؤها 1 على الأقل
+Pending Tasks,المهام المعلقة
+Periodicity,الدورية
+Please select Customer first,يرجى اختيار العميل أولًا
+Please select Legal Service,يرجى اختيار الخدمة القانونية
+Please set a default Holiday List for Company {0},يرجى تعيين قائمة عطلات افتراضية للشركة {0}
+Please set a valid Meeting Room Capacity to enable Overlapping Appointments,يرجى إدخال سعة صحيحة لغرفة الاجتماع لتفعيل تداخل المواعيد
+Postal Orders already exist.,الأوامر البريدية موجودة مسبقًا
+Postal Orders created successfully.,تم إنشاء الأوامر البريدية بنجاح
+Procedural event matter must match the linked court case matter.,ملف الإجراء يجب أن يطابق ملف القضية القضائية المرتبطة
+Quarterly,ربع سنوي
+Report,تقرير
+Reschedule,إعادة جدولة
+Save,حفظ
+Select Days,اختر الأيام
+Select Legal Template,اختر قالبًا قانونيًا
+Start,بدء
+Start Year,سنة البداية
+Start Year and End Year are mandatory,سنة البداية وسنة النهاية حقول إلزامية
+Task Count,عدد المهام
+The Book details could not be fetched from Google Books,تعذر جلب تفاصيل الكتاب من Google Books
+The item referenced by {0} - {1} is already invoiced,العنصر المشار إليه بواسطة {0} - {1} تمت فوترته بالفعل
+The timesheet already exists for this customer appointment,ورقة الوقت موجودة مسبقًا لهذا الموعد
+Time slots added,تمت إضافة الفترات الزمنية
+To Date,إلى تاريخ
+To Date cannot be less than From Date,لا يمكن أن يكون إلى تاريخ أقل من من تاريخ
+Total open legal matters within your visibility scope.,إجمالي الملفات القانونية المفتوحة ضمن نطاق صلاحياتك
+Track due amounts, collections, and services ready for billing.,متابعة المبالغ المستحقة والتحصيل والخدمات الجاهزة للفوترة
+Upcoming hearings this week within your permitted scope.,الجلسات القادمة هذا الأسبوع ضمن نطاق صلاحياتك
+Video Conferencing disabled for group consultations,تم تعطيل الاجتماع المرئي للاستشارات الجماعية
+Yearly,سنوي
+slots available for booking,فترات متاحة للحجز
+{0} is on Leave on {1},{0} في إجازة بتاريخ {1}
+{0} is on a Half day Leave on {1},{0} في إجازة نصف يوم بتاريخ {1}
+{0} with {1},{0} مع {1}
 Expected Start Date,تاريخ البدء المتوقع
 Expected Closing Date,تاريخ الإقفال المتوقع
 Referral Source,جهة الإحالة
